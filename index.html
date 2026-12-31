@@ -2,189 +2,314 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>JAICHA TECH | Learn. Build. Innovate.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>JAICHA TECH | Learn. Build. Innovate.</title>
 
-  <!-- JAICHA TECH SOCIAL SHARING PREVIEW -->
-  <meta name="description" content="Welcome to JAICHA TECH! Learn programming, web development, networking, cybersecurity, computer technology and more. Explore courses, student resources, practical projects and examinations. LEARN. BUILD. INNOVATE.">
+<style>
+:root {
+  --gold: #d6a928;
+  --gold-light: #ffe08a;
+  --black: #080808;
+  --panel: #151515;
+  --white: #f5f5f5;
+  --muted: #aaa;
+}
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="JAICHA TECH">
-  <meta property="og:title" content="JAICHA TECH | LEARN. BUILD. INNOVATE.">
-  <meta property="og:description" content="Discover JAICHA TECH: Programming, Web Development, Python, C++, Networking, Cybersecurity, Linux, Termux and Computer Technology. Access learning materials, courses, projects and examinations. Start building your digital future!">
-  <meta property="og:url" content="https://issajafari093-dotcom.github.io/JAICHA-TECH/">
-  <meta property="og:image" content="https://issajafari093-dotcom.github.io/JAICHA-TECH/jaicha-logo.png">
-  <meta property="og:image:alt" content="JAICHA TECH black and gold logo">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="JAICHA TECH | LEARN. BUILD. INNOVATE.">
-  <meta name="twitter:description" content="Learn programming, networking, cybersecurity and modern computer technology with JAICHA TECH.">
-  <meta name="twitter:image" content="https://issajafari093-dotcom.github.io/JAICHA-TECH/jaicha-logo.png">
+html { scroll-behavior: smooth; }
 
-  <style>
-    :root {
-      --gold: #d6a928;
-      --black: #080808;
-      --panel: #151515;
-      --white: #f5f5f5;
-      --muted: #aaa;
-    }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+a { text-decoration: none; }
 
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
+header {
+  background: rgba(10,10,10,.96);
+  border-bottom: 1px solid #57451c;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
 
-    a { text-decoration: none; }
+.brand {
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #d6a92866;
+}
 
-    header {
-      background: #101010;
-      border-bottom: 1px solid #3c3015;
-      padding: 15px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .brand {
-      color: var(--gold);
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 17px;
-    }
+nav a {
+  color: var(--white);
+  font-size: 14px;
+  transition: .3s;
+}
 
-    nav a {
-      color: var(--white);
-      font-size: 14px;
-    }
+nav a:hover { color: var(--gold); }
 
-    nav a:hover { color: var(--gold); }
-    .hero {
-      min-height: 480px;
-      padding: 90px 7%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 80% 30%, #3b2b0c 0, transparent 35%),
-        linear-gradient(120deg, #080808, #17130a);
-    }
-    .emblem {
-      width: 75px;
-      height: 75px;
-      border: 2px solid var(--gold);
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      font-weight: bold;
-      margin-bottom: 22px;
-      border-radius: 12px;
-    }
+.hero {
+  min-height: 510px;
+  padding: 85px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 30%, #57400f 0, transparent 35%),
+    radial-gradient(circle at 10% 90%, #302308 0, transparent 35%),
+    linear-gradient(120deg, #050505, #17130a);
+}
 
-    .hero h1 {
-      font-size: clamp(35px, 7vw, 65px);
-      max-width: 750px;
-      line-height: 1.1;
-    }
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid #d6a92855;
+  border-radius: 50%;
+  animation: orbit 12s linear infinite;
+}
 
-    .hero h1 span { color: var(--gold); }
-    .hero p {
-      color: var(--muted);
-      margin: 20px 0 28px;
-      max-width: 600px;
-    }
+.hero::before {
+  right: 8%;
+  top: 12%;
+}
 
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 5px;
-      background: var(--gold);
-      color: #080808;
-      font-weight: bold;
-      margin: 5px 8px 5px 0;
-    }
+.hero::after {
+  right: 13%;
+  top: 17%;
+  animation-direction: reverse;
+}
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
 
-    section { padding: 65px 7%; }
-    .section-title {
-      color: var(--gold);
-      font-size: 29px;
-      margin-bottom: 12px;
-    }
+.emblem {
+  width: 85px;
+  height: 85px;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #d6a92866;
+  animation: pulse 3s infinite;
+  z-index: 1;
+}
 
-    .intro {
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 12px #d6a92855; }
+  50% { box-shadow: 0 0 35px #d6a928aa; }
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  max-width: 750px;
+  line-height: 1.1;
+  z-index: 1;
+}
 
-    .card {
-      background: var(--panel);
-      border: 1px solid #302817;
-      border-radius: 9px;
-      padding: 23px;
-    }
+.hero h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 20px #d6a92855;
+}
 
-    .card h3 {
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .card p { color: var(--muted); }
+.hero p {
+  color: var(--muted);
+  margin: 20px 0 28px;
+  max-width: 600px;
+  z-index: 1;
+}
 
-    .card a {
-      display: inline-block;
-      color: var(--gold);
-      margin-top: 15px;
-      font-weight: bold;
-    }
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #ffe08a, #d6a928);
+  color: #080808;
+  font-weight: bold;
+  margin: 5px 8px 5px 0;
+  transition: .3s;
+}
 
-    .admin-card {
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #211a0b, #111);
-    }
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #d6a92855;
+}
 
-    #contact { background: #111; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      border-top: 1px solid #302817;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    footer span { color: var(--gold); }
-  </style>
+section { padding: 65px 7%; }
+
+.section-title {
+  color: var(--gold);
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.intro {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+/* COURSE CARDS */
+.card {
+  background: linear-gradient(145deg, #191919, #0e0e0e);
+  border: 1px solid #493918;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  transition: transform .4s, box-shadow .4s, border-color .4s;
+  animation: appear .8s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-9px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 35px #d6a92830;
+}
+
+.course-image {
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle, #493713 0%, #17130a 55%, #090909 100%);
+  border-bottom: 1px solid #57451c;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-image::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #d6a92855;
+  border-radius: 50%;
+  animation: orbit 15s linear infinite;
+}
+
+.course-image img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 12px #d6a92844);
+  transition: transform .4s;
+}
+
+.card:hover .course-image img {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.card-content { padding: 22px; }
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.card p { color: var(--muted); }
+
+.card a.course-link {
+  display: inline-block;
+  color: var(--gold);
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.card a.course-link:hover {
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+
+.admin-card {
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #211a0b, #111);
+}
+
+#contact { background: #111; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #302817;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer span { color: var(--gold); }
+
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 12px; }
+  .hero { padding: 70px 6%; }
+  section { padding: 50px 6%; }
+  .hero::before, .hero::after {
+    right: -100px;
+    opacity: .4;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -203,98 +328,158 @@
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="emblem">JT</div>
 
-    <h1>WELCOME TO <span>JAICHA TECH</span></h1>
-    <p>
-      Learn technology, develop practical skills, build projects
-      and prepare for the digital future.
-    </p>
+<section class="hero" id="home">
+  <div class="emblem">JT</div>
 
-    <div>
-      <a class="btn" href="#courses">Explore Courses</a>
-      <a class="btn btn-outline" href="vip/index.html">VIP Learning</a>
-    </div>
-  </section>
+  <h1>WELCOME TO <span>JAICHA TECH</span></h1>
 
-  <section id="courses">
-    <h2 class="section-title">Our Courses</h2>
-    <p class="intro">Explore technology and computer learning.</p>
-    <div class="grid">
-      <div class="card">
+  <p>
+    Learn technology, develop practical skills, build projects
+    and prepare for the digital future.
+    LEARN. BUILD. INNOVATE.
+  </p>
+
+  <div>
+    <a class="btn" href="#courses">Explore Courses</a>
+    <a class="btn btn-outline" href="vip/index.html">VIP Learning</a>
+  </div>
+</section>
+
+<section id="courses">
+  <h2 class="section-title">Our Courses</h2>
+  <p class="intro">Explore technology and computer learning.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo">
+      </div>
+      <div class="card-content">
         <h3>Programming</h3>
         <p>Learn programming fundamentals and develop software.</p>
-        <a href="courses/programming.html">Explore →</a>
+        <a class="course-link" href="courses/programming.html">Explore →</a>
       </div>
+    </div>
 
-      <div class="card">
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 logo">
+      </div>
+      <div class="card-content">
         <h3>Web Development</h3>
         <p>Learn HTML, CSS and JavaScript to build websites.</p>
-        <a href="courses/web-development.html">Explore →</a>
+        <a class="course-link" href="courses/web-development.html">Explore →</a>
       </div>
-      <div class="card">
+    </div>
+
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.simpleicons.org/linux/FCC624" alt="Linux logo">
+      </div>
+      <div class="card-content">
         <h3>Networking</h3>
         <p>Understand networks, Wi-Fi and troubleshooting.</p>
-        <a href="courses/networking.html">Explore →</a>
+        <a class="course-link" href="courses/networking.html">Explore →</a>
       </div>
+    </div>
 
-      <div class="card">
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.simpleicons.org/kalilinux/557C94" alt="Kali Linux logo">
+      </div>
+      <div class="card-content">
         <h3>Cybersecurity</h3>
         <p>Study digital safety and responsible cybersecurity.</p>
-        <a href="courses/cybersecurity.html">Explore →</a>
+        <a class="course-link" href="courses/cybersecurity.html">Explore →</a>
       </div>
-      <div class="card">
+    </div>
+
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.simpleicons.org/microsoftword/2B579A" alt="Microsoft Word logo">
+      </div>
+      <div class="card-content">
         <h3>Computer Studies</h3>
         <p>Build essential computer knowledge and practical skills.</p>
-        <a href="courses/computer-studies.html">Explore →</a>
+        <a class="course-link" href="courses/computer-studies.html">Explore →</a>
       </div>
+    </div>
 
-      <div class="card">
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo">
+      </div>
+      <div class="card-content">
         <h3>C++ Programming</h3>
         <p>Explore structured programming with C++.</p>
-        <a href="courses/cpp.html">Explore →</a>
+        <a class="course-link" href="courses/cpp.html">Explore →</a>
       </div>
     </div>
-  </section>
-  <section id="students">
-    <h2 class="section-title">Student Centre</h2>
-    <p class="intro">
-      Access learning resources, student materials and examinations.
-    </p>
 
-    <div class="grid">
-      <div class="card">
+  </div>
+</section>
+
+<section id="students">
+  <h2 class="section-title">Student Centre</h2>
+  <p class="intro">
+    Access learning resources, student materials and examinations.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.simpleicons.org/googlescholar/4285F4" alt="Student learning icon">
+      </div>
+      <div class="card-content">
         <h3>Student Dashboard</h3>
         <p>Access the student learning area.</p>
-        <a href="student/dashboard.html">Open Dashboard →</a>
-      </div>
-      <div class="card">
-        <h3>Examinations</h3>
-        <p>Practise and test your knowledge.</p>
-        <a href="examinations/index.html">Open Exams →</a>
-      </div>
-
-      <div class="card">
-        <h3>VIP Learning</h3>
-        <p>Explore the VIP learning section.</p>
-        <a href="vip/index.html">Enter VIP →</a>
+        <a class="course-link" href="student/dashboard.html">Open Dashboard →</a>
       </div>
     </div>
-  </section>
-  <section id="about">
-    <h2 class="section-title">About JAICHA TECH</h2>
-    <p class="intro">
-      JAICHA TECH is a technology learning platform focused on
-      programming, computer skills, networking and digital innovation.
-      Our mission is to help learners gain knowledge through practical
-      lessons, projects and examinations.
-    </p>
-    <h3 style="color:var(--gold)">LEARN. BUILD. INNOVATE.</h3>
-  </section>
-  <section id="admin">
-    <h2 class="section-title">Administration</h2>
-    <div class="card admin-card">
+
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.simpleicons.org/academia/41454A" alt="Examinations icon">
+      </div>
+      <div class="card-content">
+        <h3>Examinations</h3>
+        <p>Practise and test your knowledge.</p>
+        <a class="course-link" href="examinations/index.html">Open Exams →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="course-image">
+        <img src="https://cdn.simpleicons.org/ bookstack/FFFFFF" alt="VIP learning icon">
+      </div>
+      <div class="card-content">
+        <h3>VIP Learning</h3>
+        <p>Explore the VIP learning section.</p>
+        <a class="course-link" href="vip/index.html">Enter VIP →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About JAICHA TECH</h2>
+  <p class="intro">
+    JAICHA TECH is a technology learning platform focused on
+    programming, computer skills, networking and digital innovation.
+    Our mission is to help learners gain knowledge through practical
+    lessons, projects and examinations.
+  </p>
+  <h3 style="color:var(--gold)">LEARN. BUILD. INNOVATE.</h3>
+</section>
+
+<section id="admin">
+  <h2 class="section-title">Administration</h2>
+  <div class="card admin-card">
+    <div class="card-content">
       <h3>Admin Dashboard</h3>
       <p>
         Administration area for authorised site administrators.
@@ -302,16 +487,19 @@
       </p>
       <a class="btn" href="admin/index.html">Open Admin Dashboard →</a>
     </div>
-  </section>
-  <section id="contact">
-    <h2 class="section-title">Contact Us</h2>
-    <p class="intro">Contact JAICHA TECH for enquiries and assistance.</p>
-    <a class="btn"
-       href="https://wa.me/255660966630"
-       target="_blank" rel="noopener">
-      Contact on WhatsApp
-    </a>
-  </section>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="intro">Contact JAICHA TECH for enquiries and assistance.</p>
+  <a class="btn"
+     href="https://wa.me/255660966630"
+     target="_blank" rel="noopener">
+    Contact on WhatsApp
+  </a>
+</section>
+
 </main>
 
 <footer>
