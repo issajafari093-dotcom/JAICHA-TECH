@@ -3,308 +3,295 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Control Panel | JAICHA TECH</title>
-<link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>JAICHA TECH | Admin Dashboard</title>
 
 <style>
-.admin-header {
-    padding:35px 7%;
-    background:linear-gradient(120deg,#142b47,#07111f);
-}
-.admin-header h1 {color:#e5b83e;font-size:36px;}
-.admin-header p {color:#c2cedb;}
-
-.admin-container {
-    max-width:1250px;
-    margin:auto;
-    padding:35px 7%;
-}
-
-.admin-nav {
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-bottom:25px;
-}
-
-.admin-nav a {
-    background:#11243a;
-    color:#e5b83e;
-    padding:11px 16px;
-    border-radius:5px;
-    text-decoration:none;
-}
-
-.admin-section {
-    background:#11243a;
-    border:1px solid #263d57;
-    padding:24px;
-    border-radius:10px;
-    margin-bottom:25px;
-}
-
-.admin-section h2 {
-    color:#e5b83e;
-    margin-bottom:18px;
-}
-
-.admin-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-    gap:18px;
-}
-
-.admin-stat {
-    background:#07111f;
-    padding:22px;
-    border:1px solid #263d57;
-    border-radius:8px;
-}
-
-.admin-stat h3 {
-    color:#e5b83e;
-    font-size:27px;
-}
-
-.admin-stat p {color:#c2cedb;}
-
-.admin-button {
-    background:#e5b83e;
-    color:#07111f;
-    border:0;
-    border-radius:5px;
-    padding:11px 17px;
-    cursor:pointer;
-    font-weight:bold;
-    margin:5px 0;
-}
-
-.admin-input {
-    display:block;
-    width:100%;
-    max-width:550px;
-    padding:12px;
-    margin:10px 0 18px;
-    background:#07111f;
-    border:1px solid #263d57;
-    border-radius:5px;
-    color:white;
-}
-
-.admin-list {
-    color:#c2cedb;
-    padding-left:22px;
-    line-height:2;
-}
-
-.admin-section p {color:#c2cedb;}
-
-.status {
-    color:#e5b83e;
-    margin-top:12px;
-}
-
-.admin-table {
-    width:100%;
-    border-collapse:collapse;
-    color:#c2cedb;
-    margin-top:15px;
-}
-
-.admin-table th,.admin-table td {
-    border:1px solid #263d57;
-    padding:12px;
-    text-align:left;
-}
-
-.admin-table th {color:#e5b83e;}
-
-@media(max-width:600px) {
-    .admin-container {padding:25px 5%;}
-    .admin-section {padding:17px;}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1120;color:#f1f5f9;min-height:100vh}
+header{background:#111c31;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #293b55}
+header h1{color:#e5b94c;font-size:21px}
+header small{color:#94a3b8}
+main{max-width:1150px;margin:auto;padding:25px 18px}
+.panel{background:#142137;border:1px solid #293b55;border-radius:12px;padding:24px;margin:20px 0}
+.login{max-width:420px;margin:65px auto}
+h2{margin-bottom:12px}
+.muted{color:#a5b4c8;line-height:1.6;margin-bottom:18px}
+label{display:block;margin:15px 0 7px;color:#cbd5e1}
+input{width:100%;padding:13px;border-radius:7px;border:1px solid #435675;background:#0b1527;color:white;font-size:15px}
+button{padding:12px 17px;border:0;border-radius:7px;background:#d6a83c;color:#111827;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.login button{width:100%;margin-top:20px}
+.logout{background:#a33b3b;color:white}
+.message{margin-top:15px;line-height:1.5;color:#fca5a5}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:20px}
+.stat{background:#1b2b45;border:1px solid #354b6b;border-radius:12px;padding:22px}
+.stat p{color:#a5b4c8;font-size:14px}
+.stat strong{display:block;font-size:34px;color:#e5b94c;margin-top:12px}
+.section-title{margin:30px 0 12px}
+.course-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.course{background:#1b2b45;border:1px solid #354b6b;padding:16px;border-radius:9px}
+.course strong{display:block;margin-bottom:8px}
+.course span{color:#e5b94c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{margin-top:0}
+footer{text-align:center;padding:25px;color:#8190a7;font-size:13px}
+#status{color:#94a3b8;margin-top:15px}
+@media(max-width:500px){header{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 
 <body>
 
-<header class="header">
-<a href="../index.html" class="logo">JAICHA <span>TECH</span></a>
-<nav>
-<a href="../index.html">Website</a>
-<a href="../student/dashboard.html">Student Area</a>
-<a href="../resources/index.html">Resources</a>
-</nav>
+<header>
+  <div>
+    <h1>JAICHA TECH</h1>
+    <small>Administrator Control Panel</small>
+  </div>
+  <button id="logoutBtn" class="logout hidden">Logout</button>
 </header>
 
-<section class="admin-header">
-<p class="tagline">JAICHA TECH MANAGEMENT SYSTEM</p>
-<h1>Administrator Control Panel</h1>
-<p>Manage the learning platform, courses, resources and examinations.</p>
+<main>
+
+<section id="loginPanel" class="panel login">
+  <h2>Admin Login</h2>
+  <p class="muted">Sign in to manage your JAICHA TECH learning platform.</p>
+
+  <form id="loginForm">
+    <label for="username">Admin Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+
+    <label for="password">Admin Password</label>
+    <input id="password" name="password" type="password"
+      autocomplete="current-password" required>
+
+    <button id="loginBtn" type="submit">Secure Login</button>
+  </form>
+
+  <p id="loginMessage" class="message" role="alert"></p>
 </section>
 
-<main class="admin-container">
+<section id="dashboard" class="hidden">
 
-<nav class="admin-nav">
-<a href="#overview">Overview</a>
-<a href="#courses">Courses</a>
-<a href="#students">Students</a>
-<a href="#resources">Resources</a>
-<a href="#exams">Examinations</a>
-<a href="#settings">Settings</a>
-</nav>
+  <div class="panel">
+    <h2>Welcome, Administrator</h2>
+    <p class="muted">Monitor and manage your technology learning platform.</p>
 
-<!-- OVERVIEW -->
+    <div class="actions">
+      <button id="refreshBtn">Refresh Statistics</button>
+    </div>
 
-<section class="admin-section" id="overview">
-<h2>Platform Overview</h2>
+    <p id="status" aria-live="polite">Loading dashboard...</p>
+  </div>
 
-<div class="admin-grid">
+  <h2 class="section-title">Student Statistics</h2>
 
-<div class="admin-stat">
-<h3>14</h3>
-<p>Available course pages</p>
-</div>
+  <div class="grid">
+    <div class="stat">
+      <p>TOTAL REGISTERED STUDENTS</p>
+      <strong id="totalStudents">—</strong>
+    </div>
 
-<div class="admin-stat">
-<h3>01</h3>
-<p>Student dashboard interface</p>
-</div>
+    <div class="stat">
+      <p>ACTIVE STUDENTS</p>
+      <strong id="activeStudents">—</strong>
+    </div>
 
-<div class="admin-stat">
-<h3>01</h3>
-<p>Resource library</p>
-</div>
+    <div class="stat">
+      <p>SUSPENDED STUDENTS</p>
+      <strong id="suspendedStudents">—</strong>
+    </div>
+  </div>
 
-<div class="admin-stat">
-<h3>01</h3>
-<p>Admin control panel</p>
-</div>
+  <h2 class="section-title">Course Enrollments</h2>
 
-</div>
-</section>
+  <div class="panel">
+    <div id="courseList" class="course-list">
+      <p class="muted">Course statistics will appear here.</p>
+    </div>
+  </div>
 
-<!-- COURSES -->
+  <h2 class="section-title">Management</h2>
 
-<section class="admin-section" id="courses">
-<h2>Course Management</h2>
-<p>Open course pages to review and edit their learning materials.</p>
+  <div class="grid">
+    <div class="panel">
+      <h3>Student Management</h3>
+      <p class="muted">Monitor registered students and their status.</p>
+      <p>Student management API still needs to be implemented.</p>
+    </div>
 
-<table class="admin-table">
-<tr>
-<th>Course</th>
-<th>Management</th>
-</tr>
-<tr><td>HTML</td><td><a href="../courses/html/index.html">Open</a></td></tr>
-<tr><td>CSS</td><td><a href="../courses/css/index.html">Open</a></td></tr>
-<tr><td>JavaScript</td><td><a href="../courses/javascript/index.html">Open</a></td></tr>
-<tr><td>Python</td><td><a href="../courses/python/index.html">Open</a></td></tr>
-<tr><td>C Programming</td><td><a href="../courses/c/index.html">Open</a></td></tr>
-<tr><td>C++</td><td><a href="../courses/cpp/index.html">Open</a></td></tr>
-<tr><td>Java</td><td><a href="../courses/java/index.html">Open</a></td></tr>
-<tr><td>PHP</td><td><a href="../courses/php/index.html">Open</a></td></tr>
-<tr><td>Termux</td><td><a href="../termux/index.html">Open</a></td></tr>
-<tr><td>Windows</td><td><a href="../windows/index.html">Open</a></td></tr>
-<tr><td>Mobile Technology</td><td><a href="../phone-technology/index.html">Open</a></td></tr>
-<tr><td>Networking</td><td><a href="../networking/index.html">Open</a></td></tr>
-<tr><td>Cybersecurity</td><td><a href="../cybersecurity/index.html">Open</a></td></tr>
-<tr><td>Database</td><td><a href="../database/index.html">Open</a></td></tr>
-</table>
-</section>
+    <div class="panel">
+      <h3>Course Management</h3>
+      <p class="muted">Manage the learning courses available on the platform.</p>
+      <p>Course management API still needs to be implemented.</p>
+    </div>
 
-<!-- STUDENTS -->
+    <div class="panel">
+      <h3>Examination Management</h3>
+      <p class="muted">Manage examinations and student results.</p>
+      <p>Examination management API still needs to be implemented.</p>
+    </div>
+  </div>
 
-<section class="admin-section" id="students">
-<h2>Student Management</h2>
-
-<p>Student management features planned for the connected platform:</p>
-
-<ul class="admin-list">
-<li>Student registration and accounts</li>
-<li>Student profile management</li>
-<li>Course enrollment</li>
-<li>Learning progress monitoring</li>
-<li>Student examination results</li>
-<li>Account access management</li>
-</ul>
-
-<a href="../student/dashboard.html" class="admin-button" style="display:inline-block;text-decoration:none;">
-View Student Dashboard
-</a>
-</section>
-
-<!-- RESOURCES -->
-
-<section class="admin-section" id="resources">
-<h2>Resource Management</h2>
-
-<p>Organize and manage learning materials.</p>
-
-<ul class="admin-list">
-<li>Programming PDF notes</li>
-<li>Technology guides</li>
-<li>Practical exercises</li>
-<li>Revision materials</li>
-<li>Project documents</li>
-</ul>
-
-<a href="../resources/index.html" class="admin-button" style="display:inline-block;text-decoration:none;">
-Open Resource Library
-</a>
-</section>
-
-<!-- EXAMS -->
-
-<section class="admin-section" id="exams">
-<h2>Examination Management</h2>
-
-<ul class="admin-list">
-<li>Create course examinations</li>
-<li>Add multiple-choice questions</li>
-<li>Set correct answers</li>
-<li>Automatically mark student submissions</li>
-<li>Review examination results</li>
-<li>Track student performance</li>
-</ul>
-
-<p class="status">Examination management module: Planned.</p>
-</section>
-
-<!-- SETTINGS -->
-
-<section class="admin-section" id="settings">
-<h2>Platform Settings</h2>
-
-<p>Website information:</p>
-
-<label>Platform name</label>
-<input class="admin-input" value="JAICHA TECH" readonly>
-
-<label>Tagline</label>
-<input class="admin-input" value="Learn. Build. Innovate." readonly>
-
-<label>Website type</label>
-<input class="admin-input" value="Static HTML, CSS and JavaScript" readonly>
-
-<p class="status">Settings are currently displayed for reference only.</p>
-</section>
-
-<section class="admin-section">
-<h2>Administrator Notice</h2>
-<p>
-This is a separate administrator interface. It is currently a static
-management dashboard. Secure administrator login, database connections,
-student records and real content management will require a backend.
-</p>
 </section>
 
 </main>
 
 <footer>
-<p>© 2026 JAICHA TECH | Administrator Control Panel</p>
-<p><a href="../index.html">Return to Website</a></p>
+  JAICHA TECH © <span id="year"></span> | Learn. Build. Innovate.
 </footer>
+
+<script>
+"use strict";
+
+const API = "https://jaicha-tech-admin.issajafari093.workers.dev";
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const loginMessage = document.getElementById("loginMessage");
+const logoutBtn = document.getElementById("logoutBtn");
+const statusText = document.getElementById("status");
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "Request failed.");
+  }
+
+  return data;
+}
+
+function showDashboard() {
+  loginPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  logoutBtn.classList.remove("hidden");
+}
+
+function showLogin() {
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  logoutBtn.classList.add("hidden");
+}
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  loginBtn.disabled = true;
+  loginMessage.textContent = "Checking credentials...";
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    await apiRequest("/api/admin/login", {
+      method: "POST",
+      body: JSON.stringify({username, password})
+    });
+
+    document.getElementById("password").value = "";
+    loginMessage.textContent = "";
+    showDashboard();
+    await loadStatistics();
+
+  } catch(error) {
+    loginMessage.textContent =
+      error.message || "Login failed. Check your credentials.";
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+
+async function loadStatistics() {
+  statusText.textContent = "Loading student statistics...";
+
+  try {
+    const data = await apiRequest("/api/admin/stats");
+
+    const stats = data.stats || data;
+
+    document.getElementById("totalStudents").textContent =
+      stats.total_students ?? stats.totalStudents ?? 0;
+
+    document.getElementById("activeStudents").textContent =
+      stats.active_students ?? stats.activeStudents ?? 0;
+
+    document.getElementById("suspendedStudents").textContent =
+      stats.suspended_students ?? stats.suspendedStudents ?? 0;
+
+    const courses =
+      stats.courses ||
+      stats.course_statistics ||
+      data.courses ||
+      data.course_statistics ||
+      [];
+
+    const courseList = document.getElementById("courseList");
+    courseList.replaceChildren();
+
+    if (!Array.isArray(courses) || courses.length === 0) {
+      courseList.textContent = "No course statistics available.";
+    } else {
+      courses.forEach(course => {
+        const item = document.createElement("div");
+        item.className = "course";
+
+        const name = document.createElement("strong");
+        name.textContent = course.course_name || "Unnamed course";
+
+        const count = document.createElement("span");
+        count.textContent =
+          "Students enrolled: " +
+          (course.total_enrollments ?? course.totalEnrollments ?? 0);
+
+        item.append(name, count);
+        courseList.appendChild(item);
+      });
+    }
+
+    statusText.textContent =
+      "Statistics updated successfully.";
+
+  } catch(error) {
+    statusText.textContent =
+      "Could not load statistics: " + error.message;
+  }
+}
+
+document.getElementById("refreshBtn").addEventListener("click", loadStatistics);
+
+logoutBtn.addEventListener("click", async function() {
+  logoutBtn.disabled = true;
+
+  try {
+    await apiRequest("/api/admin/logout", {
+      method: "POST"
+    });
+  } catch(error) {
+    console.error("Logout request failed:", error);
+  } finally {
+    showLogin();
+    logoutBtn.disabled = false;
+    statusText.textContent = "";
+  }
+});
+</script>
 
 </body>
 </html>
