@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JAICHA TECH - Learn. Build. Innovate. Learn programming, networking, cybersecurity and technology.">
+<title>JAICHA TECH | Learn. Build. Innovate.</title>
+
+<style>
+:root {
+    --gold: #d4af37;
+    --dark: #071426;
+    --panel: #10243d;
+    --light: #dce5ef;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--dark);
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #0b1c32;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #263b55;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0b1c32, #17385c);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0 auto 25px;
+    color: var(--light);
+}
+
+.button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.button:hover {
+    background: #f0cf65;
+}
+
+.section {
+    padding: 65px 7%;
+}
+
+.section h2 {
+    color: var(--gold);
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-intro {
+    color: #bdcbd9;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.course-grid,
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.course-card,
+.platform-card {
+    background: var(--panel);
+    border: 1px solid #263e5c;
+    border-radius: 12px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+.course-card:hover,
+.platform-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.symbol {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.course-card h3,
+.platform-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.course-card p,
+.platform-card p {
+    color: var(--light);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.course-card a {
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.course-card a:hover {
+    text-decoration: underline;
+}
+
+.about {
+    background: #0b1c32;
+    text-align: center;
+}
+
+.about p {
+    max-width: 800px;
+    margin: 15px auto;
+    color: var(--light);
+}
+
+.contact-section {
+    background: #10243d;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.contact-section h2 {
+    color: var(--gold);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-section p {
+    color: var(--light);
+    margin-bottom: 18px;
+}
+
+.contact-box {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 30px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+}
+
+.contact-box h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.whatsapp-button {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.whatsapp-button:hover {
+    background: #1da851;
+}
+
+footer {
+    background: #050e1a;
+    text-align: center;
+    padding: 28px 15px;
+    color: #aebaca;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+footer a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 70px 18px;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">JAICHA TECH</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="student/dashboard.html">Students</a>
+        <a href="examinations/index.html">Examinations</a>
+        <a href="resources/index.html">Resources</a>
+        <a href="admin/index.html">Admin</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>JAICHA TECH</h1>
+    <h2>Learn. Build. Innovate.</h2>
+
+    <p>
+        Welcome to JAICHA TECH, your learning platform for
+        programming, computer technology, networking,
+        databases and cybersecurity.
+    </p>
+
+    <a href="#courses" class="button">Explore Courses</a>
+    <a href="student/dashboard.html" class="button">Student Dashboard</a>
+</section>
+
+<!-- PLATFORM FEATURES -->
+<section class="section">
+    <h2>Our Learning Platform</h2>
+    <p class="section-intro">
+        Everything you need to begin your technology journey.
+    </p>
+
+    <div class="platform-grid">
+
+        <div class="platform-card">
+            <div class="symbol">🎓</div>
+            <h3>Student Dashboard</h3>
+            <p>Access your learning area and course materials.</p>
+            <a href="student/dashboard.html" class="button">Open Dashboard</a>
+        </div>
+
+        <div class="platform-card">
+            <div class="symbol">📝</div>
+            <h3>Examination Centre</h3>
+            <p>Access examinations and test your knowledge.</p>
+            <a href="examinations/index.html" class="button">Examinations</a>
+        </div>
+
+        <div class="platform-card">
+            <div class="symbol">📚</div>
+            <h3>Resource Library</h3>
+            <p>Find learning resources and study materials.</p>
+            <a href="resources/index.html" class="button">Open Library</a>
+        </div>
+
+        <div class="platform-card">
+            <div class="symbol">⚙️</div>
+            <h3>Admin Dashboard</h3>
+            <p>Access the platform administration area.</p>
+            <a href="admin/index.html" class="button">Admin Area</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROGRAMMING COURSES -->
+<section class="section" id="courses">
+    <h2>Programming Academy</h2>
+    <p class="section-intro">
+        Learn programming from beginner to advanced level.
+    </p>
+
+    <div class="course-grid">
+
+        <div class="course-card">
+            <div class="symbol">🌐</div>
+            <h3>HTML</h3>
+            <p>Learn to structure websites using HTML.</p>
+            <a href="courses/html/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">🎨</div>
+            <h3>CSS</h3>
+            <p>Design beautiful and responsive websites.</p>
+            <a href="courses/css/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Make websites interactive and dynamic.</p>
+            <a href="courses/javascript/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">🐍</div>
+            <h3>Python</h3>
+            <p>Learn Python programming and practical projects.</p>
+            <a href="courses/python/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">⚙️</div>
+            <h3>C Programming</h3>
+            <p>Understand fundamental computer programming.</p>
+            <a href="courses/c/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">💻</div>
+            <h3>C++</h3>
+            <p>Explore object-oriented programming and C++.</p>
+            <a href="courses/cpp/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">☕</div>
+            <h3>Java</h3>
+            <p>Develop applications using Java.</p>
+            <a href="courses/java/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">🐘</div>
+            <h3>PHP</h3>
+            <p>Learn server-side web programming.</p>
+            <a href="courses/php/index.html">Start Learning →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- TECHNOLOGY COURSES -->
+<section class="section">
+    <h2>Technology Academies</h2>
+    <p class="section-intro">
+        Understand computers, mobile devices and modern technology.
+    </p>
+
+    <div class="course-grid">
+
+        <div class="course-card">
+            <div class="symbol">📱</div>
+            <h3>Termux Academy</h3>
+            <p>Learn terminal commands, Linux basics and mobile development.</p>
+            <a href="termux/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">🪟</div>
+            <h3>Windows Technology</h3>
+            <p>Learn Windows installation, configuration and troubleshooting.</p>
+            <a href="windows/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">📲</div>
+            <h3>Mobile Technology</h3>
+            <p>Understand smartphones, Android systems and mobile technology.</p>
+            <a href="phone-technology/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">🌍</div>
+            <h3>Network Academy</h3>
+            <p>Study computer networks, Wi-Fi and network troubleshooting.</p>
+            <a href="networking/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">🔐</div>
+            <h3>Cybersecurity Academy</h3>
+            <p>Learn digital security, privacy and ethical cybersecurity.</p>
+            <a href="cybersecurity/index.html">Start Learning →</a>
+        </div>
+
+        <div class="course-card">
+            <div class="symbol">🗄️</div>
+            <h3>Database Academy</h3>
+            <p>Learn SQL, database design and data management.</p>
+            <a href="database/index.html">Start Learning →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about">
+    <h2>About JAICHA TECH</h2>
+
+    <p>
+        JAICHA TECH is an educational technology platform
+        dedicated to helping learners develop practical
+        computer, programming and digital technology skills.
+    </p>
+
+    <p>
+        Our mission is to make technology education accessible
+        and understandable to everyone.
+    </p>
+
+    <h3 style="color:#d4af37; margin-top:20px;">
+        Learn. Build. Innovate.
+    </h3>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <h2>Contact JAICHA TECH</h2>
+
+    <p>
+        Have a question, need assistance, or want to collaborate
+        with JAICHA TECH? Get in touch with us.
+    </p>
+
+    <div class="contact-box">
+        <h3>Let's Communicate</h3>
+
+        <p>WhatsApp: +255 660 966 630</p>
+
+        <a
+            href="https://wa.me/255660966630?text=Hello%20JAICHA%20TECH%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-button">
+            Chat With Us on WhatsApp
+        </a>
+    </div>
+
+    <p>We welcome your questions and business enquiries.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p><strong>JAICHA TECH</strong></p>
+    <p>Learn. Build. Innovate.</p>
+    <p>© <span id="year"></span> JAICHA TECH. All Rights Reserved.</p>
+    <p>
+        <a href="#contact">Contact Us</a> |
+        <a href="#courses">Explore Courses</a>
+    </p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>

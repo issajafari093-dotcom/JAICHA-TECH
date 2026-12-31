@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | JAICHA TECH</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .dashboard {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #11243a, #1b3857);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #263d57;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            color: #e5b83e;
+            margin-bottom: 10px;
+        }
+
+        .profile {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .profile input {
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #52677e;
+            background: #07111f;
+            color: white;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background: #e5b83e;
+            color: #07111f;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .section-title {
+            color: #e5b83e;
+            margin: 35px 0 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            display: block;
+            background: #11243a;
+            border: 1px solid #263d57;
+            padding: 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            border-color: #e5b83e;
+        }
+
+        .dashboard-card h3 {
+            color: #e5b83e;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card p {
+            color: #c2cedb;
+        }
+
+        .progress-box {
+            background: #11243a;
+            border: 1px solid #263d57;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #263d57;
+            border-radius: 20px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #e5b83e;
+            transition: width 0.4s;
+        }
+
+        .notice {
+            background: #0c1929;
+            border-left: 4px solid #e5b83e;
+            padding: 18px;
+            margin-top: 30px;
+            color: #c2cedb;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../index.html" class="logo">
+        JAICHA <span>TECH</span>
+    </a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../courses/index.html">Courses</a>
+        <a href="../resources/index.html">Resources</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome">
+        <h1>Student Dashboard</h1>
+
+        <p>Welcome to JAICHA TECH Learning Platform.</p>
+        <p>Learn. Build. Innovate.</p>
+
+        <div class="profile">
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your full name"
+                maxlength="60"
+            >
+
+            <button class="main-btn" onclick="saveProfile()">
+                Save Profile
+            </button>
+        </div>
+
+        <p id="profileMessage"></p>
+    </section>
+
+    <h2 class="section-title">Learning Overview</h2>
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>My Courses</h3>
+            <p>14 learning programmes available.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Completed Lessons</h3>
+            <p id="completedLessons">0 lessons completed</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Examinations</h3>
+            <p>Access your programming tests.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>My Progress</h3>
+            <p id="progressText">0% recorded progress</p>
+        </div>
+
+    </section>
+
+    <div class="progress-box">
+        <h3>Learning Progress</h3>
+        <p id="progressDescription">Keep learning to make progress.</p>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <h2 class="section-title">My Learning Centre</h2>
+
+    <section class="dashboard-grid">
+
+        <a href="../courses/index.html" class="dashboard-card">
+            <h3>All Courses</h3>
+            <p>Explore all available learning programmes.</p>
+        </a>
+
+        <a href="../examinations/index.html" class="dashboard-card">
+            <h3>Examination Centre</h3>
+            <p>Take tests and check your examination results.</p>
+        </a>
+
+        <a href="../resources/index.html" class="dashboard-card">
+            <h3>Resource Library</h3>
+            <p>Find learning materials and course resources.</p>
+        </a>
+
+    </section>
+
+    <h2 class="section-title">Programming Academy</h2>
+
+    <section class="dashboard-grid">
+
+        <a href="../courses/html/index.html" class="dashboard-card">
+            <h3>HTML</h3>
+            <p>Learn website structure.</p>
+        </a>
+
+        <a href="../courses/css/index.html" class="dashboard-card">
+            <h3>CSS</h3>
+            <p>Learn website styling and design.</p>
+        </a>
+
+        <a href="../courses/javascript/index.html" class="dashboard-card">
+            <h3>JavaScript</h3>
+            <p>Learn interactive web development.</p>
+        </a>
+
+        <a href="../courses/python/index.html" class="dashboard-card">
+            <h3>Python</h3>
+            <p>Learn programming from beginner to advanced.</p>
+        </a>
+
+        <a href="../courses/c/index.html" class="dashboard-card">
+            <h3>C Programming</h3>
+            <p>Learn structured programming.</p>
+        </a>
+
+        <a href="../courses/cpp/index.html" class="dashboard-card">
+            <h3>C++</h3>
+            <p>Learn object-oriented programming.</p>
+        </a>
+
+        <a href="../courses/java/index.html" class="dashboard-card">
+            <h3>Java</h3>
+            <p>Learn Java development.</p>
+        </a>
+
+        <a href="../courses/php/index.html" class="dashboard-card">
+            <h3>PHP</h3>
+            <p>Learn server-side web programming.</p>
+        </a>
+
+    </section>
+
+    <h2 class="section-title">Technology Academies</h2>
+
+    <section class="dashboard-grid">
+
+        <a href="../termux/index.html" class="dashboard-card">
+            <h3>Termux Academy</h3>
+            <p>Learn Android terminal and Linux commands.</p>
+        </a>
+
+        <a href="../windows/index.html" class="dashboard-card">
+            <h3>Windows Technology</h3>
+            <p>Installation, configuration and troubleshooting.</p>
+        </a>
+
+        <a href="../phone-technology/index.html" class="dashboard-card">
+            <h3>Mobile Technology</h3>
+            <p>Android, ADB, Fastboot and mobile troubleshooting.</p>
+        </a>
+
+        <a href="../networking/index.html" class="dashboard-card">
+            <h3>Networking Academy</h3>
+            <p>Learn computer networking and Wi-Fi.</p>
+        </a>
+
+        <a href="../cybersecurity/index.html" class="dashboard-card">
+            <h3>Cybersecurity</h3>
+            <p>Learn ethical and defensive cybersecurity.</p>
+        </a>
+
+        <a href="../database/index.html" class="dashboard-card">
+            <h3>Database Academy</h3>
+            <p>Learn SQL and database management.</p>
+        </a>
+
+    </section>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        This is currently a static student dashboard.
+        Profile and progress information are stored locally in
+        the student's browser. Secure student accounts, shared
+        progress and central examination records will require
+        a connected backend.
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 JAICHA TECH. All Rights Reserved.</p>
+    <p>Learn. Build. Innovate.</p>
+</footer>
+
+<script>
+    // Student profile
+    const nameInput = document.getElementById("studentName");
+
+    nameInput.value =
+        localStorage.getItem("jaichaStudentName") || "";
+
+    function saveProfile() {
+        const name = nameInput.value.trim();
+
+        if (!name) {
+            alert("Please enter your name.");
+            return;
+        }
+
+        localStorage.setItem("jaichaStudentName", name);
+
+        document.getElementById("profileMessage").textContent =
+            "Profile saved successfully, " + name + "!";
+    }
+
+    // Learning progress
+    function updateProgress() {
+        const completed = JSON.parse(
+            localStorage.getItem("jaichaCompletedLessons") || "[]"
+        );
+
+        const totalLessons = 100;
+        const count = Array.isArray(completed)
+            ? completed.length
+            : 0;
+
+        const percentage = Math.min(
+            Math.round((count / totalLessons) * 100),
+            100
+        );
+
+        document.getElementById("completedLessons").textContent =
+            count + " lessons completed";
+
+        document.getElementById("progressText").textContent =
+            percentage + "% recorded progress";
+
+        document.getElementById("progressDescription").textContent =
+            count + " out of " + totalLessons +
+            " tracked lessons completed.";
+
+        document.getElementById("progressBar").style.width =
+            percentage + "%";
+    }
+
+    updateProgress();
+</script>
+
+</body>
+</html>

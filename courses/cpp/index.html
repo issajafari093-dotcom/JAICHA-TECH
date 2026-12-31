@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | Complete C++ Course</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f2bd50;--text:#edf3fa;--muted:#aab8c9;--line:#263b52;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{padding:35px 20px;background:linear-gradient(130deg,#101f32,#172b43);border-bottom:2px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:30px}
+header p{color:var(--muted)}
+.container{max-width:1100px;margin:auto;padding:20px}
+nav{background:var(--panel);padding:15px;border-radius:12px;margin:20px 0}
+nav a{color:var(--gold);margin:5px 12px 5px 0;display:inline-block;text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0;scroll-margin-top:15px}
+h2{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{color:#8fc8ff}
+p,li{color:#d4deea}
+pre{background:#050b13;padding:16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);color:#a9e5c9}
+code{color:#a9e5c9}
+.note{border-left:4px solid var(--gold);padding:10px 15px;background:#182b40;margin:15px 0}
+.exercise{border-left:4px solid var(--green);padding:10px 15px;background:#102b2a;margin:15px 0}
+button{background:var(--gold);color:#101820;border:0;padding:10px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
+.progress{height:12px;background:#263b52;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:.3s}
+.lesson{border-bottom:1px solid var(--line);padding:12px 0}
+.lesson label{cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>JAICHA TECH — C++ MASTERCLASS</h1>
+<p>Learn. Build. Innovate.</p>
+<p>Complete beginner-to-advanced programming course</p>
+</div>
+</header>
+
+<main class="container">
+<nav>
+<a href="../../index.html">Home</a>
+<a href="../index.html">All Courses</a>
+<a href="../../student/dashboard.html">Student Dashboard</a>
+</nav>
+
+<section>
+<h2>Course Overview</h2>
+<p>C++ is a general-purpose programming language used in software development, games, operating systems, embedded systems and high-performance applications.</p>
+<h3>What you will learn</h3>
+<ul>
+<li>Write and understand C++ programs.</li>
+<li>Work with variables, conditions, loops and functions.</li>
+<li>Understand pointers and memory.</li>
+<li>Build object-oriented programs.</li>
+<li>Work with files and the Standard Template Library.</li>
+<li>Create practical programming projects.</li>
+</ul>
+<div class="note"><b>Requirements:</b> A computer, a C++ compiler such as GCC/G++, and a code editor such as VS Code.</div>
+</section>
+
+<section>
+<h2>Learning Progress</h2>
+<p>Completed lessons: <strong id="count">0</strong> / 20</p>
+<div class="progress"><div id="bar"></div></div>
+<p><button onclick="resetProgress()">Reset Progress</button></p>
+</section>
+
+<section id="l1">
+<h2>Lesson 1: Introduction to C++</h2>
+<p>C++ is a compiled programming language developed by Bjarne Stroustrup. It extends the C programming language with features such as classes and object-oriented programming.</p>
+<h3>Where is C++ used?</h3>
+<ul>
+<li>Game engines and graphics applications.</li>
+<li>Desktop software.</li>
+<li>Operating-system components.</li>
+<li>Embedded and performance-sensitive systems.</li>
+<li>Scientific and engineering applications.</li>
+</ul>
+<h3>C++ compared with other languages</h3>
+<p>C++ provides direct control over memory and system resources. Python is generally easier to start with, while C++ gives programmers more control over performance and program structure.</p>
+</section>
+
+<section id="l2">
+<h2>Lesson 2: Installing the C++ Environment</h2>
+<p>To write C++, you need three main things:</p>
+<ol>
+<li>A text editor or IDE.</li>
+<li>A C++ compiler.</li>
+<li>A terminal to compile and run programs.</li>
+</ol>
+<h3>Installing GCC on Kali Linux</h3>
+<pre>sudo apt update
+sudo apt install build-essential
+g++ --version</pre>
+<p>The <code>build-essential</code> package provides GCC, G++ and other development tools.</p>
+<h3>Creating a project</h3>
+<pre>mkdir cpp-learning
+cd cpp-learning
+code .</pre>
+<p>Create a file named <code>main.cpp</code>.</p>
+<h3>Compiling and running</h3>
+<pre>g++ main.cpp -o main
+./main</pre>
+<div class="note">If the <code>code</code> command is unavailable, open VS Code from your applications menu and open the project folder.</div>
+</section>
+
+<section id="l3">
+<h2>Lesson 3: Your First C++ Program</h2>
+<pre>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, JAICHA TECH!" &lt;&lt; std::endl;
+    return 0;
+}</pre>
+<h3>Explanation</h3>
+<ul>
+<li><code>#include &lt;iostream&gt;</code> provides standard input and output tools.</li>
+<li><code>int main()</code> is the main function where execution begins.</li>
+<li><code>std::cout</code> displays output.</li>
+<li><code>&lt;&lt;</code> sends information to the output stream.</li>
+<li><code>std::endl</code> ends the line.</li>
+<li><code>return 0</code> indicates successful completion.</li>
+</ul>
+<h3>Comments</h3>
+<pre>// This is a single-line comment
+
+/*
+This is a
+multi-line comment
+*/</pre>
+</section>
+
+<section id="l4">
+<h2>Lesson 4: Variables and Data Types</h2>
+<p>A variable is a named storage location that holds a value.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    int age = 20;
+    double price = 1500.50;
+    char grade = 'A';
+    bool isStudent = true;
+    std::string name = "John";
+
+    std::cout &lt;&lt; name &lt;&lt; "\n";
+    std::cout &lt;&lt; age &lt;&lt; "\n";
+    return 0;
+}</pre>
+<h3>Common data types</h3>
+<ul>
+<li><code>int</code>: whole numbers.</li>
+<li><code>float</code>: decimal numbers with single precision.</li>
+<li><code>double</code>: decimal numbers with greater precision.</li>
+<li><code>char</code>: a single character.</li>
+<li><code>bool</code>: true or false.</li>
+<li><code>std::string</code>: text.</li>
+</ul>
+<h3>Constants</h3>
+<pre>const double PI = 3.14159;</pre>
+<p>A constant cannot be reassigned after initialization.</p>
+<h3>Type conversion</h3>
+<pre>int number = 10;
+double result = static_cast&lt;double&gt;(number);</pre>
+<p>Explicit conversion makes the intended type change clear.</p>
+</section>
+
+<section id="l5">
+<h2>Lesson 5: Input and Output</h2>
+<p>Use <code>std::cout</code> to display information and <code>std::cin</code> to receive input.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string name;
+    int age;
+
+    std::cout &lt;&lt; "Enter your name: ";
+    std::getline(std::cin, name);
+
+    std::cout &lt;&lt; "Enter your age: ";
+    std::cin &gt;&gt; age;
+
+    std::cout &lt;&lt; "Hello " &lt;&lt; name
+              &lt;&lt; ", age " &lt;&lt; age;
+
+    return 0;
+}</pre>
+<h3>Important input functions</h3>
+<ul>
+<li><code>std::cin</code>: reads formatted input.</li>
+<li><code>std::getline()</code>: reads a complete line of text.</li>
+<li><code>std::cout</code>: displays output.</li>
+<li><code>std::cerr</code>: displays error messages.</li>
+</ul>
+<div class="note">Mixing <code>cin</code> and <code>getline</code> may require <code>std::cin.ignore()</code> to remove the leftover newline.</div>
+</section>
+
+<section id="l6">
+<h2>Lesson 6: Operators and Expressions</h2>
+<h3>Arithmetic operators</h3>
+<pre>int a = 10, b = 3;
+
+std::cout &lt;&lt; a + b; // 13
+std::cout &lt;&lt; a - b; // 7
+std::cout &lt;&lt; a * b; // 30
+std::cout &lt;&lt; a / b; // 3
+std::cout &lt;&lt; a % b; // 1</pre>
+<h3>Comparison operators</h3>
+<p><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></p>
+<h3>Logical operators</h3>
+<ul>
+<li><code>&amp;&amp;</code>: logical AND.</li>
+<li><code>||</code>: logical OR.</li>
+<li><code>!</code>: logical NOT.</li>
+</ul>
+<h3>Assignment operators</h3>
+<pre>int score = 10;
+score += 5; // 15
+score -= 2; // 13
+score *= 2; // 26</pre>
+</section>
+
+<section id="l7">
+<h2>Lesson 7: Conditional Statements</h2>
+<p>Conditional statements allow a program to make decisions.</p>
+<h3>if and else</h3>
+<pre>int age = 18;
+
+if (age &gt;= 18) {
+    std::cout &lt;&lt; "Adult";
+} else {
+    std::cout &lt;&lt; "Minor";
+}</pre>
+<h3>else if</h3>
+<pre>int marks = 75;
+
+if (marks &gt;= 80) {
+    std::cout &lt;&lt; "A";
+} else if (marks &gt;= 65) {
+    std::cout &lt;&lt; "B";
+} else if (marks &gt;= 50) {
+    std::cout &lt;&lt; "C";
+} else {
+    std::cout &lt;&lt; "Fail";
+}</pre>
+<h3>switch statement</h3>
+<pre>int day = 2;
+
+switch (day) {
+    case 1:
+        std::cout &lt;&lt; "Monday";
+        break;
+    case 2:
+        std::cout &lt;&lt; "Tuesday";
+        break;
+    default:
+        std::cout &lt;&lt; "Unknown day";
+}</pre>
+</section>
+
+<section id="l8">
+<h2>Lesson 8: Loops</h2>
+<p>Loops repeat a block of code while a condition is satisfied.</p>
+<h3>for loop</h3>
+<pre>for (int i = 1; i &lt;= 5; i++) {
+    std::cout &lt;&lt; i &lt;&lt; "\n";
+}</pre>
+<h3>while loop</h3>
+<pre>int i = 1;
+
+while (i &lt;= 5) {
+    std::cout &lt;&lt; i &lt;&lt; "\n";
+    i++;
+}</pre>
+<h3>do-while loop</h3>
+<pre>int number = 1;
+
+do {
+    std::cout &lt;&lt; number &lt;&lt; "\n";
+    number++;
+} while (number &lt;= 5);</pre>
+<h3>break and continue</h3>
+<ul>
+<li><code>break</code> stops a loop.</li>
+<li><code>continue</code> skips the current iteration.</li>
+</ul>
+</section>
+
+<section id="l9">
+<h2>Lesson 9: Functions</h2>
+<p>A function is a reusable block of code that performs a specific task.</p>
+<pre>#include &lt;iostream&gt;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int result = add(10, 20);
+    std::cout &lt;&lt; result;
+    return 0;
+}</pre>
+<h3>Function components</h3>
+<ul>
+<li>Return type: the type of value returned.</li>
+<li>Function name: identifies the function.</li>
+<li>Parameters: inputs received by the function.</li>
+<li>Body: instructions executed by the function.</li>
+<li>Return statement: sends a value back.</li>
+</ul>
+<h3>Void functions</h3>
+<pre>void greet() {
+    std::cout &lt;&lt; "Welcome!";
+}</pre>
+<h3>Function overloading</h3>
+<pre>int add(int a, int b) {
+    return a + b;
+}
+
+double add(double a, double b) {
+    return a + b;
+}</pre>
+<h3>Default parameters</h3>
+<pre>void welcome(std::string name = "Student") {
+    std::cout &lt;&lt; "Welcome " &lt;&lt; name;
+}</pre>
+</section>
+
+<section id="l10">
+<h2>Lesson 10: Arrays and Strings</h2>
+<h3>Arrays</h3>
+<p>An array stores multiple values of the same type in a fixed-size sequence.</p>
+<pre>int marks[5] = {70, 80, 65, 90, 75};
+
+for (int i = 0; i &lt; 5; i++) {
+    std::cout &lt;&lt; marks[i] &lt;&lt; "\n";
+}</pre>
+<p>Array indexes begin at zero. Accessing an index outside the array is an error in program logic and can cause undefined behavior.</p>
+<h3>Multidimensional arrays</h3>
+<pre>int matrix[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+std::cout &lt;&lt; matrix[1][2];</pre>
+<h3>Strings</h3>
+<pre>#include &lt;string&gt;
+
+std::string name = "Jaicha Tech";
+
+std::cout &lt;&lt; name.length();
+std::cout &lt;&lt; name[0];
+std::cout &lt;&lt; name.substr(0, 6);</pre>
+<h3>Vectors</h3>
+<p>A vector is a dynamic sequence that can grow or shrink.</p>
+<pre>#include &lt;vector&gt;
+
+std::vector&lt;int&gt; numbers = {10, 20, 30};
+numbers.push_back(40);
+
+std::cout &lt;&lt; numbers.size();</pre>
+</section>
+
+<section id="l11">
+<h2>Lesson 11: Pointers and References</h2>
+<p>A pointer stores the memory address of another object.</p>
+<pre>int number = 25;
+int* pointer = &amp;number;
+
+std::cout &lt;&lt; number &lt;&lt; "\n";
+std::cout &lt;&lt; &amp;number &lt;&lt; "\n";
+std::cout &lt;&lt; *pointer &lt;&lt; "\n";</pre>
+<h3>Pointer symbols</h3>
+<ul>
+<li><code>&amp;</code> obtains an object's address.</li>
+<li><code>*</code> declares a pointer or accesses the pointed-to value.</li>
+<li><code>nullptr</code> represents a pointer that points to no object.</li>
+</ul>
+<h3>References</h3>
+<pre>int value = 10;
+int&amp; reference = value;
+
+reference = 50;
+std::cout &lt;&lt; value;</pre>
+<p>A reference is another name for an existing object. Unlike a pointer, a reference must be initialized when declared.</p>
+<div class="note">Pointers require careful handling. Do not dereference null, invalid or expired pointers.</div>
+</section>
+
+<section id="l12">
+<h2>Lesson 12: Structures and Enumerations</h2>
+<h3>Structures</h3>
+<p>A structure groups related values into one type.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+struct Student {
+    std::string name;
+    int age;
+    double marks;
+};
+
+int main() {
+    Student student;
+    student.name = "Amina";
+    student.age = 19;
+    student.marks = 85.5;
+
+    std::cout &lt;&lt; student.name;
+}</pre>
+<h3>Enumerations</h3>
+<pre>enum class Level {
+    Beginner,
+    Intermediate,
+    Advanced
+};
+
+Level courseLevel = Level::Beginner;</pre>
+<p>Enumerations represent a limited set of named values.</p>
+</section>
+
+<section id="l13">
+<h2>Lesson 13: Object-Oriented Programming</h2>
+<p>Object-oriented programming (OOP) organizes software around classes and objects.</p>
+<h3>Class and object</h3>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class Student {
+public:
+    std::string name;
+    int age;
+
+    void introduce() {
+        std::cout &lt;&lt; "I am " &lt;&lt; name;
+    }
+};
+
+int main() {
+    Student s1;
+    s1.name = "Amina";
+    s1.age = 18;
+    s1.introduce();
+}</pre>
+<h3>Four major OOP concepts</h3>
+<ol>
+<li><b>Encapsulation:</b> combining data and methods while controlling access.</li>
+<li><b>Abstraction:</b> exposing important operations while hiding implementation details.</li>
+<li><b>Inheritance:</b> creating a class based on another class.</li>
+<li><b>Polymorphism:</b> allowing a common interface to have different implementations.</li>
+</ol>
+</section>
+
+<section id="l14">
+<h2>Lesson 14: Constructors and Destructors</h2>
+<p>A constructor initializes an object. A destructor runs when an object's lifetime ends.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class Student {
+public:
+    std::string name;
+
+    Student(std::string studentName)
+        : name(studentName) {
+        std::cout &lt;&lt; "Student created\n";
+    }
+
+    ~Student() {
+        std::cout &lt;&lt; "Student object ended\n";
+    }
+};
+
+int main() {
+    Student s("Amina");
+    std::cout &lt;&lt; s.name;
+}</pre>
+<h3>Constructor types</h3>
+<ul>
+<li>Default constructor.</li>
+<li>Parameterized constructor.</li>
+<li>Copy constructor.</li>
+<li>Move constructor.</li>
+</ul>
+<p>Member initializer lists are commonly used to initialize class members efficiently.</p>
+</section>
+
+<section id="l15">
+<h2>Lesson 15: Inheritance and Polymorphism</h2>
+<h3>Inheritance</h3>
+<pre>class Animal {
+public:
+    void eat() {
+        std::cout &lt;&lt; "Eating\n";
+    }
+};
+
+class Dog : public Animal {
+public:
+    void bark() {
+        std::cout &lt;&lt; "Barking\n";
+    }
+};</pre>
+<h3>Polymorphism with virtual functions</h3>
+<pre>#include &lt;iostream&gt;
+
+class Animal {
+public:
+    virtual void sound() const {
+        std::cout &lt;&lt; "Animal sound\n";
+    }
+
+    virtual ~Animal() = default;
+};
+
+class Dog : public Animal {
+public:
+    void sound() const override {
+        std::cout &lt;&lt; "Dog sound\n";
+    }
+};</pre>
+<p>A virtual function enables runtime polymorphism when called through a base-class pointer or reference.</p>
+<h3>Access modifiers</h3>
+<ul>
+<li><code>public</code>: accessible from outside the class.</li>
+<li><code>private</code>: accessible within the class and its friends.</li>
+<li><code>protected</code>: accessible within the class and derived classes.</li>
+</ul>
+</section>
+
+<section id="l16">
+<h2>Lesson 16: File Handling</h2>
+<p>C++ uses file stream classes from the <code>&lt;fstream&gt;</code> header.</p>
+<h3>Writing to a file</h3>
+<pre>#include &lt;fstream&gt;
+
+int main() {
+    std::ofstream file("students.txt");
+
+    if (file.is_open()) {
+        file &lt;&lt; "Amina, 85\n";
+        file.close();
+    }
+}</pre>
+<h3>Reading a file</h3>
+<pre>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::ifstream file("students.txt");
+    std::string line;
+
+    while (std::getline(file, line)) {
+        std::cout &lt;&lt; line &lt;&lt; "\n";
+    }
+}</pre>
+<h3>Appending</h3>
+<pre>std::ofstream file("students.txt", std::ios::app);
+file &lt;&lt; "John, 90\n";</pre>
+<p>Always check whether a file opened successfully before using it.</p>
+</section>
+
+<section id="l17">
+<h2>Lesson 17: Exception Handling</h2>
+<p>Exceptions provide a way to report and handle exceptional conditions.</p>
+<pre>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+
+int main() {
+    int age = -1;
+
+    try {
+        if (age &lt; 0) {
+            throw std::runtime_error("Age cannot be negative");
+        }
+
+        std::cout &lt;&lt; age;
+    }
+    catch (const std::exception&amp; error) {
+        std::cout &lt;&lt; "Error: " &lt;&lt; error.what();
+    }
+
+    return 0;
+}</pre>
+<h3>Keywords</h3>
+<ul>
+<li><code>try</code>: contains code that may throw an exception.</li>
+<li><code>throw</code>: raises an exception.</li>
+<li><code>catch</code>: handles a matching exception.</li>
+</ul>
+<p>Use exceptions for exceptional situations, not as a replacement for ordinary conditional logic.</p>
+</section>
+
+<section id="l18">
+<h2>Lesson 18: Standard Template Library (STL)</h2>
+<p>The STL provides reusable containers, algorithms and iterators.</p>
+<h3>Vector</h3>
+<pre>#include &lt;vector&gt;
+
+std::vector&lt;int&gt; scores = {60, 70, 80};
+scores.push_back(90);</pre>
+<h3>Map</h3>
+<pre>#include &lt;map&gt;
+#include &lt;string&gt;
+
+std::map&lt;std::string, int&gt; marks;
+marks["Amina"] = 85;
+marks["John"] = 90;</pre>
+<h3>Set</h3>
+<pre>#include &lt;set&gt;
+
+std::set&lt;int&gt; numbers = {3, 1, 2, 2};</pre>
+<p>A set stores unique values in sorted order by default.</p>
+<h3>Algorithms</h3>
+<pre>#include &lt;algorithm&gt;
+#include &lt;vector&gt;
+
+std::vector&lt;int&gt; numbers = {5, 2, 8, 1};
+
+std::sort(numbers.begin(), numbers.end());
+
+auto found = std::find(
+    numbers.begin(),
+    numbers.end(),
+    5
+);</pre>
+<h3>Other useful STL components</h3>
+<ul>
+<li><code>queue</code>: first-in, first-out collection.</li>
+<li><code>stack</code>: last-in, first-out collection.</li>
+<li><code>list</code>: doubly linked list.</li>
+<li><code>unordered_map</code>: hash-based key-value container.</li>
+<li><code>pair</code>: stores two associated values.</li>
+</ul>
+</section>
+
+<section id="l19">
+<h2>Lesson 19: Memory Management and Modern C++</h2>
+<h3>Automatic storage</h3>
+<pre>int number = 10;</pre>
+<p>Local variables normally have automatic storage duration and are cleaned up when their scope ends.</p>
+<h3>Dynamic allocation</h3>
+<p>Dynamic memory can be useful when an object's lifetime or size must be managed independently of a local scope. Modern C++ usually prefers smart pointers and standard containers.</p>
+<h3>Smart pointers</h3>
+<pre>#include &lt;memory&gt;
+
+int main() {
+    auto number = std::make_unique&lt;int&gt;(42);
+    return 0;
+}</pre>
+<p><code>std::unique_ptr</code> manages exclusive ownership automatically.</p>
+<pre>#include &lt;memory&gt;
+
+int main() {
+    auto number = std::make_shared&lt;int&gt;(42);
+    auto another = number;
+}</pre>
+<p><code>std::shared_ptr</code> allows shared ownership.</p>
+<h3>Modern C++ features</h3>
+<ul>
+<li><code>auto</code>: lets the compiler deduce a variable's type.</li>
+<li><code>const</code>: prevents modification through that name.</li>
+<li><code>nullptr</code>: a null pointer value.</li>
+<li>Range-based loops: iterate through collections.</li>
+<li>Lambda expressions: create small callable functions.</li>
+</ul>
+<pre>std::vector&lt;int&gt; values = {1, 2, 3};
+
+for (const auto&amp; value : values) {
+    std::cout &lt;&lt; value &lt;&lt; "\n";
+}
+
+auto square = [](int x) {
+    return x * x;
+};</pre>
+<div class="note">Avoid unnecessary manual <code>new</code> and <code>delete</code>. Prefer vectors, strings, and smart pointers to reduce memory-management mistakes.</div>
+</section>
+
+<section id="l20">
+<h2>Lesson 20: Practical C++ Projects</h2>
+<h3>Project 1: Simple Calculator</h3>
+<pre>#include &lt;iostream&gt;
+
+int main() {
+    double a, b;
+    char operation;
+
+    std::cout &lt;&lt; "First number: ";
+    std::cin &gt;&gt; a;
+
+    std::cout &lt;&lt; "Operator (+ - * /): ";
+    std::cin &gt;&gt; operation;
+
+    std::cout &lt;&lt; "Second number: ";
+    std::cin &gt;&gt; b;
+
+    switch (operation) {
+        case '+': std::cout &lt;&lt; a + b; break;
+        case '-': std::cout &lt;&lt; a - b; break;
+        case '*': std::cout &lt;&lt; a * b; break;
+        case '/':
+            if (b != 0) std::cout &lt;&lt; a / b;
+            else std::cout &lt;&lt; "Cannot divide by zero";
+            break;
+        default:
+            std::cout &lt;&lt; "Invalid operator";
+    }
+
+    return 0;
+}</pre>
+<h3>Project 2: Student Marks Manager</h3>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct Student {
+    std::string name;
+    double marks;
+};
+
+int main() {
+    std::vector&lt;Student&gt; students;
+    int count;
+
+    std::cout &lt;&lt; "Number of students: ";
+    std::cin &gt;&gt; count;
+
+    for (int i = 0; i &lt; count; i++) {
+        Student student;
+
+        std::cout &lt;&lt; "Student name: ";
+        std::cin &gt;&gt; student.name;
+
+        std::cout &lt;&lt; "Marks: ";
+        std::cin &gt;&gt; student.marks;
+
+        students.push_back(student);
+    }
+
+    for (const auto&amp; student : students) {
+        std::cout &lt;&lt; student.name
+                  &lt;&lt; " : " &lt;&lt; student.marks
+                  &lt;&lt; "\n";
+    }
+
+    return 0;
+}</pre>
+<h3>Project 3: Personal Contact Book</h3>
+<p>Build a program that allows users to add, display, search and save contacts. Use structures, vectors and file handling.</p>
+<h3>Project 4: Library Management System</h3>
+<p>Create a program that records books, searches for books, tracks borrowing and saves records to files.</p>
+</section>
+
+<section>
+<h2>Practice Questions</h2>
+<div class="exercise">
+<b>1. Multiple choice:</b> Which function is the normal entry point of a C++ program?
+<p>A. start() &nbsp; B. main() &nbsp; C. run() &nbsp; D. begin()</p>
+</div>
+<div class="exercise">
+<b>2. True or false:</b> A C++ array normally starts indexing at zero.
+</div>
+<div class="exercise">
+<b>3. Short answer:</b> Explain the difference between a pointer and a reference.
+</div>
+<div class="exercise">
+<b>4. Practical:</b> Write a program that receives three numbers and displays the largest.
+</div>
+<div class="exercise">
+<b>5. Debugging:</b> Find and correct the problem:
+<pre>int age = 18;
+
+if (age = 18) {
+    std::cout &lt;&lt; "Age is 18";
+}</pre>
+</div>
+<div class="exercise">
+<b>6. Coding:</b> Create a function that calculates the average of five marks.
+</div>
+<div class="exercise">
+<b>7. Practical:</b> Create a class called <code>Book</code> with a title, author and method to display its details.
+</div>
+</section>
+
+<section>
+<h2>Final C++ Challenge</h2>
+<p>Build a complete Student Management System with the following features:</p>
+<ol>
+<li>Register students.</li>
+<li>Store student names and marks.</li>
+<li>Display all registered students.</li>
+<li>Search for a student.</li>
+<li>Calculate average marks.</li>
+<li>Determine grades.</li>
+<li>Save records to a file.</li>
+<li>Load records when the program starts.</li>
+<li>Handle invalid input and file errors.</li>
+</ol>
+<div class="note"><b>Completion standard:</b> Your program should compile, run, handle invalid input and demonstrate functions, structures or classes, vectors and file handling.</div>
+</section>
+
+<section>
+<h2>Lesson Completion Checklist</h2>
+<p>Tick each lesson after studying and practising it.</p>
+<div id="checklist"></div>
+</section>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>C++ Complete Course</p>
+</footer>
+</main>
+
+<script>
+const lessons = [
+"Introduction to C++",
+"Installing the C++ Environment",
+"Your First C++ Program",
+"Variables and Data Types",
+"Input and Output",
+"Operators and Expressions",
+"Conditional Statements",
+"Loops",
+"Functions",
+"Arrays and Strings",
+"Pointers and References",
+"Structures and Enumerations",
+"Object-Oriented Programming",
+"Constructors and Destructors",
+"Inheritance and Polymorphism",
+"File Handling",
+"Exception Handling",
+"Standard Template Library",
+"Memory Management and Modern C++",
+"Practical C++ Projects"
+];
+
+const key = "jaichaCppCompleted";
+let completed = JSON.parse(localStorage.getItem(key) || "[]");
+
+function render() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const div = document.createElement("div");
+        div.className = "lesson";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+
+            localStorage.setItem(key, JSON.stringify(completed));
+            updateProgress();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(" " + (index + 1) + ". " + lesson));
+        div.appendChild(label);
+        container.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const total = lessons.length;
+    const done = completed.length;
+    document.getElementById("count").textContent = done;
+    document.getElementById("bar").style.width =
+        (done / total * 100) + "%";
+}
+
+function resetProgress() {
+    if (confirm("Reset all C++ lesson progress?")) {
+        completed = [];
+        localStorage.removeItem(key);
+        render();
+    }
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Academy | JAICHA TECH</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f5bd4f;--text:#edf3fb;--muted:#a9b8ca;--line:#263b53;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{background:#0d1b2d;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header a{color:var(--gold);text-decoration:none}
+.brand{font-size:21px;font-weight:bold}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{font-size:14px}
+.hero{padding:55px 6%;background:linear-gradient(120deg,#102b45,#101a2a)}
+.hero h1{font-size:clamp(30px,5vw,48px);color:var(--gold);margin:0}
+.hero p{max-width:750px;color:var(--muted)}
+.tag{display:inline-block;border:1px solid #85652d;color:var(--gold);padding:5px 12px;border-radius:20px;font-size:12px}
+.container{max-width:1150px;margin:auto;padding:25px 5%}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+.sidebar,.lesson,.info{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.sidebar{padding:18px;position:sticky;top:12px;max-height:85vh;overflow:auto}
+.sidebar h3{color:var(--gold);margin-top:0}
+.sidebar a{display:block;color:var(--muted);text-decoration:none;padding:8px;border-radius:7px;font-size:14px}
+.sidebar a:hover{background:#20344c;color:var(--gold)}
+.lesson{padding:25px;margin-bottom:20px;scroll-margin-top:20px}
+h2{color:var(--gold);margin-top:0}
+h3{color:#f0ca7d}
+p,li{color:#d4dfeb}
+code{background:#07111f;color:#8ee5c2;padding:2px 5px;border-radius:4px}
+pre{background:#07111f;border:1px solid var(--line);padding:16px;border-radius:9px;overflow-x:auto;color:#9ce9c5}
+.diagram{background:#081625;border:1px solid var(--line);padding:12px;border-radius:10px;margin:20px 0;overflow:hidden}
+.diagram svg{width:100%;height:auto;display:block;max-height:340px}
+.diagram text{font-family:Arial,sans-serif;font-size:13px;fill:#fff}
+.node{fill:#173654;stroke:#f5bd4f;stroke-width:2}
+.arrow{stroke:#f5bd4f;stroke-width:2;fill:none}
+.info{padding:17px;margin:15px 0}
+.warning{border-left:4px solid var(--gold)}
+.tip{border-left:4px solid var(--green)}
+.question{background:#0a1828;padding:12px;border-radius:8px;margin:10px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:var(--muted)}
+.check input{margin-top:7px;accent-color:var(--gold)}
+button{background:var(--gold);border:0;border-radius:7px;padding:10px 16px;font-weight:bold;cursor:pointer}
+.progress{height:10px;background:#26384d;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--green);transition:.3s}
+table{width:100%;border-collapse:collapse;min-width:400px}
+td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+.table-wrap{overflow-x:auto}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:relative;max-height:350px}.lesson{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">JAICHA <span style="color:#f5bd4f">TECH</span></div>
+ <nav>
+  <a href="../index.html">Home</a>
+  <a href="../courses/index.html">Courses</a>
+  <a href="../student/dashboard.html">Student Dashboard</a>
+  <a href="../examinations/index.html">Examinations</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <span class="tag">TECHNOLOGY ACADEMY · COURSE 14</span>
+ <h1>Database Academy</h1>
+ <p>Learn how information is stored, organised, retrieved and protected. Master database fundamentals, SQL, relationships, SQLite and practical database development.</p>
+ <p><strong>Learn. Build. Innovate.</strong></p>
+</section>
+
+<div class="container">
+ <div class="info tip">
+  <strong>Course objective:</strong> Build a strong foundation in database design and SQL, then create practical database applications using SQLite and programming languages.
+ </div>
+
+ <div class="info">
+  <strong>Course progress</strong>
+  <p id="progressText">0 of 20 lessons completed</p>
+  <div class="progress"><div id="progressBar"></div></div>
+ </div>
+
+ <div class="layout">
+ <aside class="sidebar">
+  <h3>Course contents</h3>
+  <a href="#l1">1. Introduction to Databases</a>
+  <a href="#l2">2. Database Types</a>
+  <a href="#l3">3. Database Structure</a>
+  <a href="#l4">4. Introduction to SQL</a>
+  <a href="#l5">5. CREATE DATABASE and TABLE</a>
+  <a href="#l6">6. INSERT Data</a>
+  <a href="#l7">7. SELECT Data</a>
+  <a href="#l8">8. WHERE and Filtering</a>
+  <a href="#l9">9. UPDATE and DELETE</a>
+  <a href="#l10">10. Data Types</a>
+  <a href="#l11">11. Primary and Foreign Keys</a>
+  <a href="#l12">12. Relationships</a>
+  <a href="#l13">13. SQL JOINs</a>
+  <a href="#l14">14. Aggregate Functions</a>
+  <a href="#l15">15. Normalisation</a>
+  <a href="#l16">16. Indexes</a>
+  <a href="#l17">17. Transactions</a>
+  <a href="#l18">18. Database Security</a>
+  <a href="#l19">19. SQLite and Python Project</a>
+  <a href="#l20">20. Revision Questions</a>
+  <hr style="border-color:#263b53">
+  <a href="../courses/index.html">← All Courses</a>
+ </aside>
+
+ <main>
+
+ <section class="lesson" id="l1">
+ <h2>Lesson 1: Introduction to Databases</h2>
+ <p>A <strong>database</strong> is an organised collection of information stored so it can be accessed, managed and updated efficiently.</p>
+ <h3>Why databases are important</h3>
+ <ul>
+  <li>Store large amounts of information.</li>
+  <li>Retrieve information quickly.</li>
+  <li>Update records consistently.</li>
+  <li>Reduce unnecessary duplication.</li>
+  <li>Control access to information.</li>
+  <li>Support applications and business operations.</li>
+ </ul>
+ <h3>Examples of database applications</h3>
+ <ul>
+  <li>School student registration systems.</li>
+  <li>Banking applications.</li>
+  <li>Hospital patient records.</li>
+  <li>Online shopping systems.</li>
+  <li>Library management systems.</li>
+  <li>Social media platforms.</li>
+ </ul>
+ <div class="diagram">
+ <svg viewBox="0 0 600 240" role="img" aria-label="Applications connected to a central database">
+  <rect class="node" x="220" y="85" width="160" height="75" rx="10"/>
+  <ellipse cx="300" cy="105" rx="55" ry="13" fill="#f5bd4f"/>
+  <path d="M245 105 V140 Q300 165 355 140 V105" fill="#173654" stroke="#f5bd4f" stroke-width="2"/>
+  <text x="300" y="132" text-anchor="middle">DATABASE</text>
+  <rect class="node" x="15" y="20" width="140" height="50" rx="8"/>
+  <rect class="node" x="445" y="20" width="140" height="50" rx="8"/>
+  <rect class="node" x="15" y="175" width="140" height="50" rx="8"/>
+  <rect class="node" x="445" y="175" width="140" height="50" rx="8"/>
+  <text x="85" y="50" text-anchor="middle">School app</text>
+  <text x="515" y="50" text-anchor="middle">Banking app</text>
+  <text x="85" y="205" text-anchor="middle">Library app</text>
+  <text x="515" y="205" text-anchor="middle">Shop app</text>
+  <path class="arrow" d="M155 45 L220 100 M445 45 L380 100 M155 200 L220 145 M445 200 L380 145"/>
+ </svg>
+ </div>
+ <h3>Important database terms</h3>
+ <ul>
+  <li><strong>Data:</strong> Raw facts or values.</li>
+  <li><strong>Information:</strong> Data organised to provide meaning.</li>
+  <li><strong>DBMS:</strong> Database Management System.</li>
+  <li><strong>Query:</strong> A request to retrieve or change information.</li>
+  <li><strong>Record:</strong> A collection of related fields.</li>
+  <li><strong>Field:</strong> One attribute of a record.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l2">
+ <h2>Lesson 2: Types of Databases</h2>
+ <h3>1. Relational databases</h3>
+ <p>Store information in tables made of rows and columns. Tables can be linked through keys.</p>
+ <p>Examples include SQLite, MySQL, PostgreSQL and Microsoft SQL Server.</p>
+ <h3>2. Document databases</h3>
+ <p>Store records as documents, often using JSON-like structures. They are useful for flexible data models.</p>
+ <h3>3. Key-value databases</h3>
+ <p>Store information as key-value pairs. They are commonly used for caching and fast lookups.</p>
+ <h3>4. Graph databases</h3>
+ <p>Represent information as nodes and relationships. They are useful for connected data such as social networks.</p>
+ <h3>5. In-memory databases</h3>
+ <p>Keep much of their data in memory to provide fast access.</p>
+ <h3>SQL and NoSQL</h3>
+ <p>SQL databases commonly use structured tables and relational operations. NoSQL is a broad category of databases that includes document, key-value, graph and other data models.</p>
+ <div class="info tip">Choose a database based on the application's data structure, reliability needs, scale, performance and development requirements.</div>
+ </section>
+
+ <section class="lesson" id="l3">
+ <h2>Lesson 3: Database Structure</h2>
+ <p>In a relational database, information is organised into tables.</p>
+ <h3>Example: Students table</h3>
+ <div class="table-wrap">
+ <table>
+ <tr><th>student_id</th><th>name</th><th>course</th><th>age</th></tr>
+ <tr><td>1</td><td>Amina</td><td>Computer</td><td>18</td></tr>
+ <tr><td>2</td><td>Daniel</td><td>Physics</td><td>19</td></tr>
+ <tr><td>3</td><td>Neema</td><td>Mathematics</td><td>18</td></tr>
+ </table>
+ </div>
+ <h3>Understand the structure</h3>
+ <ul>
+  <li><strong>Table:</strong> Students.</li>
+  <li><strong>Column:</strong> student_id, name, course or age.</li>
+  <li><strong>Row:</strong> One student's record.</li>
+  <li><strong>Value:</strong> One individual piece of data.</li>
+ </ul>
+ <div class="diagram">
+ <svg viewBox="0 0 600 240" role="img" aria-label="Database table showing columns and rows">
+  <rect x="50" y="35" width="500" height="165" fill="#101f32" stroke="#f5bd4f" stroke-width="2"/>
+  <rect x="50" y="35" width="500" height="40" fill="#173654"/>
+  <path d="M175 35 V200 M300 35 V200 M425 35 V200 M50 75 H550 M50 117 H550 M50 159 H550" stroke="#f5bd4f" fill="none"/>
+  <text x="112" y="61" text-anchor="middle">ID</text><text x="237" y="61" text-anchor="middle">Name</text><text x="362" y="61" text-anchor="middle">Course</text><text x="487" y="61" text-anchor="middle">Age</text>
+  <text x="112" y="102" text-anchor="middle">1</text><text x="237" y="102" text-anchor="middle">Amina</text><text x="362" y="102" text-anchor="middle">Computer</text><text x="487" y="102" text-anchor="middle">18</text>
+  <text x="112" y="145" text-anchor="middle">2</text><text x="237" y="145" text-anchor="middle">Daniel</text><text x="362" y="145" text-anchor="middle">Physics</text><text x="487" y="145" text-anchor="middle">19</text>
+  <text x="112" y="185" text-anchor="middle">3</text><text x="237" y="185" text-anchor="middle">Neema</text><text x="362" y="185" text-anchor="middle">Maths</text><text x="487" y="185" text-anchor="middle">18</text>
+ </svg>
+ </div>
+ </section>
+
+ <section class="lesson" id="l4">
+ <h2>Lesson 4: Introduction to SQL</h2>
+ <p>SQL stands for Structured Query Language. It is used to work with relational databases.</p>
+ <h3>Major SQL command groups</h3>
+ <ul>
+  <li><strong>DDL:</strong> Data Definition Language — CREATE, ALTER, DROP.</li>
+  <li><strong>DML:</strong> Data Manipulation Language — INSERT, UPDATE, DELETE.</li>
+  <li><strong>DQL:</strong> Data Query Language — SELECT.</li>
+  <li><strong>DCL:</strong> Data Control Language — GRANT, REVOKE in systems that support them.</li>
+  <li><strong>TCL:</strong> Transaction Control Language — COMMIT, ROLLBACK.</li>
+ </ul>
+ <h3>SQL statement example</h3>
+ <pre>SELECT name, course
+FROM students;</pre>
+ <p>This query retrieves the name and course columns from the students table.</p>
+ <h3>SQL rules</h3>
+ <ul>
+  <li>SQL keywords are commonly written in uppercase for readability.</li>
+  <li>Text values are normally enclosed in single quotes.</li>
+  <li>Statements commonly end with a semicolon.</li>
+  <li>Use the correct table and column names.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l5">
+ <h2>Lesson 5: Creating Databases and Tables</h2>
+ <p>Before storing records, you need a database and a suitable table structure.</p>
+ <h3>Create a database</h3>
+ <pre>CREATE DATABASE school_db;</pre>
+ <p>Some systems, including SQLite, create or open a database file through their application interface rather than using this SQL statement.</p>
+ <h3>Create a table</h3>
+ <pre>CREATE TABLE students (
+    student_id INTEGER PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    course VARCHAR(100),
+    age INTEGER
+);</pre>
+ <h3>Explanation</h3>
+ <ul>
+  <li><code>CREATE TABLE</code> creates a table.</li>
+  <li><code>student_id</code> identifies a student.</li>
+  <li><code>INTEGER</code> stores integer values.</li>
+  <li><code>PRIMARY KEY</code> uniquely identifies each row.</li>
+  <li><code>NOT NULL</code> prevents a missing value in that column.</li>
+ </ul>
+ <h3>Adding a column</h3>
+ <pre>ALTER TABLE students
+ADD COLUMN email VARCHAR(150);</pre>
+ <p>SQL features and exact data types vary between database systems.</p>
+ </section>
+
+ <section class="lesson" id="l6">
+ <h2>Lesson 6: Inserting Data</h2>
+ <p>The <code>INSERT</code> statement adds new records to a table.</p>
+ <pre>INSERT INTO students
+(student_id, name, course, age)
+VALUES
+(1, 'Amina', 'Computer', 18);
+
+INSERT INTO students
+(student_id, name, course, age)
+VALUES
+(2, 'Daniel', 'Physics', 19);</pre>
+ <h3>Insert multiple records</h3>
+ <pre>INSERT INTO students
+(student_id, name, course, age)
+VALUES
+(3, 'Neema', 'Mathematics', 18),
+(4, 'Peter', 'Chemistry', 20);</pre>
+ <h3>Important rules</h3>
+ <ul>
+  <li>Provide values in the same order as the named columns.</li>
+  <li>Use quotes for text values.</li>
+  <li>Use appropriate data types.</li>
+  <li>Do not duplicate a primary key.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l7">
+ <h2>Lesson 7: Retrieving Data with SELECT</h2>
+ <p>The <code>SELECT</code> statement retrieves information from database tables.</p>
+ <h3>Retrieve all columns</h3>
+ <pre>SELECT * FROM students;</pre>
+ <h3>Retrieve selected columns</h3>
+ <pre>SELECT name, course
+FROM students;</pre>
+ <h3>Sort records</h3>
+ <pre>SELECT *
+FROM students
+ORDER BY name ASC;</pre>
+ <h3>Limit the number of records</h3>
+ <pre>SELECT *
+FROM students
+LIMIT 5;</pre>
+ <h3>Remove duplicate results</h3>
+ <pre>SELECT DISTINCT course
+FROM students;</pre>
+ <div class="info tip">Selecting only the columns you need can make queries clearer and reduce unnecessary data transfer.</div>
+ </section>
+
+ <section class="lesson" id="l8">
+ <h2>Lesson 8: Filtering Data with WHERE</h2>
+ <p>The <code>WHERE</code> clause selects records that meet a condition.</p>
+ <h3>Equality</h3>
+ <pre>SELECT *
+FROM students
+WHERE course = 'Computer';</pre>
+ <h3>Comparison operators</h3>
+ <ul>
+  <li><code>=</code> Equal to.</li>
+  <li><code>!=</code> or <code><></code> Not equal to.</li>
+  <li><code>></code> Greater than.</li>
+  <li><code><</code> Less than.</li>
+  <li><code>>=</code> Greater than or equal to.</li>
+  <li><code><=</code> Less than or equal to.</li>
+ </ul>
+ <h3>Combine conditions</h3>
+ <pre>SELECT *
+FROM students
+WHERE age >= 18 AND course = 'Computer';</pre>
+ <h3>OR condition</h3>
+ <pre>SELECT *
+FROM students
+WHERE course = 'Physics'
+OR course = 'Chemistry';</pre>
+ <h3>Pattern matching</h3>
+ <pre>SELECT *
+FROM students
+WHERE name LIKE 'A%';</pre>
+ <p>This example finds names beginning with A in SQL systems that support this pattern syntax.</p>
+ </section>
+
+ <section class="lesson" id="l9">
+ <h2>Lesson 9: UPDATE and DELETE</h2>
+ <h3>UPDATE</h3>
+ <p>Updates existing records.</p>
+ <pre>UPDATE students
+SET course = 'Programming'
+WHERE student_id = 1;</pre>
+ <h3>DELETE</h3>
+ <p>Deletes records that match a condition.</p>
+ <pre>DELETE FROM students
+WHERE student_id = 2;</pre>
+ <h3>Important safety rule</h3>
+ <p>Always check your <code>WHERE</code> condition before running an UPDATE or DELETE statement. Without an appropriate condition, the statement may affect every row.</p>
+ <h3>Check records first</h3>
+ <pre>SELECT *
+FROM students
+WHERE student_id = 1;</pre>
+ <div class="info warning">Practise UPDATE and DELETE on a test database, not on important records. Keep a backup before making significant changes.</div>
+ </section>
+
+ <section class="lesson" id="l10">
+ <h2>Lesson 10: Database Data Types</h2>
+ <p>Data types determine what kind of information a column can store.</p>
+ <div class="table-wrap">
+ <table>
+ <tr><th>Type</th><th>Purpose</th><th>Example</th></tr>
+ <tr><td>INTEGER</td><td>Whole numbers</td><td>25</td></tr>
+ <tr><td>DECIMAL</td><td>Exact decimal values</td><td>125.50</td></tr>
+ <tr><td>REAL</td><td>Approximate numeric values</td><td>3.14</td></tr>
+ <tr><td>VARCHAR</td><td>Variable-length text</td><td>Amina</td></tr>
+ <tr><td>TEXT</td><td>Text content</td><td>Computer Studies</td></tr>
+ <tr><td>DATE</td><td>Date values</td><td>2026-12-31</td></tr>
+ <tr><td>BOOLEAN</td><td>True/false concepts</td><td>TRUE</td></tr>
+ <tr><td>BLOB</td><td>Binary data</td><td>File bytes</td></tr>
+ </table>
+ </div>
+ <p>Different database systems implement data types differently. SQLite uses a flexible storage-class system with type affinity rather than enforcing every declared type in the same way as some other databases.</p>
+ </section>
+
+ <section class="lesson" id="l11">
+ <h2>Lesson 11: Primary Keys and Foreign Keys</h2>
+ <h3>Primary key</h3>
+ <p>A primary key uniquely identifies a record in a table. It must be unique and cannot be NULL.</p>
+ <h3>Foreign key</h3>
+ <p>A foreign key references a key in another table. It helps maintain relationships and referential integrity.</p>
+ <h3>Example</h3>
+ <pre>CREATE TABLE courses (
+    course_id INTEGER PRIMARY KEY,
+    course_name TEXT NOT NULL
+);
+
+CREATE TABLE students (
+    student_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    course_id INTEGER,
+    FOREIGN KEY (course_id)
+      REFERENCES courses(course_id)
+);</pre>
+ <div class="diagram">
+ <svg viewBox="0 0 600 250" role="img" aria-label="Two related tables connected by a primary key and foreign key">
+  <rect class="node" x="20" y="40" width="240" height="170" rx="8"/>
+  <rect class="node" x="340" y="40" width="240" height="170" rx="8"/>
+  <text x="140" y="68" text-anchor="middle">COURSES</text>
+  <text x="140" y="105" text-anchor="middle">PK course_id</text>
+  <text x="140" y="135" text-anchor="middle">course_name</text>
+  <text x="460" y="68" text-anchor="middle">STUDENTS</text>
+  <text x="460" y="105" text-anchor="middle">PK student_id</text>
+  <text x="460" y="135" text-anchor="middle">name</text>
+  <text x="460" y="165" text-anchor="middle">FK course_id</text>
+  <path class="arrow" d="M260 105 H340"/>
+  <text x="300" y="90" text-anchor="middle">1 to many</text>
+ </svg>
+ </div>
+ <p>The same course can be associated with multiple students. The course_id in the students table references the courses table.</p>
+ </section>
+
+ <section class="lesson" id="l12">
+ <h2>Lesson 12: Database Relationships</h2>
+ <h3>One-to-one</h3>
+ <p>One record in a table is associated with one record in another table.</p>
+ <h3>One-to-many</h3>
+ <p>One record is associated with many records in another table. Example: one course can have many students.</p>
+ <h3>Many-to-many</h3>
+ <p>Many records in one table can relate to many records in another. A junction table is commonly used to represent this relationship.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 240" role="img" aria-label="Many to many relationship with junction table">
+  <rect class="node" x="15" y="80" width="150" height="75" rx="8"/>
+  <rect class="node" x="225" y="80" width="150" height="75" rx="8"/>
+  <rect class="node" x="435" y="80" width="150" height="75" rx="8"/>
+  <text x="90" y="112" text-anchor="middle">Students</text><text x="90" y="135" text-anchor="middle">Table</text>
+  <text x="300" y="112" text-anchor="middle">Enrollments</text><text x="300" y="135" text-anchor="middle">Junction table</text>
+  <text x="510" y="112" text-anchor="middle">Courses</text><text x="510" y="135" text-anchor="middle">Table</text>
+  <path class="arrow" d="M165 117 H225 M375 117 H435"/>
+ </svg>
+ </div>
+ <h3>Junction table example</h3>
+ <pre>CREATE TABLE enrollments (
+    student_id INTEGER,
+    course_id INTEGER,
+    enrollment_date TEXT,
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id)
+      REFERENCES students(student_id),
+    FOREIGN KEY (course_id)
+      REFERENCES courses(course_id)
+);</pre>
+ </section>
+
+ <section class="lesson" id="l13">
+ <h2>Lesson 13: SQL JOINs</h2>
+ <p>JOINs combine related records from two or more tables.</p>
+ <h3>INNER JOIN</h3>
+ <p>Returns records with matching values in both tables.</p>
+ <pre>SELECT students.name, courses.course_name
+FROM students
+INNER JOIN courses
+ON students.course_id = courses.course_id;</pre>
+ <h3>LEFT JOIN</h3>
+ <p>Returns every record from the left table and matching records from the right table. Unmatched right-side values are NULL.</p>
+ <pre>SELECT students.name, courses.course_name
+FROM students
+LEFT JOIN courses
+ON students.course_id = courses.course_id;</pre>
+ <h3>Other joins</h3>
+ <ul>
+  <li><strong>RIGHT JOIN:</strong> Includes all rows from the right table where supported.</li>
+  <li><strong>FULL OUTER JOIN:</strong> Includes matching and unmatched rows from both tables where supported.</li>
+  <li><strong>CROSS JOIN:</strong> Produces combinations of rows from both tables.</li>
+ </ul>
+ <div class="info tip">SQLite supports INNER JOIN and LEFT JOIN. Support for other join types depends on the SQLite version and database system.</div>
+ </section>
+
+ <section class="lesson" id="l14">
+ <h2>Lesson 14: Aggregate Functions</h2>
+ <p>Aggregate functions calculate a result from multiple rows.</p>
+ <h3>COUNT</h3>
+ <pre>SELECT COUNT(*)
+FROM students;</pre>
+ <h3>SUM</h3>
+ <pre>SELECT SUM(amount)
+FROM payments;</pre>
+ <h3>AVG</h3>
+ <pre>SELECT AVG(score)
+FROM results;</pre>
+ <h3>MIN and MAX</h3>
+ <pre>SELECT MIN(score), MAX(score)
+FROM results;</pre>
+ <h3>GROUP BY</h3>
+ <pre>SELECT course, COUNT(*) AS total_students
+FROM students
+GROUP BY course;</pre>
+ <h3>HAVING</h3>
+ <pre>SELECT course, COUNT(*) AS total
+FROM students
+GROUP BY course
+HAVING COUNT(*) > 5;</pre>
+ <p>GROUP BY creates groups of records, while HAVING filters the resulting groups.</p>
+ </section>
+
+ <section class="lesson" id="l15">
+ <h2>Lesson 15: Database Normalisation</h2>
+ <p>Normalisation is the process of organising relational data to reduce unnecessary duplication and improve consistency.</p>
+ <h3>Why normalisation matters</h3>
+ <ul>
+  <li>Reduces repeated information.</li>
+  <li>Helps prevent update anomalies.</li>
+  <li>Improves data consistency.</li>
+  <li>Makes relationships clearer.</li>
+ </ul>
+ <h3>First Normal Form (1NF)</h3>
+ <p>Each field should contain a single value, and each row should be identifiable.</p>
+ <h3>Second Normal Form (2NF)</h3>
+ <p>A table should be in 1NF, and non-key attributes should depend on the whole candidate key rather than only part of a composite key.</p>
+ <h3>Third Normal Form (3NF)</h3>
+ <p>A table should be in 2NF and avoid inappropriate transitive dependencies of non-key attributes on a key.</p>
+ <h3>Example of poor design</h3>
+ <pre>student_id | student_name | course_1 | course_2
+1          | Amina        | Python   | HTML</pre>
+ <p>Storing several courses in separate repeated columns makes the structure difficult to extend.</p>
+ <h3>Improved design</h3>
+ <pre>Students:
+student_id | student_name
+
+Courses:
+course_id | course_name
+
+Enrollments:
+student_id | course_id</pre>
+ <p>This separates the entities and represents student-course relationships through a junction table.</p>
+ </section>
+
+ <section class="lesson" id="l16">
+ <h2>Lesson 16: Database Indexes</h2>
+ <p>An index is a data structure that helps a database find records more efficiently.</p>
+ <h3>Create an index</h3>
+ <pre>CREATE INDEX idx_student_name
+ON students(name);</pre>
+ <h3>Why use indexes?</h3>
+ <ul>
+  <li>Improve some searches.</li>
+  <li>Support efficient filtering and joins.</li>
+  <li>Help with sorting in suitable queries.</li>
+ </ul>
+ <h3>Disadvantages</h3>
+ <ul>
+  <li>Use additional storage.</li>
+  <li>Can slow down inserts, updates and deletes because indexes must be maintained.</li>
+  <li>Too many indexes can reduce overall performance.</li>
+ </ul>
+ <p>Indexes should be designed based on actual query patterns and measured performance.</p>
+ </section>
+
+ <section class="lesson" id="l17">
+ <h2>Lesson 17: Database Transactions</h2>
+ <p>A transaction is a group of database operations treated as one logical unit.</p>
+ <h3>ACID properties</h3>
+ <ul>
+  <li><strong>Atomicity:</strong> The transaction completes as a unit or is rolled back.</li>
+  <li><strong>Consistency:</strong> The database remains valid according to its rules.</li>
+  <li><strong>Isolation:</strong> Concurrent transactions are controlled so they do not interfere incorrectly.</li>
+  <li><strong>Durability:</strong> Committed changes persist according to the database's guarantees.</li>
+ </ul>
+ <h3>Example transaction</h3>
+ <pre>BEGIN TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 100
+WHERE account_id = 1;
+
+UPDATE accounts
+SET balance = balance + 100
+WHERE account_id = 2;
+
+COMMIT;</pre>
+ <p>If an error occurs before committing, an application can roll back the transaction.</p>
+ <pre>ROLLBACK;</pre>
+ <p>Real financial applications also require validation, appropriate isolation, concurrency handling and secure access controls.</p>
+ </section>
+
+ <section class="lesson" id="l18">
+ <h2>Lesson 18: Database Security</h2>
+ <p>Database security protects stored information against unauthorised access, alteration, disclosure and loss.</p>
+ <h3>Important security practices</h3>
+ <ul>
+  <li>Use strong authentication.</li>
+  <li>Apply least-privilege access controls.</li>
+  <li>Use prepared statements for user input.</li>
+  <li>Back up databases regularly.</li>
+  <li>Encrypt sensitive data where appropriate.</li>
+  <li>Protect database files and credentials.</li>
+  <li>Keep database software updated.</li>
+  <li>Log and review important administrative activity.</li>
+ </ul>
+ <h3>SQL injection prevention</h3>
+ <p>Never build SQL commands by directly joining untrusted user input into a query. Use parameterised queries.</p>
+ <pre>SELECT * FROM students
+WHERE name = ?;</pre>
+ <p>The question mark is a parameter placeholder in database interfaces that support this syntax.</p>
+ <h3>Access control</h3>
+ <p>Applications should only be able to read or change the data they genuinely need. Avoid using powerful administrator credentials for everyday application tasks.</p>
+ <div class="info warning">Never publish real student records, passwords, private database files or connection credentials in a public repository.</div>
+ </section>
+
+ <section class="lesson" id="l19">
+ <h2>Lesson 19: SQLite and Python Practical Project</h2>
+ <p>SQLite is a lightweight relational database engine that stores a database in a file. It is useful for learning, desktop applications and small projects.</p>
+ <h3>Step 1: Check Python</h3>
+ <pre>python3 --version</pre>
+ <h3>Step 2: Create a project file</h3>
+ <pre>nano school_database.py</pre>
+ <h3>Step 3: Copy this complete Python program</h3>
+ <pre>import sqlite3
+
+# Create or open the database file
+connection = sqlite3.connect("school.db")
+
+# Create a cursor
+cursor = connection.cursor()
+
+# Create the students table
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    student_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    course TEXT NOT NULL,
+    age INTEGER
+)
+""")
+
+# Insert sample records safely
+cursor.execute(
+    "INSERT INTO students (name, course, age) VALUES (?, ?, ?)",
+    ("Amina", "Python", 18)
+)
+
+cursor.execute(
+    "INSERT INTO students (name, course, age) VALUES (?, ?, ?)",
+    ("Daniel", "Networking", 19)
+)
+
+# Save changes
+connection.commit()
+
+# Retrieve all students
+cursor.execute("""
+SELECT student_id, name, course, age
+FROM students
+ORDER BY student_id
+""")
+
+records = cursor.fetchall()
+
+print("SCHOOL STUDENT RECORDS")
+print("----------------------")
+
+for record in records:
+    print(record)
+
+# Close the connection
+connection.close()</pre>
+ <h3>Step 4: Run the program</h3>
+ <pre>python3 school_database.py</pre>
+ <h3>Understand the program</h3>
+ <ul>
+  <li><code>sqlite3</code> provides SQLite database support.</li>
+  <li><code>connect()</code> opens or creates the database file.</li>
+  <li><code>cursor()</code> creates an object for executing SQL statements.</li>
+  <li><code>execute()</code> runs a SQL statement.</li>
+  <li><code>commit()</code> saves changes.</li>
+  <li><code>fetchall()</code> retrieves all matching rows.</li>
+  <li><code>close()</code> closes the database connection.</li>
+ </ul>
+ <h3>Important improvement</h3>
+ <p>This beginner demonstration inserts sample students every time it runs. A real application should check for duplicate records or provide a user interface for adding records deliberately.</p>
+ <h3>Project extensions</h3>
+ <ol>
+  <li>Add a search function.</li>
+  <li>Add a student update function.</li>
+  <li>Add a student deletion function with confirmation.</li>
+  <li>Create a courses table.</li>
+  <li>Connect students and courses using foreign keys.</li>
+  <li>Create a simple HTML interface for the application using a suitable backend later.</li>
+ </ol>
+ </section>
+
+ <section class="lesson" id="l20">
+ <h2>Lesson 20: Revision Questions</h2>
+ <div class="question"><strong>1.</strong> Define a database.</div>
+ <div class="question"><strong>2.</strong> What is a DBMS?</div>
+ <div class="question"><strong>3.</strong> Differentiate relational and document databases.</div>
+ <div class="question"><strong>4.</strong> Explain tables, rows and columns.</div>
+ <div class="question"><strong>5.</strong> What does SQL stand for?</div>
+ <div class="question"><strong>6.</strong> Write an SQL statement to create a students table.</div>
+ <div class="question"><strong>7.</strong> What is the purpose of INSERT?</div>
+ <div class="question"><strong>8.</strong> Write a SELECT query that retrieves all students.</div>
+ <div class="question"><strong>9.</strong> Explain the WHERE clause.</div>
+ <div class="question"><strong>10.</strong> What is the difference between UPDATE and DELETE?</div>
+ <div class="question"><strong>11.</strong> Explain primary keys and foreign keys.</div>
+ <div class="question"><strong>12.</strong> Differentiate one-to-many and many-to-many relationships.</div>
+ <div class="question"><strong>13.</strong> What is an INNER JOIN?</div>
+ <div class="question"><strong>14.</strong> Explain COUNT, SUM and AVG.</div>
+ <div class="question"><strong>15.</strong> What are 1NF, 2NF and 3NF?</div>
+ <div class="question"><strong>16.</strong> Explain why indexes are useful.</div>
+ <div class="question"><strong>17.</strong> What are the four ACID properties?</div>
+ <div class="question"><strong>18.</strong> Why are parameterised queries important?</div>
+ <h3>Practical examination tasks</h3>
+ <ol>
+  <li>Design a database for a school.</li>
+  <li>Create students and courses tables.</li>
+  <li>Insert at least five sample records.</li>
+  <li>Retrieve records using SELECT and WHERE.</li>
+  <li>Connect related tables using a JOIN.</li>
+  <li>Write a Python program that stores and retrieves records using SQLite.</li>
+ </ol>
+ <div class="info tip"><strong>Final challenge:</strong> Build a School Management Database containing students, teachers, courses, subjects, enrollments and examination results. Include relationships, SQL queries, data validation and a secure backup plan.</div>
+ </section>
+
+ <div class="lesson">
+  <h2>Course completion</h2>
+  <p>Mark each lesson as completed after studying it. Progress is saved in this browser.</p>
+  <div id="checklist"></div>
+  <p id="finalStatus"></p>
+  <button onclick="resetProgress()">Reset course progress</button>
+ </div>
+
+ </main>
+ </div>
+</div>
+
+<footer>
+ <strong>JAICHA TECH</strong><br>
+ Learn. Build. Innovate.<br>
+ Database Academy
+</footer>
+
+<script>
+const lessonNames=[
+"Introduction to Databases","Database Types","Database Structure",
+"Introduction to SQL","Creating Databases and Tables","Inserting Data",
+"Retrieving Data with SELECT","WHERE and Filtering","UPDATE and DELETE",
+"Database Data Types","Primary and Foreign Keys","Database Relationships",
+"SQL JOINs","Aggregate Functions","Database Normalisation",
+"Database Indexes","Database Transactions","Database Security",
+"SQLite and Python Project","Revision Questions"
+];
+
+const storageKey="jaichaDatabaseCompleted";
+let completed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+
+function saveProgress(){
+ localStorage.setItem(storageKey,JSON.stringify(completed));
+ renderProgress();
+}
+
+function renderProgress(){
+ const box=document.getElementById("checklist");
+ box.innerHTML="";
+ lessonNames.forEach((name,index)=>{
+  const label=document.createElement("label");
+  label.className="check";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.checked=completed.includes(index);
+  input.addEventListener("change",()=>{
+   if(input.checked){
+    if(!completed.includes(index))completed.push(index);
+   }else{
+    completed=completed.filter(item=>item!==index);
+   }
+   saveProgress();
+  });
+  const span=document.createElement("span");
+  span.textContent=(index+1)+". "+name;
+  label.append(input,span);
+  box.appendChild(label);
+ });
+ const count=completed.length;
+ const percent=Math.round(count/lessonNames.length*100);
+ document.getElementById("progressText").textContent=
+ count+" of "+lessonNames.length+" lessons completed ("+percent+"%)";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("finalStatus").textContent=
+ count===lessonNames.length
+ ?"Congratulations! You have completed the Database Academy lessons."
+ :"Keep studying. Complete all lessons to finish this course.";
+}
+
+function resetProgress(){
+ if(confirm("Are you sure you want to reset your Database Academy progress?")){
+  completed=[];
+  saveProgress();
+ }
+}
+renderProgress();
+</script>
+</body>
+</html>

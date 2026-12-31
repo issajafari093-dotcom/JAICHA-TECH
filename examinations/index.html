@@ -1,0 +1,1041 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examination Centre | JAICHA TECH</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+.exam-container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.exam-hero {
+    background: linear-gradient(120deg,#11243a,#1b3857);
+    border: 1px solid #344c66;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.exam-hero h1 { color: #e5b83e; }
+
+.exam-panel {
+    background: #11243a;
+    border: 1px solid #263d57;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.exam-panel h2,
+.exam-panel h3 { color: #e5b83e; }
+
+select, input[type="text"], textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    background: #07111f;
+    border: 1px solid #52677e;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+    font-family: monospace;
+}
+
+button, .exam-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #e5b83e;
+    color: #07111f;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 6px 4px 6px 0;
+}
+
+button:hover, .exam-link:hover { background: white; }
+
+.question-card {
+    background: #11243a;
+    border: 1px solid #344c66;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 18px 0;
+}
+
+.question-card h3 {
+    color: #e5b83e;
+    margin-bottom: 15px;
+}
+
+.option {
+    display: block;
+    padding: 11px;
+    margin: 8px 0;
+    background: #0c1929;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #e5edf5;
+}
+
+.option input { margin-right: 10px; }
+
+.small-text {
+    color: #aebdce;
+    font-size: 13px;
+}
+
+#examArea, #resultArea, #practicalArea {
+    display: none;
+}
+
+.result-score {
+    font-size: 35px;
+    color: #e5b83e;
+    font-weight: bold;
+}
+
+.feedback {
+    margin-top: 12px;
+    color: #c2cedb;
+    line-height: 1.6;
+}
+
+.correct { border-left: 4px solid #35c98b; }
+.wrong { border-left: 4px solid #e66b6b; }
+
+.progress-track {
+    background: #263d57;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: #e5b83e;
+}
+
+.notice {
+    border-left: 4px solid #e5b83e;
+    background: #0c1929;
+    padding: 15px;
+    color: #c2cedb;
+    margin: 20px 0;
+}
+
+@media(max-width:600px) {
+    .exam-container { padding: 12px; }
+    .exam-panel { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../index.html" class="logo">JAICHA <span>TECH</span></a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../courses/index.html">Courses</a>
+        <a href="../student/dashboard.html">Students</a>
+    </nav>
+</header>
+
+<main class="exam-container">
+
+<section class="exam-hero">
+    <p class="tagline">LEARN. BUILD. INNOVATE.</p>
+    <h1>Examination Centre</h1>
+    <p>Test your knowledge, develop practical skills and measure your progress.</p>
+</section>
+
+<section class="exam-panel" id="selectionArea">
+    <h2>Start an Examination</h2>
+
+    <label for="courseSelect">Select Course</label>
+    <select id="courseSelect">
+        <option value="">Choose a course</option>
+    </select>
+
+    <label for="topicSelect">Select Topic</label>
+    <select id="topicSelect">
+        <option value="">Choose a topic</option>
+    </select>
+
+    <p class="small-text">
+        Each completed topic examination will have 10 questions.
+    </p>
+
+    <button onclick="startExam()">Start Examination</button>
+</section>
+
+<section id="examArea">
+
+    <div class="exam-panel">
+        <h2 id="examTitle">Examination</h2>
+        <p id="examDescription"></p>
+        <p id="questionCount"></p>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <form id="examForm">
+        <div id="questionsContainer"></div>
+
+        <button type="submit">Submit Examination</button>
+    </form>
+
+</section>
+
+<section id="resultArea" class="exam-panel">
+    <h2>Examination Results</h2>
+    <p class="result-score" id="finalScore"></p>
+    <p id="finalPercentage"></p>
+    <p id="finalFeedback"></p>
+
+    <div id="answerReview"></div>
+
+    <button onclick="restartExam()">Try Another Examination</button>
+</section>
+
+<section id="practicalArea" class="exam-panel">
+    <h2>Practical Assessment</h2>
+    <p>
+        Complete the practical task below. Your submission is
+        not automatically graded in this version.
+    </p>
+
+    <h3>Task: Create a Basic HTML Webpage</h3>
+    <p>
+        Write HTML code containing:
+    </p>
+    <ul>
+        <li>An HTML document declaration.</li>
+        <li>A page title.</li>
+        <li>A main heading.</li>
+        <li>A paragraph.</li>
+        <li>A hyperlink.</li>
+    </ul>
+
+    <textarea id="practicalAnswer"
+        placeholder="Write your HTML code here..."></textarea>
+
+    <button onclick="savePractical()">Save My Practical Work</button>
+
+    <p id="practicalMessage"></p>
+</section>
+
+<div class="notice">
+    <strong>Assessment notice:</strong>
+    Objective questions are marked automatically.
+    Practical work is saved locally for the learner and
+    requires review using a marking rubric.
+</div>
+
+</main>
+
+<footer>
+    <p>© 2026 JAICHA TECH. All Rights Reserved.</p>
+    <p>Learn. Build. Innovate.</p>
+</footer>
+
+<script>
+
+// ==================================
+// COURSE AND TOPIC CATALOGUE
+// ==================================
+
+const courses = {
+    "HTML": [
+        "Introduction to HTML",
+        "HTML Document Structure",
+        "HTML Elements and Attributes",
+        "Headings and Paragraphs",
+        "Links and Images",
+        "Lists and Tables",
+        "HTML Forms",
+        "Semantic HTML",
+        "Audio and Video",
+        "HTML Accessibility",
+        "Advanced HTML"
+    ],
+
+    "CSS": [
+        "Introduction to CSS",
+        "CSS Syntax and Selectors",
+        "Colors and Backgrounds",
+        "Typography",
+        "CSS Box Model",
+        "Margin, Padding and Borders",
+        "Display and Positioning",
+        "Flexbox",
+        "CSS Grid",
+        "Responsive Design",
+        "Transitions and Animations",
+        "Pseudo Classes and Elements",
+        "Advanced CSS"
+    ],
+
+    "JavaScript": [
+        "Introduction to JavaScript",
+        "Variables and Data Types",
+        "Operators",
+        "Conditional Statements",
+        "Loops",
+        "Functions",
+        "Arrays",
+        "Objects",
+        "DOM Manipulation",
+        "Events",
+        "Modern JavaScript",
+        "Asynchronous JavaScript",
+        "Error Handling",
+        "APIs and JSON"
+    ],
+
+    "Python": [
+        "Introduction to Python",
+        "First Python Program",
+        "Variables and Data Types",
+        "User Input",
+        "Operators",
+        "Conditional Statements",
+        "Loops",
+        "Functions",
+        "Lists",
+        "Tuples and Sets",
+        "Dictionaries",
+        "Strings",
+        "File Handling",
+        "Error Handling",
+        "Object-Oriented Programming",
+        "Modules",
+        "SQLite",
+        "JSON"
+    ],
+
+    "C Programming": [
+        "Introduction to C",
+        "GCC and Development Environment",
+        "First C Program",
+        "Variables and Data Types",
+        "Input and Output",
+        "Operators",
+        "Conditional Statements",
+        "Loops",
+        "Functions",
+        "Arrays",
+        "Strings",
+        "Pointers",
+        "Structures and Unions",
+        "Dynamic Memory",
+        "File Handling"
+    ],
+
+    "C++": [
+        "Introduction to C++",
+        "Compiler Setup",
+        "First C++ Program",
+        "Variables and Data Types",
+        "Input and Output",
+        "Operators",
+        "Conditions",
+        "Loops",
+        "Functions",
+        "Arrays and Strings",
+        "Pointers and References",
+        "Structures and Enums",
+        "Object-Oriented Programming",
+        "Inheritance and Polymorphism",
+        "File Handling",
+        "STL"
+    ],
+
+    "Java": [
+        "Introduction to Java",
+        "JDK, JRE and JVM",
+        "First Java Program",
+        "Variables and Data Types",
+        "Operators",
+        "User Input",
+        "Conditions and Switch",
+        "Loops",
+        "Methods",
+        "Arrays",
+        "Strings",
+        "Classes and Objects",
+        "Constructors",
+        "Encapsulation",
+        "Inheritance",
+        "Polymorphism",
+        "Interfaces",
+        "Exceptions",
+        "Collections",
+        "File Handling",
+        "JDBC"
+    ],
+
+    "PHP": [
+        "Introduction to PHP",
+        "Variables and Data Types",
+        "Operators",
+        "Conditions",
+        "Switch Statements",
+        "Loops",
+        "Functions",
+        "Arrays",
+        "Associative Arrays",
+        "String Functions",
+        "HTML Forms",
+        "GET and POST",
+        "Sessions and Cookies",
+        "File Handling",
+        "Object-Oriented PHP",
+        "PDO and SQLite",
+        "JSON"
+    ],
+
+    "Termux": [
+        "Introduction to Termux",
+        "Terminal Commands",
+        "Package Management",
+        "Files and Directories",
+        "Nano Editor",
+        "Python in Termux",
+        "Git",
+        "Curl",
+        "Storage Access",
+        "Process Management",
+        "Networking Commands",
+        "DNS",
+        "ADB Fundamentals",
+        "Cybersecurity Fundamentals"
+    ],
+
+    "Windows Technology": [
+        "Introduction to Windows",
+        "Windows Versions",
+        "Desktop and File Management",
+        "Windows Settings",
+        "System Information",
+        "BIOS and UEFI",
+        "Windows Installation",
+        "Bootable USB",
+        "Disk Management",
+        "Device Manager",
+        "Drivers",
+        "Networking",
+        "Command Prompt",
+        "PowerShell",
+        "Security and Recovery",
+        "Troubleshooting",
+        "Maintenance"
+    ],
+
+    "Mobile Technology": [
+        "Introduction to Mobile Technology",
+        "Android Architecture",
+        "Mobile Hardware",
+        "Android Settings",
+        "Application Management",
+        "USB Modes",
+        "Developer Options",
+        "ADB",
+        "Fastboot",
+        "Android Updates",
+        "Recovery",
+        "Mobile Networking",
+        "Mobile Security",
+        "Battery and Charging",
+        "Troubleshooting",
+        "Android Development"
+    ],
+
+    "Networking": [
+        "Introduction to Networking",
+        "Network Types",
+        "Network Topologies",
+        "Networking Devices",
+        "OSI Model",
+        "TCP/IP Model",
+        "IP Addressing",
+        "Private and Public IP",
+        "Subnet Masks",
+        "Subnetting",
+        "MAC Addresses",
+        "DNS",
+        "DHCP",
+        "Network Protocols",
+        "Ports and Services",
+        "Routing",
+        "Wi-Fi Fundamentals",
+        "Network Mapping",
+        "Network Troubleshooting",
+        "Network Security"
+    ],
+
+    "Cybersecurity": [
+        "Introduction to Cybersecurity",
+        "CIA Triad",
+        "Cyber Threats",
+        "Password Security",
+        "Authentication and Authorization",
+        "Network Security",
+        "Firewalls",
+        "Encryption",
+        "Linux Security",
+        "File Permissions",
+        "Web Security",
+        "Mobile Security",
+        "Vulnerabilities and Updates",
+        "Backups and Recovery",
+        "Incident Response",
+        "Ethical Cybersecurity"
+    ],
+
+    "Database": [
+        "Introduction to Databases",
+        "Database Types",
+        "Tables and Records",
+        "Introduction to SQL",
+        "CREATE Statements",
+        "INSERT Statements",
+        "SELECT Statements",
+        "WHERE Conditions",
+        "UPDATE and DELETE",
+        "Data Types",
+        "Primary and Foreign Keys",
+        "Relationships",
+        "SQL Joins",
+        "Aggregate Functions",
+        "Normalization",
+        "Indexes",
+        "Transactions",
+        "Database Security",
+        "SQLite with Python"
+    ]
+};
+
+
+// ==================================
+// HTML QUESTION BANK - TOPIC 1
+// ==================================
+
+const questionBank = {
+
+"HTML": {
+
+"Introduction to HTML": [
+
+{
+type:"single",
+question:"What does HTML stand for?",
+options:[
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Hyper Transfer Main Language",
+"Home Tool Markup Language"
+],
+answer:0,
+explanation:"HTML stands for HyperText Markup Language."
+},
+
+{
+type:"single",
+question:"What is the primary purpose of HTML?",
+options:[
+"To structure webpage content",
+"To style webpage appearance",
+"To manage databases",
+"To manage computer hardware"
+],
+answer:0,
+explanation:"HTML provides the structure and meaning of webpage content."
+},
+
+{
+type:"truefalse",
+question:"HTML is a markup language.",
+answer:true,
+explanation:"HTML describes the structure and meaning of content using markup."
+},
+
+{
+type:"single",
+question:"Which organization maintains the HTML Living Standard?",
+options:[
+"IEEE",
+"WHATWG",
+"ECMA",
+"ISO"
+],
+answer:1,
+explanation:"WHATWG maintains the HTML Living Standard."
+},
+
+{
+type:"multi",
+question:"Which of these are HTML elements? Select all correct answers.",
+options:[
+"Paragraph",
+"Heading",
+"CSS color property",
+"Image"
+],
+answer:[0,1,3],
+explanation:"Paragraph, heading and image are HTML elements. A CSS color property belongs to CSS."
+},
+
+{
+type:"truefalse",
+question:"A web browser can interpret HTML and display webpage content.",
+answer:true,
+explanation:"Browsers parse HTML to construct and display webpage content."
+},
+
+{
+type:"single",
+question:"Which symbols normally surround an HTML tag name?",
+options:[
+"Curly braces",
+"Square brackets",
+"Angle brackets",
+"Parentheses"
+],
+answer:2,
+explanation:"HTML tags use angle brackets, for example <p>."
+},
+
+{
+type:"fill",
+question:"Complete the name: HTML stands for HyperText ______ Language.",
+answer:"markup",
+explanation:"The missing word is Markup."
+},
+
+{
+type:"single",
+question:"Which technology is primarily responsible for styling HTML webpages?",
+options:[
+"SQL",
+"CSS",
+"Python",
+"PHP"
+],
+answer:1,
+explanation:"CSS controls presentation, layout and visual styling."
+},
+
+{
+type:"practical",
+question:"Write a basic HTML document containing a heading that says JAICHA TECH and a paragraph that says Learn. Build. Innovate.",
+instruction:"Write the HTML code in the practical section after completing the objective questions.",
+explanation:"Your practical submission should contain a valid HTML document, a heading and a paragraph."
+}
+
+]
+
+}
+
+};
+
+
+// ==================================
+// LOAD COURSE OPTIONS
+// ==================================
+
+const courseSelect = document.getElementById("courseSelect");
+const topicSelect = document.getElementById("topicSelect");
+
+Object.keys(courses).forEach(course => {
+    const option = document.createElement("option");
+    option.value = course;
+    option.textContent = course;
+    courseSelect.appendChild(option);
+});
+
+courseSelect.addEventListener("change", function() {
+
+    topicSelect.innerHTML =
+        '<option value="">Choose a topic</option>';
+
+    const topics = courses[this.value] || [];
+
+    topics.forEach(topic => {
+        const option = document.createElement("option");
+        option.value = topic;
+        option.textContent = topic;
+        topicSelect.appendChild(option);
+    });
+
+});
+
+
+// ==================================
+// START EXAMINATION
+// ==================================
+
+let currentQuestions = [];
+
+function startExam() {
+
+    const course = courseSelect.value;
+    const topic = topicSelect.value;
+
+    if (!course || !topic) {
+        alert("Please select a course and topic.");
+        return;
+    }
+
+    const questions =
+        questionBank[course]?.[topic];
+
+    if (!questions) {
+        alert(
+            "The question bank for this topic is being prepared. Please choose another available topic."
+        );
+        return;
+    }
+
+    if (questions.length !== 10) {
+        alert("This examination must contain exactly 10 questions.");
+        return;
+    }
+
+    currentQuestions = questions;
+
+    document.getElementById("selectionArea").style.display = "none";
+    document.getElementById("examArea").style.display = "block";
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("practicalArea").style.display = "none";
+
+    document.getElementById("examTitle").textContent =
+        course + " Examination";
+
+    document.getElementById("examDescription").textContent =
+        "Topic: " + topic;
+
+    document.getElementById("questionCount").textContent =
+        "10 questions | 10 marks";
+
+    renderQuestions();
+    window.scrollTo(0,0);
+}
+
+
+// ==================================
+// DISPLAY QUESTIONS
+// ==================================
+
+function renderQuestions() {
+
+    const container =
+        document.getElementById("questionsContainer");
+
+    container.innerHTML = "";
+
+    currentQuestions.forEach((q,index) => {
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent =
+            "Question " + (index+1) + ": " + q.question;
+
+        card.appendChild(heading);
+
+        if(q.type === "single" || q.type === "multi") {
+
+            q.options.forEach((option,i) => {
+
+                const label = document.createElement("label");
+                label.className = "option";
+
+                const input = document.createElement("input");
+
+                input.type =
+                    q.type === "single" ? "radio" : "checkbox";
+
+                input.name = "question" + index;
+                input.value = i;
+
+                label.appendChild(input);
+                label.appendChild(
+                    document.createTextNode(option)
+                );
+
+                card.appendChild(label);
+
+            });
+
+            if(q.type === "multi") {
+                const note = document.createElement("p");
+                note.className = "small-text";
+                note.textContent = "Select all correct answers.";
+                card.appendChild(note);
+            }
+
+        }
+
+        if(q.type === "truefalse") {
+
+            ["True","False"].forEach((value,i) => {
+
+                const label = document.createElement("label");
+                label.className = "option";
+
+                const input = document.createElement("input");
+                input.type = "radio";
+                input.name = "question" + index;
+                input.value = i === 0 ? "true" : "false";
+
+                label.appendChild(input);
+                label.appendChild(
+                    document.createTextNode(value)
+                );
+
+                card.appendChild(label);
+
+            });
+
+        }
+
+        if(q.type === "fill") {
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.name = "question" + index;
+            input.placeholder = "Enter your answer";
+
+            card.appendChild(input);
+
+        }
+
+        if(q.type === "practical") {
+
+            const p = document.createElement("p");
+            p.textContent = q.instruction;
+            card.appendChild(p);
+
+        }
+
+        container.appendChild(card);
+
+    });
+
+    document.getElementById("progressBar").style.width = "100%";
+
+}
+
+
+// ==================================
+// MARK EXAMINATION
+// ==================================
+
+document.getElementById("examForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let marks = 0;
+    let total = 0;
+    let review = "";
+
+    currentQuestions.forEach((q,index) => {
+
+        if(q.type === "practical") {
+            return;
+        }
+
+        total++;
+
+        let correct = false;
+
+        if(q.type === "single") {
+
+            const selected =
+                document.querySelector(
+                    `input[name="question${index}"]:checked`
+                );
+
+            correct =
+                selected !== null &&
+                Number(selected.value) === q.answer;
+
+        }
+
+        if(q.type === "truefalse") {
+
+            const selected =
+                document.querySelector(
+                    `input[name="question${index}"]:checked`
+                );
+
+            correct =
+                selected !== null &&
+                (selected.value === "true") === q.answer;
+
+        }
+
+        if(q.type === "multi") {
+
+            const selected = Array.from(
+                document.querySelectorAll(
+                    `input[name="question${index}"]:checked`
+                )
+            ).map(input => Number(input.value));
+
+            correct =
+                selected.length === q.answer.length &&
+                q.answer.every(value =>
+                    selected.includes(value)
+                );
+
+        }
+
+        if(q.type === "fill") {
+
+            const input = document.querySelector(
+                `input[name="question${index}"]`
+            );
+
+            correct =
+                input.value.trim().toLowerCase() ===
+                q.answer.toLowerCase();
+
+        }
+
+        if(correct) marks++;
+
+        review += `
+            <div class="question-card ${correct ? "correct" : "wrong"}">
+                <h3>Question ${index+1}: ${correct ? "Correct" : "Incorrect"}</h3>
+                <p>${q.explanation}</p>
+            </div>
+        `;
+
+    });
+
+    const percentage = Math.round((marks/total)*100);
+
+    document.getElementById("examArea").style.display = "none";
+    document.getElementById("resultArea").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        marks + " / " + total;
+
+    document.getElementById("finalPercentage").textContent =
+        "Percentage: " + percentage + "%";
+
+    document.getElementById("finalFeedback").textContent =
+        percentage >= 80 ? "Excellent performance!" :
+        percentage >= 60 ? "Good work. Keep improving!" :
+        percentage >= 40 ? "Keep studying and practise more." :
+        "Review the lessons and try again.";
+
+    document.getElementById("answerReview").innerHTML = review;
+
+    document.getElementById("practicalArea").style.display = "block";
+
+    const history = JSON.parse(
+        localStorage.getItem("jaichaExamHistory") || "[]"
+    );
+
+    history.push({
+        course:courseSelect.value,
+        topic:topicSelect.value,
+        score:marks,
+        total:total,
+        percentage:percentage,
+        date:new Date().toISOString()
+    });
+
+    localStorage.setItem(
+        "jaichaExamHistory",
+        JSON.stringify(history)
+    );
+
+    window.scrollTo(0,0);
+
+});
+
+
+// ==================================
+// SAVE PRACTICAL WORK
+// ==================================
+
+function savePractical() {
+
+    const answer =
+        document.getElementById("practicalAnswer").value.trim();
+
+    if(!answer) {
+        alert("Please write your practical solution first.");
+        return;
+    }
+
+    const submission = {
+        course:courseSelect.value,
+        topic:topicSelect.value,
+        answer:answer,
+        date:new Date().toISOString()
+    };
+
+    const submissions = JSON.parse(
+        localStorage.getItem("jaichaPracticalWork") || "[]"
+    );
+
+    submissions.push(submission);
+
+    localStorage.setItem(
+        "jaichaPracticalWork",
+        JSON.stringify(submissions)
+    );
+
+    document.getElementById("practicalMessage").textContent =
+        "Your practical work has been saved in this browser.";
+
+}
+
+
+// ==================================
+// RESTART
+// ==================================
+
+function restartExam() {
+
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("practicalArea").style.display = "none";
+    document.getElementById("selectionArea").style.display = "block";
+
+    document.getElementById("examForm").reset();
+    document.getElementById("practicalAnswer").value = "";
+
+    window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>

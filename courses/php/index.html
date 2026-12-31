@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | Complete PHP Course</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f2bd50;--text:#edf3fa;--muted:#aab8c9;--line:#263b52;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{padding:35px 20px;background:linear-gradient(130deg,#101f32,#172b43);border-bottom:2px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:30px}
+header p{color:var(--muted)}
+.container{max-width:1100px;margin:auto;padding:20px}
+nav{background:var(--panel);padding:15px;border-radius:12px;margin:20px 0}
+nav a{color:var(--gold);margin:5px 12px 5px 0;display:inline-block;text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0;scroll-margin-top:15px}
+h2{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{color:#8fc8ff}
+p,li{color:#d4deea}
+pre{background:#050b13;padding:16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);color:#a9e5c9}
+code{color:#a9e5c9}
+.note{border-left:4px solid var(--gold);padding:10px 15px;background:#182b40;margin:15px 0}
+.exercise{border-left:4px solid var(--green);padding:10px 15px;background:#102b2a;margin:15px 0}
+button{background:var(--gold);color:#101820;border:0;padding:10px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
+.progress{height:12px;background:#263b52;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:.3s}
+.lesson{border-bottom:1px solid var(--line);padding:12px 0}
+.lesson label{cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>JAICHA TECH — PHP MASTERCLASS</h1>
+<p>Learn. Build. Innovate.</p>
+<p>Complete beginner-to-advanced PHP programming course</p>
+</div>
+</header>
+
+<main class="container">
+<nav>
+<a href="../../index.html">Home</a>
+<a href="../index.html">All Courses</a>
+<a href="../../student/dashboard.html">Student Dashboard</a>
+</nav>
+
+<section>
+<h2>Course Overview</h2>
+<p>PHP (PHP: Hypertext Preprocessor) is a server-side programming language commonly used to create dynamic websites and web applications.</p>
+<h3>What you will learn</h3>
+<ul>
+<li>Understand server-side programming.</li>
+<li>Install PHP and configure a development environment.</li>
+<li>Work with variables, data types and operators.</li>
+<li>Use conditions, loops and functions.</li>
+<li>Work with arrays and strings.</li>
+<li>Process HTML forms using GET and POST.</li>
+<li>Understand sessions and cookies.</li>
+<li>Work with files and databases.</li>
+<li>Use object-oriented PHP.</li>
+<li>Build practical web applications.</li>
+</ul>
+</section>
+
+<section>
+<h2>Learning Progress</h2>
+<p>Completed lessons: <strong id="count">0</strong> / 20</p>
+<div class="progress"><div id="bar"></div></div>
+<button onclick="resetProgress()">Reset Progress</button>
+</section>
+
+<section>
+<h2>Lesson 1: Introduction to PHP</h2>
+<p>PHP is a server-side language. PHP code runs on a web server, which can generate HTML and send the result to a browser.</p>
+<h3>How PHP works</h3>
+<pre>Browser requests a page
+          |
+          v
+Web server receives request
+          |
+          v
+PHP code executes
+          |
+          v
+Server generates HTML
+          |
+          v
+Browser displays the result</pre>
+<h3>Where PHP is used</h3>
+<ul>
+<li>Dynamic websites.</li>
+<li>Content management systems.</li>
+<li>Online stores.</li>
+<li>Authentication systems.</li>
+<li>APIs and backend services.</li>
+<li>Database-driven applications.</li>
+</ul>
+<h3>PHP and HTML</h3>
+<p>PHP can be embedded inside HTML documents. The browser receives the generated HTML, not the original server-side PHP source code.</p>
+</section>
+
+<section>
+<h2>Lesson 2: Installing PHP and Setting Up Environment</h2>
+<p>On Kali Linux, install PHP and its command-line interpreter:</p>
+<pre>sudo apt update
+sudo apt install php php-cli
+php -v</pre>
+<h3>Create a project</h3>
+<pre>mkdir php-learning
+cd php-learning
+nano index.php</pre>
+<h3>Run a PHP development server</h3>
+<pre>php -S localhost:8000</pre>
+<p>Open your browser and visit:</p>
+<pre>http://localhost:8000</pre>
+<div class="note">The built-in PHP server is intended for local development, not production hosting.</div>
+<h3>Check PHP configuration</h3>
+<pre>php --ini
+php -m</pre>
+<p><code>php --ini</code> displays configuration-file information. <code>php -m</code> lists loaded extensions.</p>
+</section>
+
+<section>
+<h2>Lesson 3: PHP Syntax and Comments</h2>
+<h3>First PHP program</h3>
+<pre>&lt;?php
+echo "Hello, JAICHA TECH!";
+?&gt;</pre>
+<h3>PHP tags</h3>
+<p>PHP code normally begins with <code>&lt;?php</code>. The closing tag can be omitted in PHP-only files.</p>
+<h3>Statements</h3>
+<pre>&lt;?php
+$name = "Amina";
+echo $name;
+?&gt;</pre>
+<p>Most PHP statements end with a semicolon.</p>
+<h3>Comments</h3>
+<pre>// Single-line comment
+
+# Another single-line comment
+
+/*
+Multi-line
+comment
+*/</pre>
+<h3>Case sensitivity</h3>
+<p>PHP variable names are case-sensitive. For example, <code>$name</code> and <code>$Name</code> are different variables.</p>
+</section>
+
+<section>
+<h2>Lesson 4: Variables and Data Types</h2>
+<p>PHP variables begin with the dollar sign.</p>
+<pre>&lt;?php
+$name = "Amina";
+$age = 18;
+$price = 2500.50;
+$isStudent = true;
+$nothing = null;
+
+echo $name;
+?&gt;</pre>
+<h3>Common PHP data types</h3>
+<ul>
+<li>String: text.</li>
+<li>Integer: whole numbers.</li>
+<li>Float: decimal numbers.</li>
+<li>Boolean: true or false.</li>
+<li>Array: collection of values.</li>
+<li>Object: instance of a class.</li>
+<li>NULL: represents no value.</li>
+</ul>
+<h3>Checking types</h3>
+<pre>&lt;?php
+$value = 100;
+
+var_dump($value);
+echo gettype($value);
+?&gt;</pre>
+<h3>Constants</h3>
+<pre>&lt;?php
+define("SITE_NAME", "JAICHA TECH");
+
+const VERSION = "1.0";
+
+echo SITE_NAME;
+echo VERSION;
+?&gt;</pre>
+<h3>Variable scope</h3>
+<pre>&lt;?php
+$globalName = "Amina";
+
+function greet() {
+    $localName = "John";
+    echo $localName;
+}
+
+greet();
+?&gt;</pre>
+<p>A variable created inside a function is local to that function unless another mechanism is used.</p>
+</section>
+
+<section>
+<h2>Lesson 5: Output and Input</h2>
+<h3>Output using echo</h3>
+<pre>&lt;?php
+echo "Welcome!";
+echo "PHP programming";
+?&gt;</pre>
+<h3>Output using print</h3>
+<pre>&lt;?php
+print "Hello Student";
+?&gt;</pre>
+<h3>Displaying multiple values</h3>
+<pre>&lt;?php
+$name = "Amina";
+$age = 18;
+
+echo "Name: " . $name;
+echo "&lt;br&gt;";
+echo "Age: " . $age;
+?&gt;</pre>
+<h3>Input from HTML forms</h3>
+<p>Web applications commonly receive user input through HTML forms. The next lessons explain how to process it safely.</p>
+</section>
+
+<section>
+<h2>Lesson 6: Operators and Expressions</h2>
+<h3>Arithmetic operators</h3>
+<pre>&lt;?php
+$a = 10;
+$b = 3;
+
+echo $a + $b;
+echo $a - $b;
+echo $a * $b;
+echo $a / $b;
+echo $a % $b;
+?&gt;</pre>
+<h3>Comparison operators</h3>
+<pre>==   Equal value
+===  Equal value and type
+!=   Not equal
+!==  Not identical
+&gt;    Greater than
+&lt;    Less than
+&gt;=   Greater than or equal
+&lt;=   Less than or equal</pre>
+<h3>Logical operators</h3>
+<pre>&amp;&amp;   AND
+||   OR
+!    NOT</pre>
+<h3>Assignment operators</h3>
+<pre>&lt;?php
+$number = 10;
+$number += 5;
+$number -= 2;
+$number *= 3;
+?&gt;</pre>
+<h3>String concatenation</h3>
+<pre>&lt;?php
+$first = "JAICHA";
+$second = "TECH";
+
+echo $first . " " . $second;
+?&gt;</pre>
+</section>
+
+<section>
+<h2>Lesson 7: Conditional Statements</h2>
+<h3>if</h3>
+<pre>&lt;?php
+$age = 20;
+
+if ($age &gt;= 18) {
+    echo "Adult";
+}
+?&gt;</pre>
+<h3>if-else</h3>
+<pre>&lt;?php
+$marks = 70;
+
+if ($marks &gt;= 50) {
+    echo "Pass";
+} else {
+    echo "Fail";
+}
+?&gt;</pre>
+<h3>elseif</h3>
+<pre>&lt;?php
+$marks = 75;
+
+if ($marks &gt;= 80) {
+    echo "A";
+} elseif ($marks &gt;= 65) {
+    echo "B";
+} elseif ($marks &gt;= 50) {
+    echo "C";
+} else {
+    echo "Fail";
+}
+?&gt;</pre>
+<h3>switch</h3>
+<pre>&lt;?php
+$day = 2;
+
+switch ($day) {
+    case 1:
+        echo "Monday";
+        break;
+    case 2:
+        echo "Tuesday";
+        break;
+    default:
+        echo "Unknown day";
+}
+?&gt;</pre>
+<h3>Match expression</h3>
+<pre>&lt;?php
+$day = 2;
+
+$name = match ($day) {
+    1 =&gt; "Monday",
+    2 =&gt; "Tuesday",
+    default =&gt; "Other"
+};
+
+echo $name;
+?&gt;</pre>
+<p>PHP's match expression uses strict comparison and returns a value.</p>
+</section>
+
+<section>
+<h2>Lesson 8: Loops</h2>
+<h3>for loop</h3>
+<pre>&lt;?php
+for ($i = 1; $i &lt;= 5; $i++) {
+    echo $i . "&lt;br&gt;";
+}
+?&gt;</pre>
+<h3>while loop</h3>
+<pre>&lt;?php
+$i = 1;
+
+while ($i &lt;= 5) {
+    echo $i . "&lt;br&gt;";
+    $i++;
+}
+?&gt;</pre>
+<h3>do-while</h3>
+<pre>&lt;?php
+$i = 1;
+
+do {
+    echo $i . "&lt;br&gt;";
+    $i++;
+} while ($i &lt;= 5);
+?&gt;</pre>
+<h3>foreach</h3>
+<pre>&lt;?php
+$subjects = ["Physics", "Chemistry", "Mathematics"];
+
+foreach ($subjects as $subject) {
+    echo $subject . "&lt;br&gt;";
+}
+?&gt;</pre>
+<h3>break and continue</h3>
+<pre>&lt;?php
+for ($i = 1; $i &lt;= 10; $i++) {
+    if ($i == 5) {
+        continue;
+    }
+
+    if ($i == 8) {
+        break;
+    }
+
+    echo $i . "&lt;br&gt;";
+}
+?&gt;</pre>
+</section>
+
+<section>
+<h2>Lesson 9: Functions</h2>
+<p>A function is a reusable block of code.</p>
+<h3>Creating a function</h3>
+<pre>&lt;?php
+function greet() {
+    echo "Welcome to PHP!";
+}
+
+greet();
+?&gt;</pre>
+<h3>Parameters</h3>
+<pre>&lt;?php
+function greet($name) {
+    echo "Hello " . $name;
+}
+
+greet("Amina");
+?&gt;</pre>
+<h3>Return values</h3>
+<pre>&lt;?php
+function add($a, $b) {
+    return $a + $b;
+}
+
+$result = add(10, 20);
+echo $result;
+?&gt;</pre>
+<h3>Type declarations</h3>
+<pre>&lt;?php
+function multiply(int $a, int $b): int {
+    return $a * $b;
+}
+
+echo multiply(5, 4);
+?&gt;</pre>
+<h3>Default parameters</h3>
+<pre>&lt;?php
+function welcome($name = "Student") {
+    return "Welcome " . $name;
+}
+
+echo welcome();
+?&gt;</pre>
+<h3>Anonymous functions</h3>
+<pre>&lt;?php
+$greet = function($name) {
+    return "Hello " . $name;
+};
+
+echo $greet("Amina");
+?&gt;</pre>
+</section>
+
+<section>
+<h2>Lesson 10: Indexed Arrays</h2>
+<p>An indexed array stores values using numeric indexes.</p>
+<h3>Creating arrays</h3>
+<pre>&lt;?php
+$subjects = [
+    "Physics",
+    "Chemistry",
+    "Mathematics"
+];
+
+echo $subjects[0];
+?&gt;</pre>
+<h3>Adding values</h3>
+<pre>&lt;?php
+$subjects[] = "Biology";
+?&gt;</pre>
+<h3>Counting elements</h3>
+<pre>&lt;?php
+echo count($subjects);
+?&gt;</pre>
+<h3>Useful array functions</h3>
+<pre>&lt;?php
+$numbers = [5, 2, 8, 1];
+
+sort($numbers);
+print_r($numbers);
+
+rsort($numbers);
+print_r($numbers);
+
+array_push($numbers, 10);
+array_pop($numbers);
+?&gt;</pre>
+<h3>Searching an array</h3>
+<pre>&lt;?php
+$subjects = ["Physics", "Chemistry"];
+
+if (in_array("Physics", $subjects, true)) {
+    echo "Found";
+}
+?&gt;</pre>
+</section>
+
+<section>
+<h2>Lesson 11: Associative and Multidimensional Arrays</h2>
+<h3>Associative arrays</h3>
+<pre>&lt;?php
+$student = [
+    "name" =&gt; "Amina",
+    "age" =&gt; 18,
+    "grade" =&gt; "A"
+];
+
+echo $student["name"];
+?&gt;</pre>
+<h3>Looping through associative arrays</h3>
+<pre>&lt;?php
+foreach ($student as $key =&gt; $value) {
+    echo $key . ": " . $value . "&lt;br&gt;";
+}
+?&gt;</pre>
+<h3>Multidimensional arrays</h3>
+<pre>&lt;?php
+$students = [
+    ["Amina", 85],
+    ["John", 90],
+    ["Peter", 76]
+];
+
+echo $students[0][0];
+echo $students[0][1];
+?&gt;</pre>
+<h3>Nested associative arrays</h3>
+<pre>&lt;?php
+$school = [
+    "student1" =&gt; [
+        "name" =&gt; "Amina",
+        "marks" =&gt; 85
+    ],
+    "student2" =&gt; [
+        "name" =&gt; "John",
+        "marks" =&gt; 90
+    ]
+];
+
+echo $school["student1"]["name"];
+?&gt;</pre>
+</section>
+
+<section>
+<h2>Lesson 12: Strings and String Functions</h2>
+<pre>&lt;?php
+$text = "JAICHA TECH";
+
+echo strlen($text);
+echo strtoupper($text);
+echo strtolower($text);
+echo trim($text);
+echo str_replace("TECH", "ACADEMY", $text);
+echo substr($text, 0, 6);
+?&gt;</pre>
+<h3>Finding text</h3>
+<pre>&lt;?php
+$text = "Learn PHP programming";
+
+echo strpos($text, "PHP");
+?&gt;</pre>
+<h3>String formatting</h3>
+<pre>&lt;?php
+$name = "Amina";
+$age = 18;
+
+echo "My name is $name and I am $age years old.";
+?&gt;</pre>
+<h3>Escaping HTML output</h3>
+<pre>&lt;?php
+$userInput = "&lt;script&gt;alert('Hello')&lt;/script&gt;";
+
+echo htmlspecialchars(
+    $userInput,
+    ENT_QUOTES | ENT_SUBSTITUTE,
+    "UTF-8"
+);
+?&gt;</pre>
+<div class="note">Always escape untrusted text before displaying it as HTML. This helps prevent cross-site scripting (XSS).</div>
+</section>
+
+<section>
+<h2>Lesson 13: HTML Forms and PHP</h2>
+<p>HTML forms send user information to a server.</p>
+<h3>HTML form</h3>
+<pre>&lt;form method="POST" action="process.php"&gt;
+    &lt;label&gt;Your name:&lt;/label&gt;
+    &lt;input type="text" name="name" required&gt;
+
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre>
+<h3>Processing the form</h3>
+<pre>&lt;?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = trim($_POST["name"] ?? "");
+
+    if ($name !== "") {
+        echo "Welcome " . htmlspecialchars(
+            $name,
+            ENT_QUOTES | ENT_SUBSTITUTE,
+            "UTF-8"
+        );
+    } else {
+        echo "Name is required";
+    }
+}
+?&gt;</pre>
+<h3>Important form controls</h3>
+<ul>
+<li>Text input.</li>
+<li>Email input.</li>
+<li>Password input.</li>
+<li>Radio buttons.</li>
+<li>Checkboxes.</li>
+<li>Select menus.</li>
+<li>Textareas.</li>
+<li>Submit buttons.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 14: GET and POST Methods</h2>
+<h3>GET</h3>
+<p>GET sends parameters through the URL query string. It is useful for searches and retrieving resources.</p>
+<pre>&lt;form method="GET"&gt;
+    &lt;input name="search" type="text"&gt;
+    &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;</pre>
+<pre>&lt;?php
+$search = $_GET["search"] ?? "";
+
+echo htmlspecialchars(
+    $search,
+    ENT_QUOTES,
+    "UTF-8"
+);
+?&gt;</pre>
+<h3>POST</h3>
+<p>POST sends form data in the request body. It is commonly used when submitting or changing information.</p>
+<pre>&lt;form method="POST"&gt;
+    &lt;input name="email" type="email"&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre>
+<pre>&lt;?php
+$email = $_POST["email"] ?? "";
+?&gt;</pre>
+<div class="note">POST is not automatically secure. Use HTTPS, validate input, escape output and protect state-changing forms against CSRF.</div>
+</section>
+
+<section>
+<h2>Lesson 15: Sessions and Cookies</h2>
+<h3>Sessions</h3>
+<p>Sessions store server-side information associated with a visitor.</p>
+<pre>&lt;?php
+session_start();
+
+$_SESSION["username"] = "Amina";
+
+echo $_SESSION["username"];
+?&gt;</pre>
+<h3>Destroying a session</h3>
+<pre>&lt;?php
+session_start();
+
+$_SESSION = [];
+session_destroy();
+?&gt;</pre>
+<h3>Cookies</h3>
+<p>Cookies are small pieces of data stored by a browser.</p>
+<pre>&lt;?php
+setcookie(
+    "theme",
+    "dark",
+    [
+        "expires" =&gt; time() + 3600,
+        "path" =&gt; "/",
+        "secure" =&gt; true,
+        "httponly" =&gt; true,
+        "samesite" =&gt; "Lax"
+    ]
+);
+?&gt;</pre>
+<p>Cookie settings must be configured before sending page output. The secure option requires HTTPS.</p>
+<h3>Reading a cookie</h3>
+<pre>&lt;?php
+$theme = $_COOKIE["theme"] ?? "light";
+?&gt;</pre>
+</section>
+
+<section>
+<h2>Lesson 16: File Handling</h2>
+<h3>Writing to a file</h3>
+<pre>&lt;?php
+file_put_contents(
+    "students.txt",
+    "Amina,85\n",
+    FILE_APPEND
+);
+?&gt;</pre>
+<h3>Reading a file</h3>
+<pre>&lt;?php
+$content = file_get_contents("students.txt");
+
+echo nl2br(
+    htmlspecialchars($content)
+);
+?&gt;</pre>
+<h3>Checking a file</h3>
+<pre>&lt;?php
+if (file_exists("students.txt")) {
+    echo "File exists";
+} else {
+    echo "File not found";
+}
+?&gt;</pre>
+<h3>Working with directories</h3>
+<pre>&lt;?php
+if (!is_dir("uploads")) {
+    mkdir("uploads", 0755, true);
+}
+?&gt;</pre>
+<h3>Important file functions</h3>
+<ul>
+<li><code>fopen()</code>: opens a file.</li>
+<li><code>fread()</code>: reads file content.</li>
+<li><code>fwrite()</code>: writes to a file.</li>
+<li><code>fclose()</code>: closes a file.</li>
+<li><code>unlink()</code>: deletes a file.</li>
+<li><code>mkdir()</code>: creates a directory.</li>
+</ul>
+<div class="note">Never trust uploaded filenames or file extensions. Validate file type and size, generate server-side filenames, and store uploads outside publicly executable directories where possible.</div>
+</section>
+
+<section>
+<h2>Lesson 17: Object-Oriented PHP</h2>
+<h3>Creating a class</h3>
+<pre>&lt;?php
+class Student {
+    public string $name;
+    public int $age;
+
+    public function introduce(): string {
+        return "My name is " . $this-&gt;name;
+    }
+}
+
+$student = new Student();
+$student-&gt;name = "Amina";
+$student-&gt;age = 18;
+
+echo $student-&gt;introduce();
+?&gt;</pre>
+<h3>Constructors</h3>
+<pre>&lt;?php
+class Student {
+    public function __construct(
+        public string $name,
+        public int $age
+    ) {}
+}
+
+$student = new Student("Amina", 18);
+?&gt;</pre>
+<h3>Encapsulation</h3>
+<pre>&lt;?php
+class BankAccount {
+    private float $balance = 0;
+
+    public function deposit(float $amount): void {
+        if ($amount &gt; 0) {
+            $this-&gt;balance += $amount;
+        }
+    }
+
+    public function getBalance(): float {
+        return $this-&gt;balance;
+    }
+}
+?&gt;</pre>
+<h3>Inheritance</h3>
+<pre>&lt;?php
+class Animal {
+    public function eat(): void {
+        echo "Eating";
+    }
+}
+
+class Dog extends Animal {
+    public function bark(): void {
+        echo "Barking";
+    }
+}
+?&gt;</pre>
+<h3>Interfaces</h3>
+<pre>&lt;?php
+interface Printable {
+    public function printDocument(): void;
+}
+
+class Report implements Printable {
+    public function printDocument(): void {
+        echo "Printing report";
+    }
+}
+?&gt;</pre>
+<h3>Traits</h3>
+<pre>&lt;?php
+trait Logger {
+    public function log(string $message): void {
+        echo $message;
+    }
+}
+
+class Application {
+    use Logger;
+}
+?&gt;</pre>
+</section>
+
+<section>
+<h2>Lesson 18: Error Handling and Debugging</h2>
+<h3>Exceptions</h3>
+<pre>&lt;?php
+try {
+    throw new Exception("Something went wrong");
+} catch (Exception $error) {
+    echo $error-&gt;getMessage();
+} finally {
+    echo "Finished";
+}
+?&gt;</pre>
+<h3>Custom exceptions</h3>
+<pre>&lt;?php
+class InvalidMarksException extends Exception {}
+
+function validateMarks(int $marks): void {
+    if ($marks &lt; 0 || $marks &gt; 100) {
+        throw new InvalidMarksException(
+            "Marks must be between 0 and 100"
+        );
+    }
+}
+?&gt;</pre>
+<h3>Debugging</h3>
+<pre>&lt;?php
+$name = "Amina";
+
+var_dump($name);
+print_r($name);
+error_log("Application started");
+?&gt;</pre>
+<h3>Important practices</h3>
+<ul>
+<li>Use meaningful error messages.</li>
+<li>Log errors securely.</li>
+<li>Do not display private server details to website visitors.</li>
+<li>Validate input.</li>
+<li>Test unusual and invalid inputs.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 19: Database Programming with PDO and SQLite</h2>
+<p>PDO is a PHP database access interface. SQLite is a lightweight database stored in a file.</p>
+<h3>Install SQLite support on Kali</h3>
+<pre>sudo apt install php-sqlite3 sqlite3</pre>
+<h3>Connect to SQLite</h3>
+<pre>&lt;?php
+$pdo = new PDO("sqlite:school.db");
+
+$pdo-&gt;setAttribute(
+    PDO::ATTR_ERRMODE,
+    PDO::ERRMODE_EXCEPTION
+);
+
+echo "Database connected";
+?&gt;</pre>
+<h3>Create a table</h3>
+<pre>&lt;?php
+$pdo-&gt;exec(
+    "CREATE TABLE IF NOT EXISTS students (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        marks REAL NOT NULL
+    )"
+);
+?&gt;</pre>
+<h3>Insert records safely</h3>
+<pre>&lt;?php
+$name = "Amina";
+$marks = 85;
+
+$stmt = $pdo-&gt;prepare(
+    "INSERT INTO students (name, marks)
+     VALUES (:name, :marks)"
+);
+
+$stmt-&gt;execute([
+    "name" =&gt; $name,
+    "marks" =&gt; $marks
+]);
+?&gt;</pre>
+<h3>Read records</h3>
+<pre>&lt;?php
+$stmt = $pdo-&gt;query(
+    "SELECT id, name, marks FROM students"
+);
+
+$students = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);
+
+foreach ($students as $student) {
+    echo htmlspecialchars($student["name"]);
+    echo " - ";
+    echo htmlspecialchars((string)$student["marks"]);
+    echo "&lt;br&gt;";
+}
+?&gt;</pre>
+<h3>Update records</h3>
+<pre>&lt;?php
+$stmt = $pdo-&gt;prepare(
+    "UPDATE students SET marks = :marks WHERE id = :id"
+);
+
+$stmt-&gt;execute([
+    "marks" =&gt; 90,
+    "id" =&gt; 1
+]);
+?&gt;</pre>
+<h3>Delete records</h3>
+<pre>&lt;?php
+$stmt = $pdo-&gt;prepare(
+    "DELETE FROM students WHERE id = :id"
+);
+
+$stmt-&gt;execute(["id" =&gt; 1]);
+?&gt;</pre>
+<div class="note">Use prepared statements for values supplied by users. Never construct SQL by concatenating untrusted input.</div>
+</section>
+
+<section>
+<h2>Lesson 20: JSON, APIs and Practical Projects</h2>
+<h3>JSON encoding</h3>
+<pre>&lt;?php
+$student = [
+    "name" =&gt; "Amina",
+    "marks" =&gt; 85
+];
+
+$json = json_encode($student);
+
+echo $json;
+?&gt;</pre>
+<h3>JSON decoding</h3>
+<pre>&lt;?php
+$json = '{"name":"Amina","marks":85}';
+
+$data = json_decode(
+    $json,
+    true,
+    512,
+    JSON_THROW_ON_ERROR
+);
+
+echo $data["name"];
+?&gt;</pre>
+<h3>Simple JSON API response</h3>
+<pre>&lt;?php
+header("Content-Type: application/json");
+
+$response = [
+    "status" =&gt; "success",
+    "message" =&gt; "Welcome to JAICHA TECH"
+];
+
+echo json_encode($response);
+?&gt;</pre>
+<h3>Project 1: Student Registration System</h3>
+<ul>
+<li>Create a registration form.</li>
+<li>Validate student information.</li>
+<li>Save students to SQLite.</li>
+<li>Display registered students.</li>
+<li>Search and update student records.</li>
+</ul>
+<h3>Project 2: Login System</h3>
+<ul>
+<li>Create a registration form.</li>
+<li>Hash passwords with password_hash().</li>
+<li>Verify passwords with password_verify().</li>
+<li>Use sessions for authenticated users.</li>
+<li>Protect forms against CSRF.</li>
+</ul>
+<h3>Project 3: Online Library</h3>
+<ul>
+<li>Add books.</li>
+<li>Display books.</li>
+<li>Search for books.</li>
+<li>Record borrowing and returns.</li>
+</ul>
+<h3>Project 4: JAICHA TECH Resource Portal</h3>
+<p>Build a PHP application that manages courses, lessons, learning resources and student records using a database.</p>
+</section>
+
+<section>
+<h2>PHP Security Fundamentals</h2>
+<ul>
+<li>Escape HTML output using htmlspecialchars().</li>
+<li>Use PDO prepared statements.</li>
+<li>Hash passwords with password_hash().</li>
+<li>Verify passwords with password_verify().</li>
+<li>Use HTTPS in deployed applications.</li>
+<li>Protect state-changing requests against CSRF.</li>
+<li>Validate uploaded files.</li>
+<li>Restrict database and file permissions.</li>
+<li>Keep PHP and dependencies updated.</li>
+<li>Do not expose secrets or database credentials publicly.</li>
+</ul>
+</section>
+
+<section>
+<h2>PHP Practice Questions</h2>
+<div class="exercise">
+<b>1. Multiple choice:</b> Which symbol starts a PHP variable?
+<p>A. # &nbsp; B. $ &nbsp; C. @ &nbsp; D. %</p>
+</div>
+<div class="exercise">
+<b>2. True or false:</b> PHP code can execute on a server and generate HTML.
+</div>
+<div class="exercise">
+<b>3. Short answer:</b> Explain the difference between GET and POST.
+</div>
+<div class="exercise">
+<b>4. Practical:</b> Write a PHP function that calculates the average of three marks.
+</div>
+<div class="exercise">
+<b>5. Debugging:</b> Identify the missing symbol:
+<pre>&lt;?php
+$name = "Amina"
+echo $name;
+?&gt;</pre>
+</div>
+<div class="exercise">
+<b>6. Coding:</b> Create an associative array containing five students and their marks.
+</div>
+<div class="exercise">
+<b>7. Practical:</b> Build a form that accepts a student's name and displays it safely.
+</div>
+<div class="exercise">
+<b>8. Database:</b> Explain why prepared statements are important.
+</div>
+</section>
+
+<section>
+<h2>Final PHP Challenge</h2>
+<p>Build a complete School Management Web Application with:</p>
+<ol>
+<li>Student registration.</li>
+<li>Teacher registration.</li>
+<li>Secure login and logout.</li>
+<li>Course and subject management.</li>
+<li>Examination marks management.</li>
+<li>Student search.</li>
+<li>Database storage using SQLite.</li>
+<li>Student result reports.</li>
+<li>Session management.</li>
+<li>Input validation and secure output.</li>
+<li>Prepared database queries.</li>
+<li>Responsive HTML and CSS interface.</li>
+</ol>
+<div class="note"><b>Completion standard:</b> The application should run locally, store data correctly, validate user input and demonstrate the major concepts covered in this course.</div>
+</section>
+
+<section>
+<h2>Lesson Completion Checklist</h2>
+<p>Tick each lesson after studying and practising it.</p>
+<div id="checklist"></div>
+</section>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>PHP Complete Course</p>
+</footer>
+</main>
+
+<script>
+const lessons = [
+"Introduction to PHP",
+"Installing PHP and Environment",
+"PHP Syntax and Comments",
+"Variables and Data Types",
+"Output and Input",
+"Operators and Expressions",
+"Conditional Statements",
+"Loops",
+"Functions",
+"Indexed Arrays",
+"Associative and Multidimensional Arrays",
+"Strings and String Functions",
+"HTML Forms and PHP",
+"GET and POST Methods",
+"Sessions and Cookies",
+"File Handling",
+"Object-Oriented PHP",
+"Error Handling and Debugging",
+"Database Programming with PDO and SQLite",
+"JSON, APIs and Practical Projects"
+];
+
+const key = "jaichaPhpCompleted";
+let completed = JSON.parse(localStorage.getItem(key) || "[]");
+
+function render() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const div = document.createElement("div");
+        div.className = "lesson";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+
+            localStorage.setItem(key, JSON.stringify(completed));
+            updateProgress();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(
+            " " + (index + 1) + ". " + lesson
+        ));
+
+        div.appendChild(label);
+        container.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    document.getElementById("count").textContent = completed.length;
+    document.getElementById("bar").style.width =
+        (completed.length / lessons.length * 100) + "%";
+}
+
+function resetProgress() {
+    if (confirm("Reset all PHP lesson progress?")) {
+        completed = [];
+        localStorage.removeItem(key);
+        render();
+    }
+}
+
+render();
+</script>
+</body>
+</html>

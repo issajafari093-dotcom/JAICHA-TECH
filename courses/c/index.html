@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | Complete C Programming Course</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f2bd50;--text:#edf3fa;--muted:#aab8c9;--line:#263b52;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{padding:35px 20px;background:linear-gradient(130deg,#101f32,#172b43);border-bottom:2px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:30px}
+header p{color:var(--muted)}
+.container{max-width:1100px;margin:auto;padding:20px}
+nav{background:var(--panel);padding:15px;border-radius:12px;margin:20px 0}
+nav a{color:var(--gold);margin:5px 12px 5px 0;display:inline-block;text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0;scroll-margin-top:15px}
+h2{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{color:#8fc8ff}
+p,li{color:#d4deea}
+pre{background:#050b13;padding:16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);color:#a9e5c9}
+code{color:#a9e5c9}
+.note{border-left:4px solid var(--gold);padding:10px 15px;background:#182b40;margin:15px 0}
+.exercise{border-left:4px solid var(--green);padding:10px 15px;background:#102b2a;margin:15px 0}
+button{background:var(--gold);color:#101820;border:0;padding:10px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
+.progress{height:12px;background:#263b52;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:.3s}
+.lesson{border-bottom:1px solid var(--line);padding:12px 0}
+.lesson label{cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>JAICHA TECH — C PROGRAMMING MASTERCLASS</h1>
+<p>Learn. Build. Innovate.</p>
+<p>Complete beginner-to-advanced C programming course</p>
+</div>
+</header>
+
+<main class="container">
+<nav>
+<a href="../../index.html">Home</a>
+<a href="../index.html">All Courses</a>
+<a href="../../student/dashboard.html">Student Dashboard</a>
+</nav>
+
+<section>
+<h2>Course Overview</h2>
+<p>C is a powerful general-purpose programming language. It is widely used in operating systems, embedded systems, compilers, device drivers and performance-sensitive applications.</p>
+<h3>What you will learn</h3>
+<ul>
+<li>Understand how C programs work.</li>
+<li>Install and use the GCC compiler.</li>
+<li>Work with variables, operators and conditions.</li>
+<li>Use loops, functions and arrays.</li>
+<li>Understand strings, pointers and memory.</li>
+<li>Use structures and file handling.</li>
+<li>Build practical C projects.</li>
+</ul>
+<div class="note"><b>Requirements:</b> Kali Linux or another operating system, GCC compiler, terminal and a code editor such as VS Code.</div>
+</section>
+
+<section>
+<h2>Learning Progress</h2>
+<p>Completed lessons: <strong id="count">0</strong> / 20</p>
+<div class="progress"><div id="bar"></div></div>
+<button onclick="resetProgress()">Reset Progress</button>
+</section>
+
+<section id="l1">
+<h2>Lesson 1: Introduction to C Programming</h2>
+<p>C is a procedural programming language created by Dennis Ritchie at Bell Labs in the early 1970s.</p>
+<h3>Why learn C?</h3>
+<ul>
+<li>It teaches fundamental programming concepts.</li>
+<li>It provides access to low-level memory operations.</li>
+<li>It is used in operating-system development.</li>
+<li>It is useful for embedded systems and microcontrollers.</li>
+<li>It helps explain how computers manage data and memory.</li>
+</ul>
+<h3>How a C program works</h3>
+<ol>
+<li>Write source code in a <code>.c</code> file.</li>
+<li>The preprocessor handles directives.</li>
+<li>The compiler translates source code.</li>
+<li>The linker combines required program components.</li>
+<li>The operating system runs the executable.</li>
+</ol>
+</section>
+
+<section id="l2">
+<h2>Lesson 2: Installing GCC on Kali Linux</h2>
+<p>GCC stands for GNU Compiler Collection. GCC includes a compiler for the C language.</p>
+<h3>Install development tools</h3>
+<pre>sudo apt update
+sudo apt install build-essential
+gcc --version</pre>
+<h3>Create a project folder</h3>
+<pre>mkdir c-learning
+cd c-learning</pre>
+<p>Create a source file named <code>main.c</code> in VS Code or using Nano.</p>
+<pre>nano main.c</pre>
+<h3>Compile your program</h3>
+<pre>gcc main.c -o main</pre>
+<h3>Run your program</h3>
+<pre>./main</pre>
+<h3>Useful compiler options</h3>
+<pre>gcc -Wall -Wextra -std=c17 main.c -o main</pre>
+<ul>
+<li><code>-Wall</code>: enables many useful warnings.</li>
+<li><code>-Wextra</code>: enables additional warnings.</li>
+<li><code>-std=c17</code>: selects the C17 language standard.</li>
+<li><code>-o main</code>: names the output executable.</li>
+</ul>
+</section>
+
+<section id="l3">
+<h2>Lesson 3: Your First C Program</h2>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Hello, JAICHA TECH!\n");
+    return 0;
+}</pre>
+<h3>Explanation</h3>
+<ul>
+<li><code>#include &lt;stdio.h&gt;</code> provides standard input/output declarations.</li>
+<li><code>int main(void)</code> defines the program's entry point.</li>
+<li><code>printf()</code> displays formatted output.</li>
+<li><code>\n</code> moves output to a new line.</li>
+<li><code>return 0</code> indicates successful completion.</li>
+</ul>
+<h3>Comments</h3>
+<pre>// Single-line comment
+
+/*
+Multi-line
+comment
+*/</pre>
+</section>
+
+<section id="l4">
+<h2>Lesson 4: Variables and Data Types</h2>
+<p>A variable is a named object that stores a value.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age = 18;
+    float temperature = 25.5f;
+    double price = 1200.75;
+    char grade = 'A';
+
+    printf("Age: %d\n", age);
+    printf("Temperature: %.1f\n", temperature);
+    printf("Price: %.2f\n", price);
+    printf("Grade: %c\n", grade);
+
+    return 0;
+}</pre>
+<h3>Common data types</h3>
+<ul>
+<li><code>char</code>: character or small integer value.</li>
+<li><code>int</code>: integer values.</li>
+<li><code>float</code>: floating-point values.</li>
+<li><code>double</code>: higher-precision floating-point values.</li>
+<li><code>void</code>: absence of a value or type.</li>
+</ul>
+<h3>Integer variations</h3>
+<pre>short int smallNumber;
+long int largeNumber;
+unsigned int positiveNumber;
+long long int veryLargeNumber;</pre>
+<h3>Constants</h3>
+<pre>const double PI = 3.14159;</pre>
+<p>A constant object cannot be modified through its declared name.</p>
+<h3>Finding data type sizes</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("int: %zu bytes\n", sizeof(int));
+    printf("char: %zu bytes\n", sizeof(char));
+    printf("double: %zu bytes\n", sizeof(double));
+    return 0;
+}</pre>
+<p>Exact sizes of many C types depend on the compiler and platform.</p>
+</section>
+
+<section id="l5">
+<h2>Lesson 5: Input and Output</h2>
+<h3>Displaying information with printf</h3>
+<pre>printf("Welcome to C programming!\n");
+printf("Number: %d\n", 100);</pre>
+<h3>Receiving input with scanf</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age;
+
+    printf("Enter your age: ");
+    scanf("%d", &amp;age);
+
+    printf("Your age is %d\n", age);
+    return 0;
+}</pre>
+<h3>Common format specifiers</h3>
+<ul>
+<li><code>%d</code>: int.</li>
+<li><code>%u</code>: unsigned int.</li>
+<li><code>%f</code>: floating-point output.</li>
+<li><code>%lf</code>: double input with scanf.</li>
+<li><code>%c</code>: character.</li>
+<li><code>%s</code>: string of characters.</li>
+<li><code>%zu</code>: size_t.</li>
+</ul>
+<h3>Reading text safely</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char name[50];
+
+    printf("Enter your name: ");
+
+    if (fgets(name, sizeof name, stdin) != NULL) {
+        printf("Hello, %s", name);
+    }
+
+    return 0;
+}</pre>
+<div class="note">Always use the address operator <code>&amp;</code> with ordinary scanf variables such as int and double. For a character array used with <code>%s</code>, the array name already provides an address; use a width limit such as <code>%49s</code> for a 50-character array.</div>
+</section>
+
+<section id="l6">
+<h2>Lesson 6: Operators and Expressions</h2>
+<h3>Arithmetic operators</h3>
+<pre>int a = 10, b = 3;
+
+printf("%d\n", a + b);
+printf("%d\n", a - b);
+printf("%d\n", a * b);
+printf("%d\n", a / b);
+printf("%d\n", a % b);</pre>
+<p>Integer division discards the fractional part.</p>
+<h3>Comparison operators</h3>
+<ul>
+<li><code>==</code>: equal to.</li>
+<li><code>!=</code>: not equal to.</li>
+<li><code>&gt;</code>: greater than.</li>
+<li><code>&lt;</code>: less than.</li>
+<li><code>&gt;=</code>: greater than or equal to.</li>
+<li><code>&lt;=</code>: less than or equal to.</li>
+</ul>
+<h3>Logical operators</h3>
+<pre>if (age &gt;= 18 &amp;&amp; age &lt;= 60) {
+    printf("Condition satisfied\n");
+}</pre>
+<ul>
+<li><code>&amp;&amp;</code>: AND.</li>
+<li><code>||</code>: OR.</li>
+<li><code>!</code>: NOT.</li>
+</ul>
+<h3>Increment and decrement</h3>
+<pre>int count = 5;
+count++;
+count--;
+</pre>
+<h3>Assignment operators</h3>
+<pre>int score = 10;
+score += 5;
+score -= 2;
+score *= 3;
+</pre>
+</section>
+
+<section id="l7">
+<h2>Lesson 7: Conditional Statements</h2>
+<h3>if statement</h3>
+<pre>int age = 20;
+
+if (age &gt;= 18) {
+    printf("Adult\n");
+}</pre>
+<h3>if-else</h3>
+<pre>int number = 7;
+
+if (number % 2 == 0) {
+    printf("Even\n");
+} else {
+    printf("Odd\n");
+}</pre>
+<h3>else-if ladder</h3>
+<pre>int marks = 75;
+
+if (marks &gt;= 80) {
+    printf("Grade A\n");
+} else if (marks &gt;= 65) {
+    printf("Grade B\n");
+} else if (marks &gt;= 50) {
+    printf("Grade C\n");
+} else {
+    printf("Fail\n");
+}</pre>
+<h3>switch statement</h3>
+<pre>int choice = 2;
+
+switch (choice) {
+    case 1:
+        printf("Add\n");
+        break;
+    case 2:
+        printf("Subtract\n");
+        break;
+    default:
+        printf("Invalid choice\n");
+}</pre>
+<h3>Ternary operator</h3>
+<pre>int age = 20;
+printf("%s", age &gt;= 18 ? "Adult" : "Minor");</pre>
+</section>
+
+<section id="l8">
+<h2>Lesson 8: Loops</h2>
+<h3>for loop</h3>
+<pre>for (int i = 1; i &lt;= 10; i++) {
+    printf("%d\n", i);
+}</pre>
+<h3>while loop</h3>
+<pre>int i = 1;
+
+while (i &lt;= 5) {
+    printf("%d\n", i);
+    i++;
+}</pre>
+<h3>do-while loop</h3>
+<pre>int number = 1;
+
+do {
+    printf("%d\n", number);
+    number++;
+} while (number &lt;= 5);</pre>
+<h3>break and continue</h3>
+<pre>for (int i = 1; i &lt;= 10; i++) {
+    if (i == 5) continue;
+    if (i == 9) break;
+    printf("%d\n", i);
+}</pre>
+<h3>Nested loops</h3>
+<pre>for (int row = 1; row &lt;= 3; row++) {
+    for (int col = 1; col &lt;= 3; col++) {
+        printf("* ");
+    }
+    printf("\n");
+}</pre>
+</section>
+
+<section id="l9">
+<h2>Lesson 9: Functions</h2>
+<p>A function is a reusable block of instructions.</p>
+<h3>Function declaration and definition</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int add(int a, int b);
+
+int main(void) {
+    printf("%d\n", add(10, 20));
+    return 0;
+}
+
+int add(int a, int b) {
+    return a + b;
+}</pre>
+<h3>Void functions</h3>
+<pre>void greet(void) {
+    printf("Welcome to JAICHA TECH!\n");
+}</pre>
+<h3>Pass by value</h3>
+<pre>void change(int number) {
+    number = 100;
+}</pre>
+<p>C passes function arguments by value. The function receives its own copy of the argument.</p>
+<h3>Using pointers to modify an original value</h3>
+<pre>void change(int *number) {
+    *number = 100;
+}
+
+int main(void) {
+    int value = 10;
+    change(&amp;value);
+    printf("%d", value);
+    return 0;
+}</pre>
+<h3>Recursion</h3>
+<p>Recursion occurs when a function calls itself. Every recursive function needs a base case.</p>
+<pre>int factorial(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+}</pre>
+</section>
+
+<section id="l10">
+<h2>Lesson 10: Arrays</h2>
+<p>An array stores multiple elements of the same type in contiguous memory.</p>
+<h3>Declaring an array</h3>
+<pre>int marks[5] = {70, 80, 65, 90, 75};</pre>
+<h3>Accessing elements</h3>
+<pre>printf("%d\n", marks[0]);
+marks[1] = 95;</pre>
+<p>Array indexing starts at zero. An array of five elements has indexes 0 through 4.</p>
+<h3>Looping through arrays</h3>
+<pre>for (int i = 0; i &lt; 5; i++) {
+    printf("%d\n", marks[i]);
+}</pre>
+<h3>Calculating an average</h3>
+<pre>int marks[5] = {70, 80, 65, 90, 75};
+int total = 0;
+
+for (int i = 0; i &lt; 5; i++) {
+    total += marks[i];
+}
+
+double average = total / 5.0;
+printf("Average: %.2f\n", average);</pre>
+<h3>Multidimensional arrays</h3>
+<pre>int matrix[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+printf("%d\n", matrix[1][2]);</pre>
+</section>
+
+<section id="l11">
+<h2>Lesson 11: Strings</h2>
+<p>C does not have a built-in string type. Strings are character arrays terminated by the null character <code>'\0'</code>.</p>
+<pre>char name[] = "JAICHA";</pre>
+<h3>String library</h3>
+<p>Include <code>&lt;string.h&gt;</code> for common string functions.</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char first[50] = "Jaicha";
+    char second[] = " Tech";
+
+    strcat(first, second);
+
+    printf("%s\n", first);
+    printf("Length: %zu\n", strlen(first));
+
+    return 0;
+}</pre>
+<h3>Important functions</h3>
+<ul>
+<li><code>strlen()</code>: calculates string length.</li>
+<li><code>strcpy()</code>: copies a string; destination capacity must be sufficient.</li>
+<li><code>strcat()</code>: appends a string; destination capacity must be sufficient.</li>
+<li><code>strcmp()</code>: compares two strings.</li>
+</ul>
+<div class="note">Always ensure character arrays have enough capacity, including space for the terminating null character. For safer bounded operations, check buffer sizes carefully.</div>
+</section>
+
+<section id="l12">
+<h2>Lesson 12: Pointers</h2>
+<p>A pointer stores the address of another object.</p>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number = 25;
+    int *pointer = &amp;number;
+
+    printf("Value: %d\n", number);
+    printf("Address: %p\n", (void *)&amp;number);
+    printf("Pointer value: %d\n", *pointer);
+
+    return 0;
+}</pre>
+<h3>Pointer concepts</h3>
+<ul>
+<li>Pointer declaration: <code>int *pointer;</code></li>
+<li>Address operator: <code>&amp;number</code></li>
+<li>Dereferencing: <code>*pointer</code></li>
+<li>Null pointer: <code>NULL</code></li>
+</ul>
+<h3>Pointer arithmetic</h3>
+<pre>int numbers[] = {10, 20, 30};
+int *p = numbers;
+
+printf("%d\n", *p);
+p++;
+printf("%d\n", *p);</pre>
+<p>Pointer arithmetic is defined within an array and one position past its end. Do not dereference a one-past-the-end pointer.</p>
+<h3>Arrays and pointers</h3>
+<p>In many expressions, an array name converts to a pointer to its first element. Arrays and pointers are related but are not the same thing.</p>
+<h3>Pointer to pointer</h3>
+<pre>int value = 10;
+int *p = &amp;value;
+int **pp = &amp;p;
+
+printf("%d", **pp);</pre>
+<div class="note">Never use an uninitialized pointer. Only dereference pointers that refer to valid objects whose lifetime has not ended.</div>
+</section>
+
+<section id="l13">
+<h2>Lesson 13: Structures, Unions and Typedef</h2>
+<h3>Structures</h3>
+<p>A structure groups different data types into one object.</p>
+<pre>#include &lt;stdio.h&gt;
+
+struct Student {
+    char name[50];
+    int age;
+    float marks;
+};
+
+int main(void) {
+    struct Student student = {"Amina", 18, 85.5f};
+
+    printf("%s\n", student.name);
+    printf("%d\n", student.age);
+    printf("%.2f\n", student.marks);
+
+    return 0;
+}</pre>
+<h3>Accessing structure members</h3>
+<ul>
+<li><code>.</code> accesses a member through a structure object.</li>
+<li><code>-&gt;</code> accesses a member through a pointer to a structure.</li>
+</ul>
+<pre>struct Student *ptr = &amp;student;
+printf("%s", ptr-&gt;name);</pre>
+<h3>Unions</h3>
+<p>A union allows its members to share the same storage area. It is generally used to represent data that can have different alternative forms.</p>
+<pre>union Data {
+    int number;
+    float decimal;
+    char letter;
+};</pre>
+<p>Only the most recently stored member should generally be treated as the active value.</p>
+<h3>typedef</h3>
+<pre>typedef unsigned int uint;
+
+uint score = 100;</pre>
+<h3>Enumerations</h3>
+<pre>enum Day {
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY
+};
+
+enum Day today = TUESDAY;</pre>
+</section>
+
+<section id="l14">
+<h2>Lesson 14: Dynamic Memory Allocation</h2>
+<p>Dynamic memory allocation allows a program to request memory while it is running.</p>
+<p>Include <code>&lt;stdlib.h&gt;</code> for allocation functions.</p>
+<h3>malloc</h3>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int *numbers = malloc(5 * sizeof *numbers);
+
+    if (numbers == NULL) {
+        printf("Allocation failed\n");
+        return 1;
+    }
+
+    for (int i = 0; i &lt; 5; i++) {
+        numbers[i] = (i + 1) * 10;
+    }
+
+    for (int i = 0; i &lt; 5; i++) {
+        printf("%d\n", numbers[i]);
+    }
+
+    free(numbers);
+    return 0;
+}</pre>
+<h3>Important allocation functions</h3>
+<ul>
+<li><code>malloc()</code>: allocates uninitialized memory.</li>
+<li><code>calloc()</code>: allocates memory for multiple elements and initializes all bytes to zero.</li>
+<li><code>realloc()</code>: changes the size of an allocated block.</li>
+<li><code>free()</code>: releases allocated memory.</li>
+</ul>
+<h3>Memory management rules</h3>
+<ol>
+<li>Check whether allocation succeeded.</li>
+<li>Do not access memory outside the allocated block.</li>
+<li>Free allocated memory when it is no longer needed.</li>
+<li>Do not free the same allocation twice.</li>
+<li>Do not use a pointer after its allocation has been freed.</li>
+</ol>
+</section>
+
+<section id="l15">
+<h2>Lesson 15: File Handling</h2>
+<p>C uses a <code>FILE</code> pointer to work with files.</p>
+<h3>Writing to a file</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *file = fopen("students.txt", "w");
+
+    if (file == NULL) {
+        perror("Could not open file");
+        return 1;
+    }
+
+    fprintf(file, "Amina,85\n");
+    fclose(file);
+
+    return 0;
+}</pre>
+<h3>Reading a file</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *file = fopen("students.txt", "r");
+    char line[100];
+
+    if (file == NULL) {
+        perror("Could not open file");
+        return 1;
+    }
+
+    while (fgets(line, sizeof line, file) != NULL) {
+        printf("%s", line);
+    }
+
+    fclose(file);
+    return 0;
+}</pre>
+<h3>File modes</h3>
+<ul>
+<li><code>"r"</code>: read an existing file.</li>
+<li><code>"w"</code>: write, creating or truncating a file.</li>
+<li><code>"a"</code>: append to a file.</li>
+<li><code>"r+"</code>: read and write an existing file.</li>
+<li><code>"w+"</code>: read and write, creating or truncating a file.</li>
+<li><code>"a+"</code>: read and append.</li>
+</ul>
+<h3>Other file functions</h3>
+<ul>
+<li><code>fopen()</code>: opens a file.</li>
+<li><code>fclose()</code>: closes a file.</li>
+<li><code>fprintf()</code>: writes formatted information.</li>
+<li><code>fscanf()</code>: reads formatted information.</li>
+<li><code>fgets()</code>: reads a line or part of a line.</li>
+<li><code>fputs()</code>: writes a string.</li>
+<li><code>fread()</code> and <code>fwrite()</code>: read and write binary data.</li>
+</ul>
+</section>
+
+<section id="l16">
+<h2>Lesson 16: Preprocessor and Header Files</h2>
+<p>The C preprocessor handles directives before compilation.</p>
+<h3>Include directives</h3>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include "myheader.h"</pre>
+<p>Angle brackets are commonly used for system headers; quotation marks are commonly used for project headers.</p>
+<h3>Macros</h3>
+<pre>#define MAX_STUDENTS 100
+#define SQUARE(x) ((x) * (x))</pre>
+<p>Macros perform textual substitution. Parentheses help avoid unexpected operator-precedence problems.</p>
+<h3>Header guards</h3>
+<pre>#ifndef STUDENT_H
+#define STUDENT_H
+
+struct Student {
+    int id;
+    char name[50];
+};
+
+#endif</pre>
+<h3>Multiple source files</h3>
+<p>A project can separate declarations and implementations.</p>
+<pre>project/
+    main.c
+    student.c
+    student.h</pre>
+<p>Compile multiple source files together:</p>
+<pre>gcc -Wall -Wextra main.c student.c -o student_app</pre>
+</section>
+
+<section id="l17">
+<h2>Lesson 17: Data Structures Fundamentals</h2>
+<p>Data structures organize information for efficient access and modification.</p>
+<h3>Stack</h3>
+<p>A stack uses Last In, First Out (LIFO). The last item added is the first item removed.</p>
+<h3>Queue</h3>
+<p>A queue uses First In, First Out (FIFO). The first item added is the first item removed.</p>
+<h3>Linked list</h3>
+<pre>struct Node {
+    int data;
+    struct Node *next;
+};</pre>
+<p>Each linked-list node contains data and a pointer to another node.</p>
+<h3>Searching</h3>
+<p>Linear search checks elements one by one.</p>
+<pre>int linearSearch(int values[], int size, int target) {
+    for (int i = 0; i &lt; size; i++) {
+        if (values[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}</pre>
+<h3>Sorting</h3>
+<p>Sorting arranges data in a chosen order. Bubble sort is a simple educational example.</p>
+<pre>void bubbleSort(int values[], int size) {
+    for (int i = 0; i &lt; size - 1; i++) {
+        for (int j = 0; j &lt; size - i - 1; j++) {
+            if (values[j] &gt; values[j + 1]) {
+                int temp = values[j];
+                values[j] = values[j + 1];
+                values[j + 1] = temp;
+            }
+        }
+    }
+}</pre>
+</section>
+
+<section id="l18">
+<h2>Lesson 18: Error Handling and Debugging</h2>
+<h3>Types of programming errors</h3>
+<ul>
+<li>Syntax errors: code violates language rules.</li>
+<li>Runtime errors: problems occur while a program runs.</li>
+<li>Logic errors: the program runs but produces incorrect results.</li>
+<li>Warnings: compiler messages about potentially problematic code.</li>
+</ul>
+<h3>Compiler warnings</h3>
+<pre>gcc -Wall -Wextra -Wpedantic -std=c17 main.c -o main</pre>
+<h3>Debugging with print statements</h3>
+<pre>printf("DEBUG: value = %d\n", value);</pre>
+<h3>Using GDB</h3>
+<pre>sudo apt install gdb
+gcc -g main.c -o main
+gdb ./main</pre>
+<p>GDB is a debugger that helps inspect program execution, variables and call stacks.</p>
+<h3>Good programming practices</h3>
+<ul>
+<li>Use meaningful variable names.</li>
+<li>Check function return values.</li>
+<li>Validate user input.</li>
+<li>Use compiler warnings.</li>
+<li>Test normal and unusual input.</li>
+<li>Keep functions focused on one task.</li>
+</ul>
+</section>
+
+<section id="l19">
+<h2>Lesson 19: Advanced C Concepts</h2>
+<h3>Storage classes and scope</h3>
+<ul>
+<li><code>auto</code>: ordinary block-scope local variable storage duration.</li>
+<li><code>static</code>: can preserve a local variable's value between function calls.</li>
+<li><code>extern</code>: declares an object or function defined elsewhere.</li>
+<li><code>register</code>: historical storage hint; modern compilers generally optimize automatically.</li>
+</ul>
+<h3>Static local variable</h3>
+<pre>#include &lt;stdio.h&gt;
+
+void counter(void) {
+    static int count = 0;
+    count++;
+    printf("%d\n", count);
+}
+
+int main(void) {
+    counter();
+    counter();
+    counter();
+    return 0;
+}</pre>
+<h3>Function pointers</h3>
+<pre>int add(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int (*operation)(int, int) = add;
+    printf("%d\n", operation(5, 3));
+    return 0;
+}</pre>
+<h3>Bitwise operators</h3>
+<ul>
+<li><code>&amp;</code>: bitwise AND.</li>
+<li><code>|</code>: bitwise OR.</li>
+<li><code>^</code>: bitwise XOR.</li>
+<li><code>~</code>: bitwise complement.</li>
+<li><code>&lt;&lt;</code>: left shift.</li>
+<li><code>&gt;&gt;</code>: right shift.</li>
+</ul>
+<h3>Command-line arguments</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[]) {
+    printf("Arguments: %d\n", argc);
+
+    for (int i = 0; i &lt; argc; i++) {
+        printf("%s\n", argv[i]);
+    }
+
+    return 0;
+}</pre>
+<p><code>argc</code> counts command-line arguments and <code>argv</code> contains their strings.</p>
+</section>
+
+<section id="l20">
+<h2>Lesson 20: Practical C Programming Projects</h2>
+<h3>Project 1: Calculator</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double a, b;
+    char op;
+
+    printf("Enter first number: ");
+    if (scanf("%lf", &amp;a) != 1) return 1;
+
+    printf("Enter operator (+ - * /): ");
+    if (scanf(" %c", &amp;op) != 1) return 1;
+
+    printf("Enter second number: ");
+    if (scanf("%lf", &amp;b) != 1) return 1;
+
+    switch (op) {
+        case '+': printf("%.2f\n", a + b); break;
+        case '-': printf("%.2f\n", a - b); break;
+        case '*': printf("%.2f\n", a * b); break;
+        case '/':
+            if (b == 0) {
+                printf("Cannot divide by zero\n");
+            } else {
+                printf("%.2f\n", a / b);
+            }
+            break;
+        default:
+            printf("Invalid operator\n");
+    }
+
+    return 0;
+}</pre>
+<h3>Project 2: Student Marks Manager</h3>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char name[50];
+    float marks;
+
+    printf("Enter student name: ");
+    if (scanf("%49s", name) != 1) return 1;
+
+    printf("Enter marks: ");
+    if (scanf("%f", &amp;marks) != 1) return 1;
+
+    printf("\nStudent: %s\n", name);
+    printf("Marks: %.2f\n", marks);
+
+    if (marks &gt;= 80) {
+        printf("Grade: A\n");
+    } else if (marks &gt;= 65) {
+        printf("Grade: B\n");
+    } else if (marks &gt;= 50) {
+        printf("Grade: C\n");
+    } else {
+        printf("Grade: F\n");
+    }
+
+    return 0;
+}</pre>
+<h3>Project 3: Contact Book</h3>
+<p>Build a program that can add, list, search and save contacts. Use structures and file handling.</p>
+<h3>Project 4: Library Management System</h3>
+<p>Build a system to register books, search for titles, track borrowing and save records.</p>
+</section>
+
+<section>
+<h2>C Programming Practice Questions</h2>
+<div class="exercise">
+<b>1. Multiple choice:</b> Which header file provides printf()?
+<p>A. stdlib.h &nbsp; B. stdio.h &nbsp; C. string.h &nbsp; D. math.h</p>
+</div>
+<div class="exercise">
+<b>2. True or false:</b> C strings end with a null character.
+</div>
+<div class="exercise">
+<b>3. Short answer:</b> Explain the difference between malloc() and calloc().
+</div>
+<div class="exercise">
+<b>4. Practical:</b> Write a program that finds the largest of three integers.
+</div>
+<div class="exercise">
+<b>5. Debugging:</b> Identify the error:
+<pre>int number = 10;
+int *pointer;
+*pointer = number;</pre>
+</div>
+<div class="exercise">
+<b>6. Coding:</b> Write a function that calculates the factorial of an integer.
+</div>
+<div class="exercise">
+<b>7. Practical:</b> Create a structure representing a student with name, age and marks.
+</div>
+<div class="exercise">
+<b>8. Coding:</b> Write a program that reads a text file and displays its contents.
+</div>
+</section>
+
+<section>
+<h2>Final C Programming Challenge</h2>
+<p>Develop a Student Records Management System with these features:</p>
+<ol>
+<li>Register student records.</li>
+<li>Store names, registration numbers and marks.</li>
+<li>Display all students.</li>
+<li>Search by registration number.</li>
+<li>Calculate average marks.</li>
+<li>Assign grades.</li>
+<li>Save records to a file.</li>
+<li>Load saved records.</li>
+<li>Validate input and handle errors.</li>
+</ol>
+<div class="note"><b>Completion standard:</b> Your project should demonstrate functions, arrays or structures, pointers, file handling and proper memory management where needed.</div>
+</section>
+
+<section>
+<h2>Lesson Completion Checklist</h2>
+<p>Tick each lesson after studying and practising it.</p>
+<div id="checklist"></div>
+</section>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>C Programming Complete Course</p>
+</footer>
+</main>
+
+<script>
+const lessons = [
+"Introduction to C Programming",
+"Installing GCC on Kali Linux",
+"Your First C Program",
+"Variables and Data Types",
+"Input and Output",
+"Operators and Expressions",
+"Conditional Statements",
+"Loops",
+"Functions",
+"Arrays",
+"Strings",
+"Pointers",
+"Structures, Unions and Typedef",
+"Dynamic Memory Allocation",
+"File Handling",
+"Preprocessor and Header Files",
+"Data Structures Fundamentals",
+"Error Handling and Debugging",
+"Advanced C Concepts",
+"Practical C Programming Projects"
+];
+
+const key = "jaichaCCompleted";
+let completed = JSON.parse(localStorage.getItem(key) || "[]");
+
+function render() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const div = document.createElement("div");
+        div.className = "lesson";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+
+            localStorage.setItem(key, JSON.stringify(completed));
+            updateProgress();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(
+            " " + (index + 1) + ". " + lesson
+        ));
+
+        div.appendChild(label);
+        container.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const done = completed.length;
+    document.getElementById("count").textContent = done;
+    document.getElementById("bar").style.width =
+        (done / lessons.length * 100) + "%";
+}
+
+function resetProgress() {
+    if (confirm("Reset all C lesson progress?")) {
+        completed = [];
+        localStorage.removeItem(key);
+        render();
+    }
+}
+
+render();
+</script>
+</body>
+</html>

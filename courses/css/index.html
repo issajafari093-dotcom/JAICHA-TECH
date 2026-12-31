@@ -1,0 +1,1337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Complete Course | JAICHA TECH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#e8eef5;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#10243a;padding:22px;text-align:center;border-bottom:2px solid #e5b83e}
+header h1{color:#e5b83e;margin:0}
+nav{background:#132b43;padding:12px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:#e5b83e;text-decoration:none;margin:8px;display:inline-block}
+.container{max-width:1050px;margin:auto;padding:20px}
+section{background:#10243a;border:1px solid #29435e;border-radius:10px;padding:23px;margin:22px 0}
+h2,h3{color:#e5b83e}
+h2{border-bottom:1px solid #40566d;padding-bottom:8px}
+pre{background:#050d18;color:#d6e6f5;padding:17px;border-radius:7px;overflow-x:auto;border-left:3px solid #e5b83e}
+code{color:#f2cb67}
+.note{background:#172f49;padding:14px;border-left:4px solid #e5b83e;margin:15px 0}
+.exercise{background:#173c37;padding:15px;border-left:4px solid #43bd91;margin-top:15px}
+button{background:#e5b83e;color:#081321;padding:11px;border:0;border-radius:5px;cursor:pointer;margin:5px;font-weight:bold}
+.progress{height:9px;background:#293e54;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:#e5b83e}
+footer{text-align:center;padding:25px;color:#aab8c7}
+.small{color:#b6c5d5;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>JAICHA TECH</h1>
+<p>CSS COMPLETE COURSE</p>
+<p>Learn. Build. Innovate.</p>
+</header>
+
+<nav>
+<a href="../../index.html">Home</a>
+<a href="../index.html">All Courses</a>
+<a href="../../student/dashboard.html">Student Dashboard</a>
+<a href="../../examinations/index.html">Examinations</a>
+</nav>
+
+<div class="container">
+
+<section>
+<h2>Welcome to CSS Academy</h2>
+<p>CSS means Cascading Style Sheets. It controls how HTML documents look and how their elements are arranged on screens.</p>
+
+<h3>Course objectives</h3>
+<ul>
+<li>Understand CSS and its relationship with HTML.</li>
+<li>Write CSS rules and use selectors.</li>
+<li>Apply colours, backgrounds and typography.</li>
+<li>Understand the CSS box model.</li>
+<li>Control spacing and positioning.</li>
+<li>Build layouts with Flexbox and Grid.</li>
+<li>Create responsive webpages.</li>
+<li>Use transitions, animations and advanced selectors.</li>
+<li>Complete a professional website design project.</li>
+</ul>
+
+<h3>Requirements</h3>
+<ul>
+<li>Completed basic HTML course.</li>
+<li>Visual Studio Code or another code editor.</li>
+<li>A modern web browser.</li>
+</ul>
+
+<div class="note">CSS controls presentation. HTML provides the document structure. JavaScript adds behaviour.</div>
+
+<h3>Learning progress</h3>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText">0 of 13 topics completed</p>
+</section>
+
+<section id="topic1">
+<h2>1. Introduction to CSS</h2>
+
+<h3>1.1 What is CSS?</h3>
+<p>CSS stands for Cascading Style Sheets. It is a stylesheet language used to describe the presentation of HTML documents.</p>
+
+<h3>1.2 Why CSS is important</h3>
+<ul>
+<li>Controls colours and backgrounds.</li>
+<li>Changes fonts and text appearance.</li>
+<li>Controls spacing and alignment.</li>
+<li>Creates responsive layouts.</li>
+<li>Improves website consistency.</li>
+<li>Supports animations and visual effects.</li>
+</ul>
+
+<h3>1.3 How CSS works</h3>
+<p>A browser reads HTML to understand the page structure and CSS to determine how elements should appear.</p>
+
+<h3>1.4 Three ways to add CSS</h3>
+
+<p><strong>Inline CSS:</strong></p>
+<pre>
+&lt;p style="color: blue;"&gt;Hello World&lt;/p&gt;
+</pre>
+
+<p><strong>Internal CSS:</strong></p>
+<pre>
+&lt;head&gt;
+&lt;style&gt;
+p {
+    color: blue;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+</pre>
+
+<p><strong>External CSS:</strong></p>
+<pre>
+&lt;link rel="stylesheet" href="style.css"&gt;
+</pre>
+
+<p>External stylesheets are generally preferred for larger projects because they separate presentation from content.</p>
+
+<h3>1.5 Creating your first stylesheet</h3>
+<p>Create two files: <code>index.html</code> and <code>style.css</code>.</p>
+
+<pre>
+/* style.css */
+
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: navy;
+}
+
+p {
+    font-size: 18px;
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create an HTML page and connect an external stylesheet. Give the page a background colour, a coloured heading and a readable paragraph.
+</div>
+</section>
+
+<section id="topic2">
+<h2>2. CSS Syntax and Selectors</h2>
+
+<h3>2.1 CSS syntax</h3>
+<pre>
+selector {
+    property: value;
+}
+</pre>
+<p>The selector identifies the element to style. The property identifies what to change, and the value specifies the chosen setting.</p>
+
+<h3>2.2 Element selector</h3>
+<pre>
+p {
+    color: green;
+}
+</pre>
+
+<h3>2.3 Class selector</h3>
+<pre>
+.card {
+    background-color: white;
+    padding: 20px;
+}
+</pre>
+<p>Class selectors begin with a period and can be reused on multiple elements.</p>
+
+<h3>2.4 ID selector</h3>
+<pre>
+#main-title {
+    color: gold;
+}
+</pre>
+<p>ID selectors begin with a hash symbol. An ID should identify one element in a document.</p>
+
+<h3>2.5 Universal selector</h3>
+<pre>
+* {
+    box-sizing: border-box;
+}
+</pre>
+
+<h3>2.6 Grouping selectors</h3>
+<pre>
+h1, h2, h3 {
+    font-family: Arial, sans-serif;
+}
+</pre>
+
+<h3>2.7 Descendant selector</h3>
+<pre>
+article p {
+    color: gray;
+}
+</pre>
+
+<h3>2.8 Child selector</h3>
+<pre>
+nav > a {
+    text-decoration: none;
+}
+</pre>
+
+<h3>2.9 Attribute selector</h3>
+<pre>
+input[type="email"] {
+    border: 2px solid blue;
+}
+</pre>
+
+<h3>2.10 Pseudo-classes</h3>
+<pre>
+a:hover {
+    color: orange;
+}
+
+button:focus {
+    outline: 3px solid gold;
+}
+</pre>
+
+<h3>2.11 Pseudo-elements</h3>
+<pre>
+p::first-letter {
+    font-size: 30px;
+}
+</pre>
+
+<h3>2.12 Specificity and cascade</h3>
+<p>When several rules apply to an element, the browser considers cascade origin, importance, specificity and source order to determine the winning declaration.</p>
+<p>In general, an ID selector has greater specificity than a class selector, and a class selector has greater specificity than an element selector.</p>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create five HTML elements and style them using element, class, ID, grouping and descendant selectors.
+</div>
+</section>
+
+<section id="topic3">
+<h2>3. Colors and Backgrounds</h2>
+
+<h3>3.1 CSS colours</h3>
+<p>CSS supports several colour formats.</p>
+
+<pre>
+h1 { color: red; }
+
+p { color: #ffcc00; }
+
+div { color: rgb(255, 0, 0); }
+
+section { color: rgba(0, 0, 255, 0.7); }
+
+body { color: hsl(200, 80%, 40%); }
+</pre>
+
+<h3>3.2 Named colours</h3>
+<p>Examples include red, blue, green, black, white, orange and purple.</p>
+
+<h3>3.3 Hexadecimal colours</h3>
+<p>Hexadecimal colours use a hash followed by three or six hexadecimal digits, with an optional alpha component in supported forms.</p>
+
+<pre>
+color: #ff0000;
+background: #000000;
+</pre>
+
+<h3>3.4 RGB and RGBA</h3>
+<pre>
+color: rgb(255 0 0);
+background: rgba(0, 0, 0, 0.5);
+</pre>
+
+<h3>3.5 HSL</h3>
+<pre>
+color: hsl(210, 80%, 40%);
+</pre>
+
+<h3>3.6 Background colour</h3>
+<pre>
+body {
+    background-color: #eef2f5;
+}
+</pre>
+
+<h3>3.7 Background images</h3>
+<pre>
+.hero {
+    background-image: url("images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+</pre>
+
+<h3>3.8 Background gradients</h3>
+<pre>
+.hero {
+    background: linear-gradient(
+        120deg,
+        #10243a,
+        #d9aa32
+    );
+}
+</pre>
+
+<h3>3.9 Background shorthand</h3>
+<pre>
+section {
+    background: #10243a;
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Design a website banner with a gradient background, readable text and a suitable background image.
+</div>
+</section>
+
+<section id="topic4">
+<h2>4. Typography</h2>
+
+<h3>4.1 Font family</h3>
+<pre>
+body {
+    font-family: Arial, sans-serif;
+}
+</pre>
+
+<h3>4.2 Font size</h3>
+<pre>
+h1 { font-size: 36px; }
+p { font-size: 16px; }
+</pre>
+
+<h3>4.3 Font weight</h3>
+<pre>
+h2 {
+    font-weight: bold;
+}
+</pre>
+<p>Common values include normal, bold and numeric weights such as 400, 500, 600 and 700.</p>
+
+<h3>4.4 Font style</h3>
+<pre>
+em {
+    font-style: italic;
+}
+</pre>
+
+<h3>4.5 Text alignment</h3>
+<pre>
+h1 { text-align: center; }
+p { text-align: left; }
+</pre>
+
+<h3>4.6 Line height</h3>
+<pre>
+p {
+    line-height: 1.7;
+}
+</pre>
+
+<h3>4.7 Letter and word spacing</h3>
+<pre>
+h1 { letter-spacing: 2px; }
+p { word-spacing: 4px; }
+</pre>
+
+<h3>4.8 Text decoration</h3>
+<pre>
+a {
+    text-decoration: none;
+}
+</pre>
+
+<h3>4.9 Text transformation</h3>
+<pre>
+h2 {
+    text-transform: uppercase;
+}
+</pre>
+
+<h3>4.10 Web fonts</h3>
+<p>Web fonts allow websites to use typefaces that may not be installed on a visitor's computer. They can be loaded using @font-face or an external font provider.</p>
+
+<pre>
+@font-face {
+    font-family: "MyFont";
+    src: url("fonts/myfont.woff2") format("woff2");
+}
+
+body {
+    font-family: "MyFont", sans-serif;
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a typography style guide containing a main heading, subheadings, paragraphs, links and buttons.
+</div>
+</section>
+
+<section id="topic5">
+<h2>5. CSS Box Model</h2>
+
+<h3>5.1 What is the box model?</h3>
+<p>Every element is represented as a rectangular box. The standard box model consists of content, padding, border and margin.</p>
+
+<ul>
+<li><strong>Content:</strong> The text, image or other content.</li>
+<li><strong>Padding:</strong> Space between content and border.</li>
+<li><strong>Border:</strong> The boundary around padding and content.</li>
+<li><strong>Margin:</strong> Space outside the border.</li>
+</ul>
+
+<h3>5.2 Example</h3>
+<pre>
+.card {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+    margin: 15px;
+}
+</pre>
+
+<h3>5.3 Content-box</h3>
+<p>With the default content-box sizing, the specified width applies to the content area. Padding and border increase the total rendered width.</p>
+
+<h3>5.4 Border-box</h3>
+<pre>
+* {
+    box-sizing: border-box;
+}
+</pre>
+<p>With border-box, the specified width includes the content, padding and border.</p>
+
+<h3>5.5 Width and height</h3>
+<pre>
+.box {
+    width: 300px;
+    height: 200px;
+    max-width: 100%;
+}
+</pre>
+
+<h3>5.6 Minimum and maximum dimensions</h3>
+<pre>
+.container {
+    min-height: 200px;
+    max-width: 1100px;
+}
+</pre>
+
+<h3>5.7 Overflow</h3>
+<pre>
+.box {
+    overflow: auto;
+}
+</pre>
+<p>Other overflow values include visible, hidden, scroll and clip.</p>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create three cards and experiment with their content width, padding, borders and margins. Compare content-box with border-box.
+</div>
+</section>
+
+<section id="topic6">
+<h2>6. Margin, Padding and Borders</h2>
+
+<h3>6.1 Margin</h3>
+<pre>
+.box {
+    margin: 20px;
+}
+</pre>
+<p>Margin creates space outside an element's border.</p>
+
+<h3>6.2 Individual margins</h3>
+<pre>
+.box {
+    margin-top: 10px;
+    margin-right: 20px;
+    margin-bottom: 30px;
+    margin-left: 40px;
+}
+</pre>
+
+<h3>6.3 Margin shorthand</h3>
+<pre>
+.box { margin: 10px; }
+
+.box { margin: 10px 20px; }
+
+.box { margin: 10px 20px 30px; }
+
+.box { margin: 10px 20px 30px 40px; }
+</pre>
+
+<h3>6.4 Automatic margins</h3>
+<pre>
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+</pre>
+<p>This commonly centres a block container horizontally when it has an appropriate width or maximum width.</p>
+
+<h3>6.5 Padding</h3>
+<pre>
+.card {
+    padding: 20px;
+}
+</pre>
+<p>Padding creates space inside the border, around the content.</p>
+
+<h3>6.6 Border properties</h3>
+<pre>
+.card {
+    border-width: 2px;
+    border-style: solid;
+    border-color: gold;
+}
+</pre>
+
+<h3>6.7 Border shorthand</h3>
+<pre>
+.card {
+    border: 2px solid gold;
+}
+</pre>
+
+<h3>6.8 Border radius</h3>
+<pre>
+.card {
+    border-radius: 12px;
+}
+</pre>
+
+<h3>6.9 Shadows</h3>
+<pre>
+.card {
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}
+</pre>
+
+<h3>6.10 Outline</h3>
+<pre>
+button:focus {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Design a profile card with padding, margin, a border, rounded corners and a shadow.
+</div>
+</section>
+
+<section id="topic7">
+<h2>7. Display and Positioning</h2>
+
+<h3>7.1 Display property</h3>
+<p>The display property determines how an element participates in layout.</p>
+
+<h3>7.2 Block elements</h3>
+<pre>
+div {
+    display: block;
+}
+</pre>
+<p>A block element normally starts on a new line and takes the available inline space.</p>
+
+<h3>7.3 Inline elements</h3>
+<pre>
+span {
+    display: inline;
+}
+</pre>
+<p>Inline elements normally flow within surrounding text.</p>
+
+<h3>7.4 Inline-block</h3>
+<pre>
+button {
+    display: inline-block;
+    width: 150px;
+    padding: 10px;
+}
+</pre>
+
+<h3>7.5 None</h3>
+<pre>
+.hidden {
+    display: none;
+}
+</pre>
+<p>This removes an element from the layout and normally from the accessibility tree.</p>
+
+<h3>7.6 Position: static</h3>
+<p>Static is the normal positioning mode.</p>
+
+<h3>7.7 Position: relative</h3>
+<pre>
+.box {
+    position: relative;
+    top: 10px;
+    left: 15px;
+}
+</pre>
+
+<h3>7.8 Position: absolute</h3>
+<pre>
+.parent {
+    position: relative;
+}
+
+.child {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+</pre>
+
+<h3>7.9 Position: fixed</h3>
+<pre>
+.top-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+}
+</pre>
+
+<h3>7.10 Position: sticky</h3>
+<pre>
+nav {
+    position: sticky;
+    top: 0;
+}
+</pre>
+
+<h3>7.11 Z-index</h3>
+<pre>
+.modal {
+    position: fixed;
+    z-index: 100;
+}
+</pre>
+<p>Z-index controls stacking order within the relevant stacking context.</p>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a navigation bar, a fixed help button and a card containing an absolutely positioned label.
+</div>
+</section>
+
+<section id="topic8">
+<h2>8. Flexbox</h2>
+
+<h3>8.1 What is Flexbox?</h3>
+<p>Flexbox is a one-dimensional CSS layout system. It arranges items along a main axis and a cross axis.</p>
+
+<h3>8.2 Activating Flexbox</h3>
+<pre>
+.container {
+    display: flex;
+}
+</pre>
+
+<h3>8.3 Flex direction</h3>
+<pre>
+.container {
+    flex-direction: row;
+}
+</pre>
+<p>Other values include column, row-reverse and column-reverse.</p>
+
+<h3>8.4 Justify content</h3>
+<pre>
+.container {
+    justify-content: center;
+}
+</pre>
+<p>Other common values include flex-start, flex-end, space-between, space-around and space-evenly.</p>
+
+<h3>8.5 Align items</h3>
+<pre>
+.container {
+    align-items: center;
+}
+</pre>
+
+<h3>8.6 Flex wrap</h3>
+<pre>
+.container {
+    display: flex;
+    flex-wrap: wrap;
+}
+</pre>
+
+<h3>8.7 Gap</h3>
+<pre>
+.container {
+    display: flex;
+    gap: 20px;
+}
+</pre>
+
+<h3>8.8 Flex grow, shrink and basis</h3>
+<pre>
+.item {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;
+}
+</pre>
+
+<h3>8.9 Flex shorthand</h3>
+<pre>
+.item {
+    flex: 1 1 200px;
+}
+</pre>
+
+<h3>8.10 Align self</h3>
+<pre>
+.item {
+    align-self: flex-end;
+}
+</pre>
+
+<h3>8.11 Example: navigation layout</h3>
+<pre>
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a responsive navigation bar and a row of three course cards using Flexbox. Allow cards to wrap on smaller screens.
+</div>
+</section>
+
+<section id="topic9">
+<h2>9. CSS Grid</h2>
+
+<h3>9.1 What is CSS Grid?</h3>
+<p>CSS Grid is a two-dimensional layout system for arranging items in rows and columns.</p>
+
+<h3>9.2 Creating a grid</h3>
+<pre>
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+</pre>
+
+<h3>9.3 Repeat function</h3>
+<pre>
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+</pre>
+
+<h3>9.4 Responsive grid</h3>
+<pre>
+.container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+</pre>
+
+<h3>9.5 Grid rows</h3>
+<pre>
+.container {
+    grid-template-rows: 100px 200px;
+}
+</pre>
+
+<h3>9.6 Grid gaps</h3>
+<pre>
+.container {
+    column-gap: 20px;
+    row-gap: 15px;
+}
+</pre>
+
+<h3>9.7 Grid column placement</h3>
+<pre>
+.featured {
+    grid-column: 1 / 3;
+}
+</pre>
+
+<h3>9.8 Grid row placement</h3>
+<pre>
+.sidebar {
+    grid-row: 1 / 3;
+}
+</pre>
+
+<h3>9.9 Named grid areas</h3>
+<pre>
+.layout {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+
+    grid-template-columns: 250px 1fr;
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
+</pre>
+
+<h3>9.10 Flexbox versus Grid</h3>
+<ul>
+<li>Flexbox is useful for one-dimensional layouts.</li>
+<li>Grid is useful for two-dimensional layouts.</li>
+<li>Both can be combined in the same project.</li>
+</ul>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a course gallery with six cards using CSS Grid. Make it adapt automatically to different screen widths.
+</div>
+</section>
+
+<section id="topic10">
+<h2>10. Responsive Design</h2>
+
+<h3>10.1 What is responsive design?</h3>
+<p>Responsive design allows a website to adapt to different screen sizes and viewing conditions.</p>
+
+<h3>10.2 Viewport configuration</h3>
+<pre>
+&lt;meta name="viewport"
+content="width=device-width, initial-scale=1.0"&gt;
+</pre>
+
+<h3>10.3 Flexible dimensions</h3>
+<pre>
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+</pre>
+
+<h3>10.4 Relative units</h3>
+<ul>
+<li>px: CSS pixels.</li>
+<li>%: Percentage of a reference dimension.</li>
+<li>em: Relative to the relevant font size.</li>
+<li>rem: Relative to the root font size.</li>
+<li>vw: Viewport width unit.</li>
+<li>vh: Viewport height unit.</li>
+</ul>
+
+<h3>10.5 Media queries</h3>
+<pre>
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+}
+</pre>
+
+<h3>10.6 Mobile-first design</h3>
+<p>Mobile-first design begins with a layout suitable for smaller screens and adds enhancements for wider screens.</p>
+
+<pre>
+.card {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .card {
+        width: 48%;
+    }
+}
+
+@media (min-width: 1100px) {
+    .card {
+        width: 30%;
+    }
+}
+</pre>
+
+<h3>10.7 Responsive images</h3>
+<pre>
+img {
+    max-width: 100%;
+    height: auto;
+}
+</pre>
+
+<h3>10.8 Responsive typography</h3>
+<pre>
+h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+}
+</pre>
+
+<h3>10.9 Testing responsive designs</h3>
+<ul>
+<li>Use browser developer tools.</li>
+<li>Test small and large viewport sizes.</li>
+<li>Check navigation and forms.</li>
+<li>Look for horizontal scrolling.</li>
+<li>Test readable text and touch controls.</li>
+</ul>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Make your course website display one card per row on narrow screens, two on medium screens and three on wide screens.
+</div>
+</section>
+
+<section id="topic11">
+<h2>11. Transitions and Animations</h2>
+
+<h3>11.1 CSS transitions</h3>
+<p>Transitions allow changes in CSS property values to occur over a specified duration.</p>
+
+<pre>
+button {
+    background: navy;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: orange;
+}
+</pre>
+
+<h3>11.2 Transition properties</h3>
+<ul>
+<li>transition-property</li>
+<li>transition-duration</li>
+<li>transition-timing-function</li>
+<li>transition-delay</li>
+</ul>
+
+<h3>11.3 Transform</h3>
+<pre>
+.card:hover {
+    transform: translateY(-5px);
+}
+</pre>
+
+<p>Other transforms include rotate(), scale(), skew() and translate().</p>
+
+<h3>11.4 CSS animations</h3>
+<pre>
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100px);
+    }
+}
+
+.box {
+    animation: slide 2s ease infinite alternate;
+}
+</pre>
+
+<h3>11.5 Animation properties</h3>
+<ul>
+<li>animation-name</li>
+<li>animation-duration</li>
+<li>animation-delay</li>
+<li>animation-iteration-count</li>
+<li>animation-direction</li>
+<li>animation-timing-function</li>
+<li>animation-fill-mode</li>
+</ul>
+
+<h3>11.6 Reduced motion</h3>
+<pre>
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Build a button with a hover transition, a card that moves slightly when hovered and a simple loading animation. Respect reduced-motion preferences.
+</div>
+</section>
+
+<section id="topic12">
+<h2>12. Pseudo-classes and Pseudo-elements</h2>
+
+<h3>12.1 What are pseudo-classes?</h3>
+<p>Pseudo-classes select elements based on a particular state or condition.</p>
+
+<h3>12.2 Hover</h3>
+<pre>
+button:hover {
+    background: gold;
+}
+</pre>
+
+<h3>12.3 Focus</h3>
+<pre>
+input:focus {
+    border-color: blue;
+}
+</pre>
+
+<h3>12.4 Active</h3>
+<pre>
+button:active {
+    transform: scale(.98);
+}
+</pre>
+
+<h3>12.5 First child and last child</h3>
+<pre>
+li:first-child {
+    color: green;
+}
+
+li:last-child {
+    color: red;
+}
+</pre>
+
+<h3>12.6 nth-child</h3>
+<pre>
+tr:nth-child(even) {
+    background: #e8eef5;
+}
+</pre>
+
+<h3>12.7 Not selector</h3>
+<pre>
+button:not(.primary) {
+    background: gray;
+}
+</pre>
+
+<h3>12.8 Checked and disabled</h3>
+<pre>
+input:checked {
+    accent-color: green;
+}
+
+button:disabled {
+    opacity: .5;
+}
+</pre>
+
+<h3>12.9 Pseudo-elements</h3>
+<p>Pseudo-elements style a particular part of an element or create generated content.</p>
+
+<pre>
+p::first-letter {
+    font-size: 30px;
+}
+
+p::first-line {
+    font-weight: bold;
+}
+
+.card::before {
+    content: "NEW";
+}
+
+.card::after {
+    content: "";
+    display: block;
+}
+</pre>
+
+<h3>12.10 Selection</h3>
+<pre>
+::selection {
+    background: gold;
+    color: black;
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a styled navigation menu, alternate table row colours and add a decorative label using a pseudo-element.
+</div>
+</section>
+
+<section id="topic13">
+<h2>13. Advanced CSS</h2>
+
+<h3>13.1 CSS custom properties</h3>
+<pre>
+:root {
+    --primary: #10243a;
+    --accent: #e5b83e;
+    --spacing: 20px;
+}
+
+.card {
+    background: var(--primary);
+    padding: var(--spacing);
+}
+</pre>
+
+<h3>13.2 The calc() function</h3>
+<pre>
+.container {
+    width: calc(100% - 40px);
+}
+</pre>
+
+<h3>13.3 The min(), max() and clamp() functions</h3>
+<pre>
+.box {
+    width: min(100%, 1000px);
+}
+
+.title {
+    font-size: clamp(24px, 4vw, 48px);
+}
+</pre>
+
+<h3>13.4 CSS filters</h3>
+<pre>
+img {
+    filter: grayscale(100%);
+}
+</pre>
+
+<p>Other filters include blur(), brightness(), contrast(), sepia() and saturate().</p>
+
+<h3>13.5 Opacity</h3>
+<pre>
+.overlay {
+    opacity: 0.7;
+}
+</pre>
+
+<h3>13.6 CSS gradients</h3>
+<pre>
+.banner {
+    background: linear-gradient(
+        90deg,
+        navy,
+        purple
+    );
+}
+</pre>
+
+<h3>13.7 CSS variables and themes</h3>
+<pre>
+:root {
+    --background: white;
+    --text: #111;
+}
+
+.dark-theme {
+    --background: #081321;
+    --text: white;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+</pre>
+
+<h3>13.8 CSS nesting</h3>
+<pre>
+.card {
+    padding: 20px;
+
+    & h2 {
+        color: gold;
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+    }
+}
+</pre>
+
+<p>Modern browsers support CSS nesting. For projects targeting older browsers, check compatibility.</p>
+
+<h3>13.9 Object fit</h3>
+<pre>
+img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+</pre>
+
+<h3>13.10 CSS architecture</h3>
+<p>Organize stylesheets into logical sections or separate files. Use consistent naming, reusable components and custom properties.</p>
+
+<h3>13.11 CSS debugging</h3>
+<ul>
+<li>Inspect elements using browser developer tools.</li>
+<li>Check computed styles.</li>
+<li>Look for invalid declarations.</li>
+<li>Check selector specificity.</li>
+<li>Test responsive breakpoints.</li>
+<li>Validate contrast and accessibility.</li>
+</ul>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a complete dark-and-light theme using CSS variables. Include cards, buttons, responsive layouts, transitions and reusable styles.
+</div>
+</section>
+
+<section id="finalproject">
+<h2>FINAL CSS PROJECT</h2>
+<h3>Project: Professional JAICHA TECH Website Design</h3>
+
+<p>Use HTML structure from Course 1 and CSS knowledge from this course to design a professional educational website.</p>
+
+<h3>Requirements</h3>
+<ol>
+<li>Create a consistent colour palette.</li>
+<li>Design a responsive navigation bar.</li>
+<li>Build a hero section.</li>
+<li>Create course cards using Grid or Flexbox.</li>
+<li>Design buttons and interactive hover states.</li>
+<li>Style forms and tables.</li>
+<li>Use appropriate typography.</li>
+<li>Implement mobile-first responsive design.</li>
+<li>Add a footer.</li>
+<li>Provide a dark or light theme.</li>
+<li>Test accessibility and reduced-motion support.</li>
+</ol>
+
+<h3>Suggested project structure</h3>
+<pre>
+jaicha-website/
+│
+├── index.html
+├── style.css
+├── pages/
+│   ├── courses.html
+│   └── contact.html
+│
+└── images/
+    └── logo.png
+</pre>
+
+<h3>Assessment checklist</h3>
+<ul>
+<li>Correct CSS syntax and selectors.</li>
+<li>Good use of the box model.</li>
+<li>Consistent spacing and typography.</li>
+<li>Working Flexbox or Grid layout.</li>
+<li>Responsive mobile layout.</li>
+<li>Good accessibility and contrast.</li>
+<li>Clean and organized stylesheet.</li>
+</ul>
+</section>
+
+<section>
+<h2>Course Summary</h2>
+<p>After completing CSS Academy, you should be able to style HTML documents, build responsive layouts and create reusable design systems.</p>
+<p><strong>Next course: JavaScript — Programming and Web Interactivity.</strong></p>
+</section>
+
+<section>
+<h2>Track Your Progress</h2>
+<p class="small">Progress is stored in this browser only.</p>
+<div id="topicButtons"></div>
+</section>
+
+</div>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>© 2026 JAICHA TECH</p>
+</footer>
+
+<script>
+const topicCount=13;
+const storageKey="jaichaCSSCompleted";
+let completed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+
+function updateProgress(){
+    document.getElementById("progressBar").style.width=
+        completed.length/topicCount*100+"%";
+    document.getElementById("progressText").textContent=
+        completed.length+" of "+topicCount+" topics completed";
+}
+
+function renderButtons(){
+    const area=document.getElementById("topicButtons");
+    area.innerHTML="";
+    for(let i=1;i<=topicCount;i++){
+        const button=document.createElement("button");
+        button.textContent=completed.includes(i)
+            ?"Topic "+i+" ✓"
+            :"Mark Topic "+i+" Complete";
+        button.onclick=()=>{
+            completed=completed.includes(i)
+                ?completed.filter(x=>x!==i)
+                :[...completed,i];
+            localStorage.setItem(storageKey,JSON.stringify(completed));
+            renderButtons();
+            updateProgress();
+        };
+        area.appendChild(button);
+    }
+}
+renderButtons();
+updateProgress();
+</script>
+</body>
+</html>

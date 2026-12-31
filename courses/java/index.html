@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | Complete Java Course</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f2bd50;--text:#edf3fa;--muted:#aab8c9;--line:#263b52;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{padding:35px 20px;background:linear-gradient(130deg,#101f32,#172b43);border-bottom:2px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:30px}
+header p{color:var(--muted)}
+.container{max-width:1100px;margin:auto;padding:20px}
+nav{background:var(--panel);padding:15px;border-radius:12px;margin:20px 0}
+nav a{color:var(--gold);margin:5px 12px 5px 0;display:inline-block;text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0;scroll-margin-top:15px}
+h2{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{color:#8fc8ff}
+p,li{color:#d4deea}
+pre{background:#050b13;padding:16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);color:#a9e5c9}
+code{color:#a9e5c9}
+.note{border-left:4px solid var(--gold);padding:10px 15px;background:#182b40;margin:15px 0}
+.exercise{border-left:4px solid var(--green);padding:10px 15px;background:#102b2a;margin:15px 0}
+button{background:var(--gold);color:#101820;border:0;padding:10px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
+.progress{height:12px;background:#263b52;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:.3s}
+.lesson{border-bottom:1px solid var(--line);padding:12px 0}
+.lesson label{cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>JAICHA TECH — JAVA MASTERCLASS</h1>
+<p>Learn. Build. Innovate.</p>
+<p>Complete beginner-to-advanced Java programming course</p>
+</div>
+</header>
+
+<main class="container">
+<nav>
+<a href="../../index.html">Home</a>
+<a href="../index.html">All Courses</a>
+<a href="../../student/dashboard.html">Student Dashboard</a>
+</nav>
+
+<section>
+<h2>Course Overview</h2>
+<p>Java is a high-level, object-oriented programming language designed to run on different platforms through the Java Virtual Machine (JVM).</p>
+<h3>What you will learn</h3>
+<ul>
+<li>Install Java and configure the JDK.</li>
+<li>Write, compile and run Java programs.</li>
+<li>Understand variables, data types and operators.</li>
+<li>Use conditions, loops and methods.</li>
+<li>Understand classes, objects and OOP.</li>
+<li>Work with arrays, strings and collections.</li>
+<li>Handle errors and work with files.</li>
+<li>Understand database connectivity.</li>
+<li>Build practical Java applications.</li>
+</ul>
+</section>
+
+<section>
+<h2>Learning Progress</h2>
+<p>Completed lessons: <strong id="count">0</strong> / 20</p>
+<div class="progress"><div id="bar"></div></div>
+<button onclick="resetProgress()">Reset Progress</button>
+</section>
+
+<section id="l1">
+<h2>Lesson 1: Introduction to Java</h2>
+<p>Java is a general-purpose programming language originally developed by Sun Microsystems. It is now maintained by Oracle and the wider Java community.</p>
+<h3>Where is Java used?</h3>
+<ul>
+<li>Enterprise software.</li>
+<li>Android application development.</li>
+<li>Web backend systems.</li>
+<li>Desktop applications.</li>
+<li>Financial and business systems.</li>
+<li>Cloud and server applications.</li>
+</ul>
+<h3>Important Java characteristics</h3>
+<ul>
+<li>Object-oriented programming.</li>
+<li>Strong static typing.</li>
+<li>Automatic memory management through garbage collection.</li>
+<li>Large standard library.</li>
+<li>Cross-platform execution through the JVM.</li>
+</ul>
+</section>
+
+<section id="l2">
+<h2>Lesson 2: JDK, JRE and JVM</h2>
+<h3>JDK — Java Development Kit</h3>
+<p>The JDK contains tools needed to develop Java programs, including the compiler and runtime components.</p>
+<h3>JRE — Java Runtime Environment</h3>
+<p>The runtime environment provides components needed to execute Java applications. Modern JDK distributions include the runtime.</p>
+<h3>JVM — Java Virtual Machine</h3>
+<p>The JVM executes Java bytecode.</p>
+<h3>How Java runs</h3>
+<pre>Java source code (.java)
+          |
+          v
+Java compiler (javac)
+          |
+          v
+Bytecode (.class)
+          |
+          v
+Java Virtual Machine
+          |
+          v
+Program execution</pre>
+<h3>Install Java on Kali Linux</h3>
+<pre>sudo apt update
+sudo apt install default-jdk
+java -version
+javac -version</pre>
+<h3>Create your first project</h3>
+<pre>mkdir java-learning
+cd java-learning
+nano Main.java</pre>
+<p>Java source files commonly use the <code>.java</code> extension.</p>
+</section>
+
+<section id="l3">
+<h2>Lesson 3: Your First Java Program</h2>
+<pre>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, JAICHA TECH!");
+    }
+}</pre>
+<h3>Compile and run</h3>
+<pre>javac Main.java
+java Main</pre>
+<h3>Explanation</h3>
+<ul>
+<li><code>public</code>: access modifier.</li>
+<li><code>class</code>: declares a class.</li>
+<li><code>Main</code>: class name.</li>
+<li><code>main()</code>: standard application entry point.</li>
+<li><code>String[] args</code>: command-line arguments.</li>
+<li><code>System.out.println()</code>: prints output followed by a newline.</li>
+</ul>
+<div class="note">When a class is public, the filename must match the public class name. Here the file must be Main.java.</div>
+<h3>Comments</h3>
+<pre>// Single-line comment
+
+/*
+Multi-line comment
+*/
+
+/**
+ * Documentation comment
+ */</pre>
+</section>
+
+<section id="l4">
+<h2>Lesson 4: Variables and Data Types</h2>
+<p>A variable is a named storage location with a declared type.</p>
+<pre>public class Main {
+    public static void main(String[] args) {
+        int age = 20;
+        double price = 1200.50;
+        float temperature = 25.5f;
+        char grade = 'A';
+        boolean isStudent = true;
+        String name = "Amina";
+
+        System.out.println(name);
+        System.out.println(age);
+        System.out.println(price);
+        System.out.println(grade);
+        System.out.println(isStudent);
+    }
+}</pre>
+<h3>Primitive data types</h3>
+<table style="width:100%;border-collapse:collapse">
+<tr><th style="text-align:left;padding:8px">Type</th><th style="text-align:left;padding:8px">Purpose</th></tr>
+<tr><td>byte</td><td>Small integer</td></tr>
+<tr><td>short</td><td>Short integer</td></tr>
+<tr><td>int</td><td>Standard integer</td></tr>
+<tr><td>long</td><td>Large integer</td></tr>
+<tr><td>float</td><td>Single-precision decimal</td></tr>
+<tr><td>double</td><td>Double-precision decimal</td></tr>
+<tr><td>char</td><td>Single UTF-16 code unit</td></tr>
+<tr><td>boolean</td><td>true or false</td></tr>
+</table>
+<h3>Reference types</h3>
+<p>Reference types include classes, arrays, interfaces, enums and String objects.</p>
+<h3>Constants</h3>
+<pre>final double PI = 3.14159;</pre>
+<p>The <code>final</code> keyword prevents reassignment of the variable.</p>
+<h3>Type casting</h3>
+<pre>int number = 10;
+double result = number;
+
+double price = 12.75;
+int whole = (int) price;</pre>
+<p>Widening conversions are often automatic. Narrowing conversions generally require an explicit cast and may lose information.</p>
+</section>
+
+<section id="l5">
+<h2>Lesson 5: Input and Output</h2>
+<p>Java provides classes for displaying information and receiving user input.</p>
+<h3>Output</h3>
+<pre>System.out.print("Hello ");
+System.out.println("Student");
+System.out.printf("Price: %.2f%n", 25.5);</pre>
+<h3>Input using Scanner</h3>
+<pre>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter your name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter your age: ");
+        int age = input.nextInt();
+
+        System.out.println("Hello " + name);
+        System.out.println("Age: " + age);
+
+        input.close();
+    }
+}</pre>
+<h3>Common Scanner methods</h3>
+<ul>
+<li><code>next()</code>: reads one token.</li>
+<li><code>nextLine()</code>: reads a complete line.</li>
+<li><code>nextInt()</code>: reads an integer.</li>
+<li><code>nextDouble()</code>: reads a double.</li>
+<li><code>nextBoolean()</code>: reads a boolean.</li>
+</ul>
+<div class="note">After nextInt() or nextDouble(), a newline may remain in the input buffer. Use nextLine() to consume it before reading a full line.</div>
+</section>
+
+<section id="l6">
+<h2>Lesson 6: Operators and Expressions</h2>
+<h3>Arithmetic operators</h3>
+<pre>int a = 10;
+int b = 3;
+
+System.out.println(a + b);
+System.out.println(a - b);
+System.out.println(a * b);
+System.out.println(a / b);
+System.out.println(a % b);</pre>
+<h3>Comparison operators</h3>
+<p><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></p>
+<h3>Logical operators</h3>
+<ul>
+<li><code>&amp;&amp;</code>: AND.</li>
+<li><code>||</code>: OR.</li>
+<li><code>!</code>: NOT.</li>
+</ul>
+<h3>Assignment operators</h3>
+<pre>int score = 10;
+score += 5;
+score -= 2;
+score *= 3;</pre>
+<h3>Increment and decrement</h3>
+<pre>int count = 5;
+count++;
+count--;</pre>
+<h3>Operator precedence</h3>
+<p>Operators follow precedence rules. Use parentheses when you want to make the intended calculation clear.</p>
+<pre>int result = (5 + 3) * 2;</pre>
+</section>
+
+<section id="l7">
+<h2>Lesson 7: Conditional Statements</h2>
+<h3>if statement</h3>
+<pre>int age = 20;
+
+if (age &gt;= 18) {
+    System.out.println("Adult");
+}</pre>
+<h3>if-else</h3>
+<pre>int number = 7;
+
+if (number % 2 == 0) {
+    System.out.println("Even");
+} else {
+    System.out.println("Odd");
+}</pre>
+<h3>else-if ladder</h3>
+<pre>int marks = 75;
+
+if (marks &gt;= 80) {
+    System.out.println("A");
+} else if (marks &gt;= 65) {
+    System.out.println("B");
+} else if (marks &gt;= 50) {
+    System.out.println("C");
+} else {
+    System.out.println("Fail");
+}</pre>
+<h3>switch statement</h3>
+<pre>int day = 2;
+
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    default:
+        System.out.println("Unknown day");
+}</pre>
+<h3>Modern switch expression</h3>
+<pre>int day = 2;
+
+String name = switch (day) {
+    case 1 -&gt; "Monday";
+    case 2 -&gt; "Tuesday";
+    default -&gt; "Other day";
+};</pre>
+</section>
+
+<section id="l8">
+<h2>Lesson 8: Loops</h2>
+<h3>for loop</h3>
+<pre>for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(i);
+}</pre>
+<h3>while loop</h3>
+<pre>int i = 1;
+
+while (i &lt;= 5) {
+    System.out.println(i);
+    i++;
+}</pre>
+<h3>do-while loop</h3>
+<pre>int number = 1;
+
+do {
+    System.out.println(number);
+    number++;
+} while (number &lt;= 5);</pre>
+<h3>Enhanced for loop</h3>
+<pre>int[] numbers = {10, 20, 30};
+
+for (int value : numbers) {
+    System.out.println(value);
+}</pre>
+<h3>break and continue</h3>
+<ul>
+<li><code>break</code>: exits the loop.</li>
+<li><code>continue</code>: skips the current iteration.</li>
+</ul>
+</section>
+
+<section id="l9">
+<h2>Lesson 9: Methods</h2>
+<p>A method is a named block of code declared inside a class.</p>
+<h3>Creating a method</h3>
+<pre>public class Main {
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int result = add(10, 20);
+        System.out.println(result);
+    }
+}</pre>
+<h3>Void methods</h3>
+<pre>static void greet() {
+    System.out.println("Welcome!");
+}</pre>
+<h3>Method parameters</h3>
+<pre>static void greet(String name) {
+    System.out.println("Hello " + name);
+}</pre>
+<h3>Method overloading</h3>
+<pre>static int add(int a, int b) {
+    return a + b;
+}
+
+static double add(double a, double b) {
+    return a + b;
+}</pre>
+<h3>Recursion</h3>
+<pre>static int factorial(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+}</pre>
+<p>Every recursive method should have a base case to stop repeated calls.</p>
+</section>
+
+<section id="l10">
+<h2>Lesson 10: Arrays</h2>
+<p>An array stores multiple elements of the same type.</p>
+<h3>Declaring an array</h3>
+<pre>int[] marks = {70, 80, 65, 90, 75};</pre>
+<h3>Accessing elements</h3>
+<pre>System.out.println(marks[0]);
+marks[1] = 95;</pre>
+<p>Array indexes start at zero. Accessing an invalid index causes an ArrayIndexOutOfBoundsException.</p>
+<h3>Looping through arrays</h3>
+<pre>for (int i = 0; i &lt; marks.length; i++) {
+    System.out.println(marks[i]);
+}</pre>
+<h3>Multidimensional arrays</h3>
+<pre>int[][] matrix = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+System.out.println(matrix[1][2]);</pre>
+<h3>Arrays utility class</h3>
+<pre>import java.util.Arrays;
+
+int[] numbers = {5, 2, 8, 1};
+
+Arrays.sort(numbers);
+System.out.println(Arrays.toString(numbers));</pre>
+</section>
+
+<section id="l11">
+<h2>Lesson 11: Strings</h2>
+<p>A String represents text. Java String objects are immutable: methods that appear to modify a string return a new string.</p>
+<pre>String name = "JAICHA TECH";
+
+System.out.println(name.length());
+System.out.println(name.toUpperCase());
+System.out.println(name.toLowerCase());
+System.out.println(name.charAt(0));
+System.out.println(name.substring(0, 6));
+System.out.println(name.contains("TECH"));</pre>
+<h3>Comparing strings</h3>
+<pre>String first = "Java";
+String second = "Java";
+
+System.out.println(first.equals(second));</pre>
+<p>Use <code>equals()</code> to compare String contents. The <code>==</code> operator compares references, not general text equality.</p>
+<h3>StringBuilder</h3>
+<pre>StringBuilder message = new StringBuilder("Hello");
+
+message.append(" Student");
+message.insert(0, "JAICHA ");
+message.reverse();
+
+System.out.println(message);</pre>
+<p>StringBuilder is useful when repeatedly building or modifying text.</p>
+</section>
+
+<section id="l12">
+<h2>Lesson 12: Classes and Objects</h2>
+<p>A class defines a type. An object is an instance of that class.</p>
+<pre>class Student {
+    String name;
+    int age;
+
+    void introduce() {
+        System.out.println("My name is " + name);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student student = new Student();
+
+        student.name = "Amina";
+        student.age = 18;
+
+        student.introduce();
+    }
+}</pre>
+<h3>Fields and methods</h3>
+<ul>
+<li>Fields represent object state.</li>
+<li>Methods represent object behaviour.</li>
+</ul>
+<h3>Creating multiple objects</h3>
+<pre>Student first = new Student();
+Student second = new Student();
+
+first.name = "Amina";
+second.name = "John";</pre>
+<p>Each object has its own instance fields.</p>
+</section>
+
+<section id="l13">
+<h2>Lesson 13: Constructors and Encapsulation</h2>
+<h3>Constructors</h3>
+<p>A constructor initializes a new object. It has the same name as its class and no return type.</p>
+<pre>class Student {
+    String name;
+    int age;
+
+    Student(String studentName, int studentAge) {
+        name = studentName;
+        age = studentAge;
+    }
+}</pre>
+<h3>Creating an object</h3>
+<pre>Student student = new Student("Amina", 18);</pre>
+<h3>Encapsulation</h3>
+<p>Encapsulation protects internal state by controlling access through methods.</p>
+<pre>class BankAccount {
+    private double balance;
+
+    public void deposit(double amount) {
+        if (amount &gt; 0) {
+            balance += amount;
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}</pre>
+<h3>Access modifiers</h3>
+<ul>
+<li><code>public</code>: accessible wherever the class is accessible.</li>
+<li><code>private</code>: accessible within the declaring class.</li>
+<li><code>protected</code>: accessible within the package and subclasses, subject to Java access rules.</li>
+<li>Default access: accessible within the same package.</li>
+</ul>
+</section>
+
+<section id="l14">
+<h2>Lesson 14: Inheritance</h2>
+<p>Inheritance allows a class to extend another class.</p>
+<pre>class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.eat();
+        dog.bark();
+    }
+}</pre>
+<h3>Using super</h3>
+<pre>class Animal {
+    String name;
+
+    Animal(String name) {
+        this.name = name;
+    }
+}
+
+class Dog extends Animal {
+    Dog(String name) {
+        super(name);
+    }
+}</pre>
+<p>Java classes support single class inheritance. A class can implement multiple interfaces.</p>
+<h3>Method overriding</h3>
+<pre>class Animal {
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog sound");
+    }
+}</pre>
+</section>
+
+<section id="l15">
+<h2>Lesson 15: Polymorphism and Interfaces</h2>
+<h3>Polymorphism</h3>
+<p>Polymorphism allows code to work with a common parent type while different objects provide different implementations.</p>
+<pre>Animal animal = new Dog();
+animal.sound();</pre>
+<h3>Abstract classes</h3>
+<pre>abstract class Shape {
+    abstract double area();
+
+    void describe() {
+        System.out.println("This is a shape");
+    }
+}
+
+class Circle extends Shape {
+    double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    @Override
+    double area() {
+        return Math.PI * radius * radius;
+    }
+}</pre>
+<h3>Interfaces</h3>
+<pre>interface Printable {
+    void print();
+}
+
+class Report implements Printable {
+    public void print() {
+        System.out.println("Printing report");
+    }
+}</pre>
+<h3>Four OOP principles</h3>
+<ol>
+<li>Encapsulation.</li>
+<li>Abstraction.</li>
+<li>Inheritance.</li>
+<li>Polymorphism.</li>
+</ol>
+</section>
+
+<section id="l16">
+<h2>Lesson 16: Exception Handling</h2>
+<p>Exceptions represent events that interrupt normal program execution.</p>
+<h3>try and catch</h3>
+<pre>public class Main {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+            System.out.println(result);
+        } catch (ArithmeticException error) {
+            System.out.println("Cannot divide by zero");
+        }
+    }
+}</pre>
+<h3>finally</h3>
+<pre>try {
+    System.out.println("Working");
+} catch (Exception error) {
+    System.out.println("Problem occurred");
+} finally {
+    System.out.println("Finished");
+}</pre>
+<h3>throw</h3>
+<pre>static void checkAge(int age) {
+    if (age &lt; 18) {
+        throw new IllegalArgumentException("Age too low");
+    }
+}</pre>
+<h3>throws</h3>
+<pre>import java.io.IOException;
+
+static void readFile() throws IOException {
+    // File-reading operation
+}</pre>
+<h3>Exception categories</h3>
+<ul>
+<li>Checked exceptions: must be handled or declared in applicable contexts.</li>
+<li>Unchecked exceptions: runtime exceptions and errors.</li>
+</ul>
+</section>
+
+<section id="l17">
+<h2>Lesson 17: Collections Framework</h2>
+<p>The Java Collections Framework provides reusable data structures.</p>
+<h3>ArrayList</h3>
+<pre>import java.util.ArrayList;
+
+ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+
+names.add("Amina");
+names.add("John");
+
+System.out.println(names.get(0));
+System.out.println(names.size());</pre>
+<h3>HashSet</h3>
+<pre>import java.util.HashSet;
+
+HashSet&lt;String&gt; subjects = new HashSet&lt;&gt;();
+
+subjects.add("Physics");
+subjects.add("Mathematics");
+subjects.add("Physics");</pre>
+<p>A HashSet stores unique elements and does not guarantee iteration order.</p>
+<h3>HashMap</h3>
+<pre>import java.util.HashMap;
+
+HashMap&lt;String, Integer&gt; marks = new HashMap&lt;&gt;();
+
+marks.put("Amina", 85);
+marks.put("John", 90);
+
+System.out.println(marks.get("Amina"));</pre>
+<h3>Queue</h3>
+<pre>import java.util.LinkedList;
+import java.util.Queue;
+
+Queue&lt;String&gt; queue = new LinkedList&lt;&gt;();
+
+queue.add("First");
+queue.add("Second");
+
+System.out.println(queue.remove());</pre>
+<h3>Generics</h3>
+<p>Generics allow classes and methods to work with specified types.</p>
+<pre>ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();</pre>
+</section>
+
+<section id="l18">
+<h2>Lesson 18: File Handling</h2>
+<h3>Writing a file</h3>
+<pre>import java.io.FileWriter;
+import java.io.IOException;
+
+public class Main {
+    public static void main(String[] args) {
+        try (FileWriter writer =
+                new FileWriter("students.txt")) {
+
+            writer.write("Amina,85\n");
+            writer.write("John,90\n");
+
+        } catch (IOException error) {
+            System.out.println(error.getMessage());
+        }
+    }
+}</pre>
+<h3>Reading a file</h3>
+<pre>import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class Main {
+    public static void main(String[] args) {
+        try (BufferedReader reader =
+                new BufferedReader(
+                    new FileReader("students.txt"))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+        } catch (IOException error) {
+            System.out.println(error.getMessage());
+        }
+    }
+}</pre>
+<h3>Other useful file classes</h3>
+<ul>
+<li><code>File</code>: represents file and directory paths.</li>
+<li><code>Files</code>: provides utility operations on files.</li>
+<li><code>Path</code>: represents a filesystem path.</li>
+<li><code>BufferedWriter</code>: buffered text writing.</li>
+<li><code>BufferedReader</code>: buffered text reading.</li>
+</ul>
+<h3>Modern file reading</h3>
+<pre>import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
+
+String content = Files.readString(Path.of("students.txt"));</pre>
+<p>This example uses a modern Java API and must be placed in a method that handles or declares IOException.</p>
+</section>
+
+<section id="l19">
+<h2>Lesson 19: Database Programming with JDBC</h2>
+<p>JDBC stands for Java Database Connectivity. It allows Java programs to communicate with databases through database drivers.</p>
+<h3>Basic JDBC process</h3>
+<ol>
+<li>Install or add a database driver.</li>
+<li>Open a database connection.</li>
+<li>Create a prepared statement.</li>
+<li>Execute a query.</li>
+<li>Read the results.</li>
+<li>Close resources.</li>
+</ol>
+<h3>SQLite JDBC example</h3>
+<p>This example requires the external SQLite JDBC driver added to your project classpath.</p>
+<pre>import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+public class Main {
+    public static void main(String[] args) {
+        String url = "jdbc:sqlite:school.db";
+
+        String sql =
+            "CREATE TABLE IF NOT EXISTS students (" +
+            "id INTEGER PRIMARY KEY, " +
+            "name TEXT NOT NULL)";
+
+        try (Connection connection =
+                 DriverManager.getConnection(url);
+             PreparedStatement statement =
+                 connection.prepareStatement(sql)) {
+
+            statement.executeUpdate();
+            System.out.println("Table created");
+
+        } catch (SQLException error) {
+            System.out.println(error.getMessage());
+        }
+    }
+}</pre>
+<h3>Prepared statements</h3>
+<p>Use parameterized PreparedStatement queries rather than building SQL by joining untrusted input into SQL strings.</p>
+<h3>Common database operations</h3>
+<ul>
+<li>CREATE: create a table.</li>
+<li>INSERT: add records.</li>
+<li>SELECT: retrieve records.</li>
+<li>UPDATE: modify records.</li>
+<li>DELETE: remove records.</li>
+</ul>
+</section>
+
+<section id="l20">
+<h2>Lesson 20: Practical Java Projects</h2>
+<h3>Project 1: Simple Calculator</h3>
+<pre>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("First number: ");
+        double a = input.nextDouble();
+
+        System.out.print("Operator (+ - * /): ");
+        char op = input.next().charAt(0);
+
+        System.out.print("Second number: ");
+        double b = input.nextDouble();
+
+        switch (op) {
+            case '+':
+                System.out.println(a + b);
+                break;
+            case '-':
+                System.out.println(a - b);
+                break;
+            case '*':
+                System.out.println(a * b);
+                break;
+            case '/':
+                if (b != 0) {
+                    System.out.println(a / b);
+                } else {
+                    System.out.println("Cannot divide by zero");
+                }
+                break;
+            default:
+                System.out.println("Invalid operator");
+        }
+
+        input.close();
+    }
+}</pre>
+<h3>Project 2: Student Grade Calculator</h3>
+<pre>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter student name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter marks: ");
+        double marks = input.nextDouble();
+
+        System.out.println("Student: " + name);
+
+        if (marks &gt;= 80) {
+            System.out.println("Grade A");
+        } else if (marks &gt;= 65) {
+            System.out.println("Grade B");
+        } else if (marks &gt;= 50) {
+            System.out.println("Grade C");
+        } else {
+            System.out.println("Fail");
+        }
+
+        input.close();
+    }
+}</pre>
+<h3>Project 3: Contact Management System</h3>
+<p>Create an application that registers contacts, displays them, searches for a contact and stores records in a file.</p>
+<h3>Project 4: Library Management System</h3>
+<p>Use classes, collections and file handling to manage books, borrowing and returns.</p>
+<h3>Project 5: School Management System</h3>
+<p>Create student, teacher and course classes. Store information, calculate marks and generate reports.</p>
+</section>
+
+<section>
+<h2>Java Practice Questions</h2>
+<div class="exercise">
+<b>1. Multiple choice:</b> Which component executes Java bytecode?
+<p>A. JDK &nbsp; B. JVM &nbsp; C. javac &nbsp; D. Scanner</p>
+</div>
+<div class="exercise">
+<b>2. True or false:</b> Java supports multiple inheritance through classes.
+</div>
+<div class="exercise">
+<b>3. Short answer:</b> Explain the difference between a class and an object.
+</div>
+<div class="exercise">
+<b>4. Practical:</b> Write a Java program that finds the largest of three numbers.
+</div>
+<div class="exercise">
+<b>5. Debugging:</b> Find the problem:
+<pre>String first = new String("Java");
+String second = new String("Java");
+
+System.out.println(first == second);</pre>
+</div>
+<div class="exercise">
+<b>6. Coding:</b> Create a method that calculates the factorial of a number.
+</div>
+<div class="exercise">
+<b>7. Practical:</b> Create a Student class with private fields, a constructor and getter methods.
+</div>
+<div class="exercise">
+<b>8. Coding:</b> Create an ArrayList of five subjects and display them.
+</div>
+</section>
+
+<section>
+<h2>Final Java Challenge</h2>
+<p>Build a complete School Management Application with these features:</p>
+<ol>
+<li>Register students.</li>
+<li>Register teachers.</li>
+<li>Manage subjects.</li>
+<li>Record examination marks.</li>
+<li>Calculate student averages.</li>
+<li>Generate grades and reports.</li>
+<li>Search for students.</li>
+<li>Save and load records.</li>
+<li>Use classes, inheritance and interfaces where appropriate.</li>
+<li>Connect to an SQLite database using JDBC.</li>
+<li>Handle exceptions and invalid input.</li>
+</ol>
+<div class="note"><b>Completion standard:</b> Your application should compile, run, store data correctly and demonstrate object-oriented programming, collections, file handling and database fundamentals.</div>
+</section>
+
+<section>
+<h2>Lesson Completion Checklist</h2>
+<p>Tick each lesson after studying and practising it.</p>
+<div id="checklist"></div>
+</section>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>Java Complete Course</p>
+</footer>
+</main>
+
+<script>
+const lessons = [
+"Introduction to Java",
+"JDK, JRE and JVM",
+"Your First Java Program",
+"Variables and Data Types",
+"Input and Output",
+"Operators and Expressions",
+"Conditional Statements",
+"Loops",
+"Methods",
+"Arrays",
+"Strings",
+"Classes and Objects",
+"Constructors and Encapsulation",
+"Inheritance",
+"Polymorphism and Interfaces",
+"Exception Handling",
+"Collections Framework",
+"File Handling",
+"Database Programming with JDBC",
+"Practical Java Projects"
+];
+
+const key = "jaichaJavaCompleted";
+let completed = JSON.parse(localStorage.getItem(key) || "[]");
+
+function render() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const div = document.createElement("div");
+        div.className = "lesson";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+
+            localStorage.setItem(key, JSON.stringify(completed));
+            updateProgress();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(
+            " " + (index + 1) + ". " + lesson
+        ));
+
+        div.appendChild(label);
+        container.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const done = completed.length;
+    document.getElementById("count").textContent = done;
+    document.getElementById("bar").style.width =
+        (done / lessons.length * 100) + "%";
+}
+
+function resetProgress() {
+    if (confirm("Reset all Java lesson progress?")) {
+        completed = [];
+        localStorage.removeItem(key);
+        render();
+    }
+}
+
+render();
+</script>
+</body>
+</html>

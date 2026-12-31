@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | Termux Masterclass</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f2bd50;--text:#edf3fa;--muted:#aab8c9;--line:#263b52;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{padding:35px 20px;background:linear-gradient(130deg,#101f32,#172b43);border-bottom:2px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:30px}
+header p{color:var(--muted)}
+.container{max-width:1100px;margin:auto;padding:20px}
+nav{background:var(--panel);padding:15px;border-radius:12px;margin:20px 0}
+nav a{color:var(--gold);margin:5px 12px 5px 0;display:inline-block;text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0;scroll-margin-top:15px}
+h2{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{color:#8fc8ff}
+p,li{color:#d4deea}
+pre{background:#050b13;padding:16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);color:#a9e5c9}
+code{color:#a9e5c9}
+.note{border-left:4px solid var(--gold);padding:10px 15px;background:#182b40;margin:15px 0}
+.exercise{border-left:4px solid var(--green);padding:10px 15px;background:#102b2a;margin:15px 0}
+button{background:var(--gold);color:#101820;border:0;padding:10px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
+.progress{height:12px;background:#263b52;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:.3s}
+.lesson{border-bottom:1px solid var(--line);padding:12px 0}
+.lesson label{cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<h1>JAICHA TECH — TERMUX MASTERCLASS</h1>
+<p>Learn. Build. Innovate.</p>
+<p>Complete Android terminal, Linux commands and development course</p>
+</div>
+</header>
+
+<main class="container">
+<nav>
+<a href="../index.html">Home</a>
+<a href="../courses/index.html">Programming Courses</a>
+<a href="../student/dashboard.html">Student Dashboard</a>
+</nav>
+
+<section>
+<h2>Course Overview</h2>
+<p>Termux is an Android terminal emulator and Linux environment. It allows users to work with command-line tools, programming languages and development utilities directly on Android.</p>
+<h3>What you will learn</h3>
+<ul>
+<li>Understand Termux and Linux fundamentals.</li>
+<li>Use terminal commands.</li>
+<li>Install and manage packages.</li>
+<li>Create and manage files and folders.</li>
+<li>Use Nano and command-line editors.</li>
+<li>Run Python programs.</li>
+<li>Use Git and GitHub.</li>
+<li>Understand networking commands.</li>
+<li>Learn authorized network mapping concepts.</li>
+<li>Understand ADB and Android debugging.</li>
+<li>Build practical projects.</li>
+</ul>
+<div class="note">Use networking and device-management commands only on devices and networks you own or have permission to administer.</div>
+</section>
+
+<section>
+<h2>Learning Progress</h2>
+<p>Completed lessons: <strong id="count">0</strong> / 20</p>
+<div class="progress"><div id="bar"></div></div>
+<button onclick="resetProgress()">Reset Progress</button>
+</section>
+
+<section>
+<h2>Lesson 1: Introduction to Termux</h2>
+<p>Termux provides a command-line environment on Android without requiring root access for ordinary tasks.</p>
+<h3>What is a terminal?</h3>
+<p>A terminal is a text-based interface used to communicate with an operating system by entering commands.</p>
+<h3>Important terms</h3>
+<ul>
+<li><b>Terminal:</b> Interface for entering commands.</li>
+<li><b>Shell:</b> Program that interprets commands.</li>
+<li><b>Package:</b> Software distributed for installation.</li>
+<li><b>Repository:</b> A source of software packages.</li>
+<li><b>Directory:</b> Another name for a folder.</li>
+<li><b>Root:</b> The highest-privilege system account.</li>
+</ul>
+<h3>Termux environment</h3>
+<pre>Android
+   |
+   v
+Termux application
+   |
+   v
+Linux user environment
+   |
+   v
+Shell
+   |
+   v
+Commands and programs</pre>
+</section>
+
+<section>
+<h2>Lesson 2: Installing and Updating Termux</h2>
+<p>Install Termux from a trusted maintained source such as F-Droid or the official Termux GitHub releases. Avoid unofficial modified APKs.</p>
+<h3>Check the environment</h3>
+<pre>whoami
+pwd
+uname -a</pre>
+<h3>Update package information</h3>
+<pre>pkg update</pre>
+<h3>Upgrade installed packages</h3>
+<pre>pkg upgrade</pre>
+<h3>Install a package</h3>
+<pre>pkg install nano</pre>
+<h3>Search for packages</h3>
+<pre>pkg search python</pre>
+<h3>Remove a package</h3>
+<pre>pkg uninstall nano</pre>
+<div class="note">Run updates regularly. If a repository error occurs, check the Termux installation source and repository configuration.</div>
+</section>
+
+<section>
+<h2>Lesson 3: Basic Linux Terminal Commands</h2>
+<h3>Display current directory</h3>
+<pre>pwd</pre>
+<h3>List files</h3>
+<pre>ls
+ls -l
+ls -a</pre>
+<h3>Change directory</h3>
+<pre>cd Downloads
+cd ..
+cd ~</pre>
+<h3>Clear terminal</h3>
+<pre>clear</pre>
+<h3>Display date</h3>
+<pre>date</pre>
+<h3>Display current user</h3>
+<pre>whoami</pre>
+<h3>Get command documentation</h3>
+<pre>ls --help
+man ls</pre>
+<p>Some packages may need to be installed before their manual pages are available.</p>
+</section>
+
+<section>
+<h2>Lesson 4: Files and Directories</h2>
+<h3>Create a directory</h3>
+<pre>mkdir projects</pre>
+<h3>Create nested directories</h3>
+<pre>mkdir -p projects/python/basics</pre>
+<h3>Create an empty file</h3>
+<pre>touch notes.txt</pre>
+<h3>Copy files</h3>
+<pre>cp notes.txt backup.txt</pre>
+<h3>Move or rename files</h3>
+<pre>mv notes.txt lesson-notes.txt</pre>
+<h3>Read files</h3>
+<pre>cat lesson-notes.txt
+less lesson-notes.txt
+head lesson-notes.txt
+tail lesson-notes.txt</pre>
+<h3>Remove files and empty directories</h3>
+<pre>rm lesson-notes.txt
+rmdir projects</pre>
+<div class="note">Be careful with <code>rm</code>. Deleted files may not be recoverable. Always check the path before removing anything.</div>
+</section>
+
+<section>
+<h2>Lesson 5: Permissions and File Ownership</h2>
+<p>Linux permissions control who can read, write or execute a file.</p>
+<h3>View permissions</h3>
+<pre>ls -l</pre>
+<p>Example permission string:</p>
+<pre>-rwxr-xr--</pre>
+<ul>
+<li>r = read.</li>
+<li>w = write.</li>
+<li>x = execute.</li>
+<li>First group = owner.</li>
+<li>Second group = group.</li>
+<li>Third group = others.</li>
+</ul>
+<h3>Change permissions</h3>
+<pre>chmod 644 notes.txt
+chmod 755 script.sh</pre>
+<h3>Understand permission numbers</h3>
+<ul>
+<li>4 = read.</li>
+<li>2 = write.</li>
+<li>1 = execute.</li>
+<li>7 = read + write + execute.</li>
+<li>6 = read + write.</li>
+<li>5 = read + execute.</li>
+</ul>
+<p>For example, 755 means owner has all permissions while group and others can read and execute.</p>
+</section>
+
+<section>
+<h2>Lesson 6: Using Nano Text Editor</h2>
+<p>Nano is a beginner-friendly terminal text editor.</p>
+<h3>Install Nano</h3>
+<pre>pkg install nano</pre>
+<h3>Create or edit a file</h3>
+<pre>nano notes.txt</pre>
+<h3>Useful keyboard shortcuts</h3>
+<ul>
+<li>CTRL + O: Save file.</li>
+<li>ENTER: Confirm filename.</li>
+<li>CTRL + X: Exit.</li>
+<li>CTRL + W: Search.</li>
+<li>CTRL + K: Cut a line.</li>
+<li>CTRL + U: Paste a cut line.</li>
+<li>CTRL + G: Help.</li>
+</ul>
+<h3>Create a shell script</h3>
+<pre>nano hello.sh</pre>
+<p>Enter:</p>
+<pre>#!/data/data/com.termux/files/usr/bin/bash
+echo "Hello from JAICHA TECH"</pre>
+<p>Save, then run:</p>
+<pre>bash hello.sh</pre>
+</section>
+
+<section>
+<h2>Lesson 7: Package Management and Important Tools</h2>
+<h3>Install useful tools</h3>
+<pre>pkg install python
+pkg install git
+pkg install nano
+pkg install curl
+pkg install wget
+pkg install openssh
+pkg install zip
+pkg install unzip
+pkg install clang
+pkg install nodejs</pre>
+<h3>Check installed versions</h3>
+<pre>python --version
+git --version
+curl --version
+node --version
+clang --version</pre>
+<h3>List installed packages</h3>
+<pre>pkg list-installed</pre>
+<h3>Search packages</h3>
+<pre>pkg search nodejs</pre>
+<div class="note">Install only the tools you need. A large collection of packages is not automatically more useful or more secure.</div>
+</section>
+
+<section>
+<h2>Lesson 8: Storage Access</h2>
+<p>Termux has its own application storage. To access permitted shared Android storage, run:</p>
+<pre>termux-setup-storage</pre>
+<p>Accept the Android permission request.</p>
+<h3>Common storage locations</h3>
+<pre>~/storage/shared
+~/storage/downloads
+~/storage/dcim
+~/storage/pictures
+~/storage/music</pre>
+<h3>Open Downloads</h3>
+<pre>cd ~/storage/downloads
+ls</pre>
+<h3>Copy a file to Termux home</h3>
+<pre>cp ~/storage/downloads/example.txt ~/
+</pre>
+<div class="note">Android permissions determine which files Termux can access. Do not try to bypass Android's protected storage controls.</div>
+</section>
+
+<section>
+<h2>Lesson 9: Python Programming in Termux</h2>
+<h3>Install Python</h3>
+<pre>pkg install python
+python --version</pre>
+<h3>Start Python interactive mode</h3>
+<pre>python</pre>
+<p>Try:</p>
+<pre>print("Hello JAICHA TECH")</pre>
+<p>Exit with:</p>
+<pre>exit()</pre>
+<h3>Create a Python file</h3>
+<pre>nano hello.py</pre>
+<p>Enter:</p>
+<pre>name = input("Enter your name: ")
+print("Welcome", name)</pre>
+<h3>Run the program</h3>
+<pre>python hello.py</pre>
+<h3>Install a Python package</h3>
+<pre>python -m pip install requests</pre>
+<h3>Use a virtual environment</h3>
+<pre>python -m venv .venv
+source .venv/bin/activate
+python -m pip install requests
+deactivate</pre>
+</section>
+
+<section>
+<h2>Lesson 10: Git and GitHub</h2>
+<p>Git tracks changes to source code. GitHub hosts Git repositories online.</p>
+<h3>Install Git</h3>
+<pre>pkg install git</pre>
+<h3>Configure your Git identity</h3>
+<pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</pre>
+<h3>Create a repository</h3>
+<pre>mkdir my-project
+cd my-project
+git init</pre>
+<h3>Create a file</h3>
+<pre>echo "# My Project" > README.md</pre>
+<h3>Check changes</h3>
+<pre>git status</pre>
+<h3>Stage and commit</h3>
+<pre>git add .
+git commit -m "Initial project"</pre>
+<h3>Clone an existing repository</h3>
+<pre>git clone https://github.com/USERNAME/REPOSITORY.git</pre>
+<div class="note">Never upload passwords, API keys, private tokens or other secrets to a public GitHub repository.</div>
+</section>
+
+<section>
+<h2>Lesson 11: Networking Fundamentals in Termux</h2>
+<p>Networking commands help you understand connectivity and diagnose your own device or authorized network.</p>
+<h3>Check local IP configuration</h3>
+<pre>ip address</pre>
+<h3>Check routing information</h3>
+<pre>ip route</pre>
+<h3>Check DNS resolution</h3>
+<pre>pkg install dnsutils
+nslookup example.com</pre>
+<h3>Check network reachability</h3>
+<pre>pkg install iputils
+ping -c 4 example.com</pre>
+<h3>Download a public web resource</h3>
+<pre>curl -I https://example.com</pre>
+<h3>Check HTTP response headers</h3>
+<pre>curl -I https://www.wikipedia.org</pre>
+<h3>Important networking concepts</h3>
+<ul>
+<li>IP address: identifies a network interface.</li>
+<li>Gateway: forwards traffic to other networks.</li>
+<li>DNS: translates domain names to IP addresses.</li>
+<li>MAC address: link-layer interface identifier.</li>
+<li>TCP: connection-oriented transport protocol.</li>
+<li>UDP: connectionless transport protocol.</li>
+<li>HTTP/HTTPS: web communication protocols.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 12: Network Mapping and Tracing Fundamentals</h2>
+<p>Network mapping is the process of documenting network devices, connections and addressing. Network tracing helps understand the path that traffic takes.</p>
+<h3>What a network map contains</h3>
+<ul>
+<li>Router or gateway.</li>
+<li>Switches and access points.</li>
+<li>Computers and phones.</li>
+<li>Network segments.</li>
+<li>IP address ranges.</li>
+<li>Connections between devices.</li>
+</ul>
+<h3>Understand your own device's network</h3>
+<pre>ip address
+ip route</pre>
+<h3>Understand the route to a destination</h3>
+<pre>pkg install traceroute
+traceroute example.com</pre>
+<h3>Document a network</h3>
+<pre>Network name: Home Network
+Gateway: 192.168.1.1
+Device: My phone
+Device IP: 192.168.1.20
+DNS: Configured by network</pre>
+<h3>Example network diagram</h3>
+<pre>          INTERNET
+              |
+           ROUTER
+          /      \
+       PHONE    LAPTOP
+         |
+      TERMUX</pre>
+<div class="note">Only map networks you own or are explicitly authorized to assess. Do not probe strangers' devices or networks.</div>
+</section>
+
+<section>
+<h2>Lesson 13: SSH and Remote Administration</h2>
+<p>SSH provides encrypted remote terminal access. It is useful for administering your own computers and servers.</p>
+<h3>Install OpenSSH</h3>
+<pre>pkg install openssh</pre>
+<h3>Generate an SSH key pair</h3>
+<pre>ssh-keygen -t ed25519</pre>
+<h3>Connect to an authorized server</h3>
+<pre>ssh username@server-address</pre>
+<h3>Copy a file to your own server</h3>
+<pre>scp notes.txt username@server-address:~/</pre>
+<h3>Important SSH practices</h3>
+<ul>
+<li>Use key-based authentication where possible.</li>
+<li>Protect private keys.</li>
+<li>Use strong account authentication.</li>
+<li>Keep server software updated.</li>
+<li>Only connect to systems you are authorized to administer.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 14: ADB and Android Debugging Concepts</h2>
+<p>ADB means Android Debug Bridge. It is a development tool for communicating with Android devices.</p>
+<h3>What ADB can do</h3>
+<ul>
+<li>Display connected authorized devices.</li>
+<li>Install development applications.</li>
+<li>Read permitted diagnostic information.</li>
+<li>Transfer files.</li>
+<li>Open an Android shell where authorized.</li>
+</ul>
+<h3>Install ADB tools in Termux</h3>
+<pre>pkg search android-tools
+pkg install android-tools</pre>
+<h3>Check ADB version</h3>
+<pre>adb version</pre>
+<h3>Understand common commands</h3>
+<pre>adb devices
+adb help</pre>
+<p>USB debugging must be enabled on the Android device, and the user must authorize the connected computer when prompted.</p>
+<div class="note">ADB authorization is a security feature. Do not attempt to bypass device locks, authorization prompts or another person's access controls.</div>
+</section>
+
+<section>
+<h2>Lesson 15: Bash Shell Scripting</h2>
+<p>A shell script is a file containing commands that can be executed together.</p>
+<h3>Your first script</h3>
+<pre>#!/data/data/com.termux/files/usr/bin/bash
+
+echo "JAICHA TECH"
+echo "Welcome to Termux"
+
+date
+whoami</pre>
+<h3>Variables</h3>
+<pre>name="Amina"
+echo "Welcome $name"</pre>
+<h3>Conditions</h3>
+<pre>read -p "Enter a number: " number
+
+if [ "$number" -gt 10 ]; then
+    echo "Greater than 10"
+else
+    echo "10 or less"
+fi</pre>
+<h3>Loops</h3>
+<pre>for number in 1 2 3 4 5
+do
+    echo "$number"
+done</pre>
+<h3>Functions</h3>
+<pre>greet() {
+    echo "Hello from JAICHA TECH"
+}
+
+greet</pre>
+<h3>Run a script</h3>
+<pre>bash script.sh</pre>
+</section>
+
+<section>
+<h2>Lesson 16: C and C++ Programming in Termux</h2>
+<p>Termux can provide a compiler for learning C and C++.</p>
+<h3>Install Clang</h3>
+<pre>pkg install clang</pre>
+<h3>Create a C program</h3>
+<pre>nano hello.c</pre>
+<pre>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Hello from C");
+    return 0;
+}</pre>
+<h3>Compile and run</h3>
+<pre>clang hello.c -o hello
+./hello</pre>
+<h3>Create a C++ program</h3>
+<pre>nano hello.cpp</pre>
+<pre>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello from C++";
+    return 0;
+}</pre>
+<h3>Compile and run</h3>
+<pre>clang++ hello.cpp -o hello
+./hello</pre>
+</section>
+
+<section>
+<h2>Lesson 17: Node.js and JavaScript in Termux</h2>
+<h3>Install Node.js</h3>
+<pre>pkg install nodejs
+node --version
+npm --version</pre>
+<h3>Run JavaScript interactively</h3>
+<pre>node</pre>
+<p>Try:</p>
+<pre>console.log("Hello JAICHA TECH");</pre>
+<h3>Create a JavaScript file</h3>
+<pre>nano app.js</pre>
+<pre>const name = "JAICHA TECH";
+console.log(`Welcome to ${name}`);</pre>
+<h3>Run it</h3>
+<pre>node app.js</pre>
+<h3>Create a Node.js project</h3>
+<pre>mkdir node-project
+cd node-project
+npm init -y</pre>
+</section>
+
+<section>
+<h2>Lesson 18: Processes, System Information and Troubleshooting</h2>
+<h3>View running processes</h3>
+<pre>ps
+top</pre>
+<h3>Check storage space</h3>
+<pre>df -h</pre>
+<h3>Check directory size</h3>
+<pre>du -sh ~</pre>
+<h3>Check memory information</h3>
+<pre>cat /proc/meminfo</pre>
+<h3>Find a command location</h3>
+<pre>which python
+which git</pre>
+<h3>Find command history</h3>
+<pre>history</pre>
+<h3>Common troubleshooting steps</h3>
+<ul>
+<li>Check whether the package is installed.</li>
+<li>Check spelling and command syntax.</li>
+<li>Read the error message carefully.</li>
+<li>Check storage availability.</li>
+<li>Check internet connectivity.</li>
+<li>Update package information.</li>
+<li>Consult the command's help page.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 19: Termux Security and Responsible Use</h2>
+<h3>Protect your device</h3>
+<ul>
+<li>Install Termux from a trusted source.</li>
+<li>Keep packages updated.</li>
+<li>Use a screen lock on your Android device.</li>
+<li>Protect SSH private keys.</li>
+<li>Do not execute scripts from unknown sources.</li>
+<li>Review commands before running them.</li>
+<li>Avoid unnecessary root access.</li>
+<li>Back up important files.</li>
+</ul>
+<h3>Ethical technology principles</h3>
+<ul>
+<li>Get permission before testing a network.</li>
+<li>Respect privacy.</li>
+<li>Do not access another person's files or accounts.</li>
+<li>Use tools for learning, maintenance and defense.</li>
+<li>Report security problems responsibly.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 20: Practical Termux Projects</h2>
+<h3>Project 1: Personal Notes Manager</h3>
+<ul>
+<li>Create a notes directory.</li>
+<li>Create a new text file.</li>
+<li>Write notes using Nano.</li>
+<li>Search and display saved notes.</li>
+</ul>
+<h3>Project 2: Python Calculator</h3>
+<pre>def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+a = float(input("First number: "))
+b = float(input("Second number: "))
+
+print("Sum:", add(a, b))
+print("Difference:", subtract(a, b))</pre>
+<h3>Project 3: System Information Script</h3>
+<pre>#!/data/data/com.termux/files/usr/bin/bash
+
+echo "SYSTEM INFORMATION"
+echo "------------------"
+
+echo "User:"
+whoami
+
+echo "Date:"
+date
+
+echo "Storage:"
+df -h
+
+echo "Python:"
+python --version</pre>
+<h3>Project 4: Git Learning Repository</h3>
+<ul>
+<li>Create a project folder.</li>
+<li>Initialize Git.</li>
+<li>Create a README.</li>
+<li>Commit your changes.</li>
+<li>Connect your own GitHub repository.</li>
+</ul>
+<h3>Project 5: Personal Network Documentation</h3>
+<ul>
+<li>Record your phone's local IP information.</li>
+<li>Identify the default gateway.</li>
+<li>Record DNS configuration.</li>
+<li>Draw a simple network diagram.</li>
+<li>Explain the purpose of each device.</li>
+</ul>
+</section>
+
+<section>
+<h2>Termux Examination Practice</h2>
+<div class="exercise">
+<b>1. Multiple choice:</b> Which command displays the current directory?
+<p>A. ls &nbsp; B. pwd &nbsp; C. cd &nbsp; D. rm</p>
+</div>
+<div class="exercise">
+<b>2. True or false:</b> Termux can run Python programs on Android.
+</div>
+<div class="exercise">
+<b>3. Multiple choice:</b> Which command updates package information?
+<p>A. pkg update &nbsp; B. pkg delete &nbsp; C. pkg clear &nbsp; D. pkg stop</p>
+</div>
+<div class="exercise">
+<b>4. Short answer:</b> Explain the difference between a terminal and a shell.
+</div>
+<div class="exercise">
+<b>5. Practical:</b> Create a folder called JAICHA and a file called notes.txt inside it.
+</div>
+<div class="exercise">
+<b>6. Practical:</b> Write and run a Python program that accepts a student's name.
+</div>
+<div class="exercise">
+<b>7. Networking:</b> What information does the ip route command display?
+</div>
+<div class="exercise">
+<b>8. Short answer:</b> Explain why network authorization is important.
+</div>
+<div class="exercise">
+<b>9. Practical:</b> Create a Bash script that displays the current date and username.
+</div>
+<div class="exercise">
+<b>10. Short answer:</b> Explain the purpose of ADB.
+</div>
+</section>
+
+<section>
+<h2>Final Termux Challenge</h2>
+<p>Create a personal Android development workspace using Termux.</p>
+<ol>
+<li>Install and update Termux packages.</li>
+<li>Create an organized project directory.</li>
+<li>Install Python, Git and Nano.</li>
+<li>Write a Python calculator.</li>
+<li>Create a Bash information script.</li>
+<li>Initialize a Git repository.</li>
+<li>Document your device's network configuration.</li>
+<li>Explain ADB and Android debugging.</li>
+<li>Write a security checklist.</li>
+<li>Document everything in a README file.</li>
+</ol>
+<div class="note"><b>Completion standard:</b> Demonstrate that your programs run, your files are organized, your Git repository works and your network documentation is accurate.</div>
+</section>
+
+<section>
+<h2>Lesson Completion Checklist</h2>
+<p>Tick each lesson after studying and practising it.</p>
+<div id="checklist"></div>
+</section>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>Termux Complete Course</p>
+</footer>
+</main>
+
+<script>
+const lessons = [
+"Introduction to Termux",
+"Installing and Updating Termux",
+"Basic Linux Terminal Commands",
+"Files and Directories",
+"Permissions and File Ownership",
+"Using Nano Text Editor",
+"Package Management and Important Tools",
+"Storage Access",
+"Python Programming in Termux",
+"Git and GitHub",
+"Networking Fundamentals in Termux",
+"Network Mapping and Tracing Fundamentals",
+"SSH and Remote Administration",
+"ADB and Android Debugging Concepts",
+"Bash Shell Scripting",
+"C and C++ Programming in Termux",
+"Node.js and JavaScript in Termux",
+"Processes and Troubleshooting",
+"Termux Security and Responsible Use",
+"Practical Termux Projects"
+];
+
+const key = "jaichaTermuxCompleted";
+let completed = JSON.parse(localStorage.getItem(key) || "[]");
+
+function render() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const div = document.createElement("div");
+        div.className = "lesson";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+
+            localStorage.setItem(key, JSON.stringify(completed));
+            updateProgress();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(
+            " " + (index + 1) + ". " + lesson
+        ));
+
+        div.appendChild(label);
+        container.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    document.getElementById("count").textContent = completed.length;
+    document.getElementById("bar").style.width =
+        (completed.length / lessons.length * 100) + "%";
+}
+
+function resetProgress() {
+    if (confirm("Reset all Termux lesson progress?")) {
+        completed = [];
+        localStorage.removeItem(key);
+        render();
+    }
+}
+
+render();
+</script>
+</body>
+</html>

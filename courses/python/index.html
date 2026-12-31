@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Python Course | JAICHA TECH</title>
+<style>
+:root {
+  --gold:#e8b84b;
+  --navy:#101827;
+  --panel:#192538;
+  --text:#e9eef7;
+  --muted:#aab7ca;
+  --green:#42c99a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--navy);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.75
+}
+header{
+  background:#080e19;padding:24px 7%;
+  border-bottom:2px solid var(--gold)
+}
+header a{color:var(--gold);text-decoration:none}
+.container{width:90%;max-width:1100px;margin:auto}
+.hero{padding:45px 0}
+h1,h2,h3{line-height:1.3}
+h1{color:var(--gold);font-size:36px}
+h2{color:var(--gold);border-bottom:1px solid #35445b;padding-bottom:8px}
+h3{color:#8ecbff}
+p,li{color:var(--text)}
+.small{color:var(--muted)}
+.lesson{
+  background:var(--panel);padding:24px;margin:22px 0;
+  border-radius:12px;border:1px solid #34445b
+}
+pre{
+  background:#080e19;color:#b9f6d2;padding:18px;
+  border-radius:8px;overflow-x:auto;border:1px solid #34445b
+}
+code{font-family:Consolas,monospace}
+.note{
+  background:#24344b;padding:14px;border-left:4px solid var(--gold);
+  margin:15px 0;border-radius:5px
+}
+.warning{border-left-color:#e78c65}
+button{
+  background:var(--gold);color:#101827;border:0;
+  padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer
+}
+.progress{
+  height:12px;background:#34445b;border-radius:20px;overflow:hidden
+}
+#bar{height:100%;width:0;background:var(--green)}
+.lesson-check{margin-top:15px}
+.lesson-check input{transform:scale(1.3);margin-right:9px}
+footer{text-align:center;padding:30px;color:var(--muted)}
+a{color:#8ecbff}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+td,th{border:1px solid #43536a;padding:10px;text-align:left}
+th{color:var(--gold)}
+@media(max-width:650px){
+  h1{font-size:28px}.lesson{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="../../index.html"><strong>JAICHA TECH</strong></a>
+  <span class="small"> | Learn. Build. Innovate.</span>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <p class="small">PROGRAMMING ACADEMY / COURSE 04</p>
+  <h1>Complete Python Programming Course</h1>
+  <p>Learn Python from the fundamentals to advanced programming concepts. This course combines theory, explanations, examples, exercises and practical projects.</p>
+  <div class="note">
+    <strong>Course level:</strong> Beginner to Advanced<br>
+    <strong>Language:</strong> Python 3<br>
+    <strong>Requirements:</strong> A computer, Python 3 and a code editor.
+  </div>
+  <h3>Your course progress</h3>
+  <div class="progress"><div id="bar"></div></div>
+  <p id="progressText" class="small">0 of 18 lessons completed</p>
+</section>
+
+<section class="lesson">
+<h2>1. Introduction to Python</h2>
+<h3>What is Python?</h3>
+<p>Python is a high-level, general-purpose programming language. It is designed to be readable and relatively easy to learn. Programmers use it to build applications, automate tasks, process data, develop websites and explore artificial intelligence.</p>
+
+<h3>Why learn Python?</h3>
+<ul>
+<li>Readable and beginner-friendly syntax.</li>
+<li>Useful for web development and automation.</li>
+<li>Widely used in data science and machine learning.</li>
+<li>Works on Windows, Linux and macOS.</li>
+<li>Has a large ecosystem of libraries.</li>
+</ul>
+
+<h3>Where is Python used?</h3>
+<table>
+<tr><th>Field</th><th>Example</th></tr>
+<tr><td>Web development</td><td>Building website backends</td></tr>
+<tr><td>Automation</td><td>Organising files and repetitive tasks</td></tr>
+<tr><td>Data science</td><td>Analysing datasets</td></tr>
+<tr><td>Artificial intelligence</td><td>Machine learning experiments</td></tr>
+<tr><td>Education</td><td>Learning programming concepts</td></tr>
+</table>
+
+<h3>How Python runs</h3>
+<p>You write source code in a file ending in <code>.py</code>. The Python interpreter reads and executes the program.</p>
+<pre><code>your_program.py
+       |
+       v
+Python interpreter
+       |
+       v
+Program output</code></pre>
+
+<div class="note">Python is dynamically typed: you normally do not need to declare a variable's type before assigning a value.</div>
+</section>
+
+<section class="lesson">
+<h2>2. Installing Python and Setting Up Your Environment</h2>
+<p>On Kali Linux, Python 3 is commonly available through the package manager.</p>
+<pre><code>python3 --version</code></pre>
+<p>If Python is not installed, use:</p>
+<pre><code>sudo apt update
+sudo apt install python3 python3-pip</code></pre>
+<p>Check that it works:</p>
+<pre><code>python3 --version
+pip3 --version</code></pre>
+
+<h3>Creating your first project</h3>
+<pre><code>mkdir python-learning
+cd python-learning
+nano hello.py</code></pre>
+<p>Type the following code into the file:</p>
+<pre><code>print("Welcome to JAICHA TECH!")</code></pre>
+<p>Save the file and run:</p>
+<pre><code>python3 hello.py</code></pre>
+
+<h3>Using VS Code</h3>
+<ol>
+<li>Open VS Code.</li>
+<li>Open your Python project folder.</li>
+<li>Create a file named <code>hello.py</code>.</li>
+<li>Write your Python code.</li>
+<li>Open the integrated terminal.</li>
+<li>Run <code>python3 hello.py</code>.</li>
+</ol>
+<div class="note">Use Python 3 for all examples in this course. Python 2 is obsolete and should not be used for new projects.</div>
+</section>
+
+<section class="lesson">
+<h2>3. Python Syntax, Statements and Comments</h2>
+<p>Syntax means the rules used to write valid code. Python uses indentation to organise code blocks.</p>
+
+<h3>Statements</h3>
+<pre><code>name = "Student"
+age = 18
+print(name)
+print(age)</code></pre>
+
+<h3>Comments</h3>
+<p>Comments explain code to human readers. Python ignores comments during normal execution.</p>
+<pre><code># This is a single-line comment
+
+name = "Amina"  # Store the student's name
+print(name)</code></pre>
+
+<h3>Indentation</h3>
+<p>Indentation is the whitespace at the beginning of a line. It defines blocks of code.</p>
+<pre><code>if 10 > 5:
+    print("Ten is greater than five")
+    print("This line belongs to the if block")
+
+print("This line is outside the if block")</code></pre>
+
+<div class="note warning">Incorrect indentation can cause an <code>IndentationError</code>. Use consistent indentation, normally four spaces.</div>
+</section>
+
+<section class="lesson">
+<h2>4. Variables and Data Types</h2>
+<h3>What is a variable?</h3>
+<p>A variable is a name that refers to a value stored by a program. It allows you to reuse and update information.</p>
+<pre><code>student_name = "Amina"
+age = 18
+marks = 87.5
+is_registered = True
+
+print(student_name)
+print(age)
+print(marks)
+print(is_registered)</code></pre>
+
+<h3>Rules for variable names</h3>
+<ul>
+<li>Names may contain letters, numbers and underscores.</li>
+<li>A name cannot begin with a number.</li>
+<li>Names are case-sensitive.</li>
+<li>Python keywords cannot be used as variable names.</li>
+<li>Use meaningful names such as <code>student_name</code>.</li>
+</ul>
+
+<h3>Common data types</h3>
+<table>
+<tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>str</td><td>Text</td><td><code>"Python"</code></td></tr>
+<tr><td>int</td><td>Whole number</td><td><code>25</code></td></tr>
+<tr><td>float</td><td>Decimal number</td><td><code>3.14</code></td></tr>
+<tr><td>bool</td><td>True or false</td><td><code>True</code></td></tr>
+<tr><td>list</td><td>Ordered collection</td><td><code>[1, 2, 3]</code></td></tr>
+<tr><td>tuple</td><td>Immutable collection</td><td><code>(1, 2, 3)</code></td></tr>
+<tr><td>dict</td><td>Key-value collection</td><td><code>{"name": "Ali"}</code></td></tr>
+<tr><td>set</td><td>Unique values</td><td><code>{1, 2, 3}</code></td></tr>
+</table>
+
+<h3>Checking data types</h3>
+<pre><code>age = 20
+name = "John"
+
+print(type(age))
+print(type(name))</code></pre>
+
+<h3>Changing data types</h3>
+<pre><code>number = "100"
+converted_number = int(number)
+
+price = 25
+price_text = str(price)
+
+print(converted_number + 50)
+print(price_text)</code></pre>
+<p>Conversion functions include <code>int()</code>, <code>float()</code>, <code>str()</code> and <code>bool()</code>.</p>
+</section>
+
+<section class="lesson">
+<h2>5. Input and Output</h2>
+<p>Output displays information. The <code>print()</code> function is commonly used for this.</p>
+<pre><code>print("Welcome")
+print("Learning Python is useful")</code></pre>
+
+<h3>Receiving input</h3>
+<p>The <code>input()</code> function reads text entered by the user.</p>
+<pre><code>name = input("Enter your name: ")
+print("Welcome", name)</code></pre>
+
+<h3>Converting input</h3>
+<p>Input is returned as a string. Convert it before performing numerical calculations.</p>
+<pre><code>age = int(input("Enter your age: "))
+next_year = age + 1
+
+print("Next year you will be:", next_year)</code></pre>
+
+<h3>Formatted strings</h3>
+<p>F-strings allow values to be inserted directly into text.</p>
+<pre><code>name = "Amina"
+score = 90
+
+print(f"{name} scored {score} marks.")</code></pre>
+
+<h3>Formatting decimal numbers</h3>
+<pre><code>price = 25.6789
+print(f"Price: {price:.2f}")</code></pre>
+<p>The <code>.2f</code> format displays two digits after the decimal point.</p>
+</section>
+
+<section class="lesson">
+<h2>6. Operators and Expressions</h2>
+<p>An operator performs an operation on one or more values. An expression combines values, variables and operators to produce a result.</p>
+
+<h3>Arithmetic operators</h3>
+<table>
+<tr><th>Operator</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>+</td><td>Addition</td><td>5 + 2 = 7</td></tr>
+<tr><td>-</td><td>Subtraction</td><td>5 - 2 = 3</td></tr>
+<tr><td>*</td><td>Multiplication</td><td>5 * 2 = 10</td></tr>
+<tr><td>/</td><td>Division</td><td>5 / 2 = 2.5</td></tr>
+<tr><td>//</td><td>Floor division</td><td>5 // 2 = 2</td></tr>
+<tr><td>%</td><td>Remainder</td><td>5 % 2 = 1</td></tr>
+<tr><td>**</td><td>Power</td><td>5 ** 2 = 25</td></tr>
+</table>
+
+<h3>Comparison operators</h3>
+<pre><code>a = 10
+b = 5
+
+print(a == b)
+print(a != b)
+print(a > b)
+print(a < b)
+print(a >= b)
+print(a <= b)</code></pre>
+
+<h3>Logical operators</h3>
+<pre><code>age = 20
+has_id = True
+
+print(age >= 18 and has_id)
+print(age >= 18 or has_id)
+print(not has_id)</code></pre>
+
+<h3>Assignment operators</h3>
+<pre><code>score = 10
+score += 5
+score -= 2
+score *= 2
+
+print(score)</code></pre>
+
+<div class="note">Operator precedence determines which operation happens first. Parentheses can make the intended order clear.</div>
+</section>
+
+<section class="lesson">
+<h2>7. Conditional Statements</h2>
+<p>Conditional statements allow a program to make decisions based on whether a condition is true or false.</p>
+
+<h3>if statement</h3>
+<pre><code>temperature = 30
+
+if temperature > 25:
+    print("It is warm")</code></pre>
+
+<h3>if and else</h3>
+<pre><code>number = 7
+
+if number % 2 == 0:
+    print("Even number")
+else:
+    print("Odd number")</code></pre>
+
+<h3>if, elif and else</h3>
+<pre><code>marks = 76
+
+if marks >= 80:
+    grade = "A"
+elif marks >= 70:
+    grade = "B"
+elif marks >= 60:
+    grade = "C"
+elif marks >= 50:
+    grade = "D"
+else:
+    grade = "F"
+
+print("Grade:", grade)</code></pre>
+
+<h3>Nested conditions</h3>
+<pre><code>age = 20
+registered = True
+
+if age >= 18:
+    if registered:
+        print("Access permitted")
+    else:
+        print("Registration required")
+else:
+    print("Age requirement not met")</code></pre>
+
+<h3>Membership conditions</h3>
+<pre><code>course = "Python"
+
+if course in ["Python", "Java", "C++"]:
+    print("Course available")</code></pre>
+</section>
+
+<section class="lesson">
+<h2>8. Loops</h2>
+<p>Loops repeat a block of code. They reduce repetition and make programs easier to maintain.</p>
+
+<h3>for loop</h3>
+<pre><code>for number in range(1, 6):
+    print(number)</code></pre>
+<p><code>range(1, 6)</code> produces 1, 2, 3, 4 and 5. The ending value is excluded.</p>
+
+<h3>while loop</h3>
+<pre><code>count = 1
+
+while count <= 5:
+    print(count)
+    count += 1</code></pre>
+
+<h3>break</h3>
+<p><code>break</code> ends the nearest loop.</p>
+<pre><code>for number in range(1, 10):
+    if number == 5:
+        break
+    print(number)</code></pre>
+
+<h3>continue</h3>
+<p><code>continue</code> skips the current iteration and moves to the next one.</p>
+<pre><code>for number in range(1, 6):
+    if number == 3:
+        continue
+    print(number)</code></pre>
+
+<h3>Nested loops</h3>
+<pre><code>for row in range(1, 4):
+    for column in range(1, 4):
+        print(row, column)</code></pre>
+
+<h3>Looping through a list</h3>
+<pre><code>subjects = ["Physics", "Chemistry", "Mathematics"]
+
+for subject in subjects:
+    print(subject)</code></pre>
+<div class="note warning">Avoid infinite loops. Make sure a while-loop condition can eventually become false, or provide a suitable exit condition.</div>
+</section>
+
+<section class="lesson">
+<h2>9. Functions</h2>
+<p>A function is a reusable block of code designed to perform a particular task. Functions make programs organised and easier to test.</p>
+
+<h3>Defining and calling a function</h3>
+<pre><code>def greet():
+    print("Welcome to Python")
+
+greet()</code></pre>
+
+<h3>Parameters and arguments</h3>
+<pre><code>def greet_student(name):
+    print(f"Welcome, {name}")
+
+greet_student("Amina")
+greet_student("John")</code></pre>
+<p>A parameter is a variable in the function definition. An argument is the value passed when calling the function.</p>
+
+<h3>Returning values</h3>
+<pre><code>def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)</code></pre>
+
+<h3>Default parameters</h3>
+<pre><code>def greet(name="Student"):
+    print(f"Hello, {name}")
+
+greet()
+greet("Amina")</code></pre>
+
+<h3>Keyword arguments</h3>
+<pre><code>def introduce(name, age):
+    print(name, age)
+
+introduce(age=18, name="John")</code></pre>
+
+<h3>Variable scope</h3>
+<p>A local variable is created inside a function. A global variable is defined outside functions and can be accessed from many parts of a module.</p>
+<pre><code>school = "JAICHA TECH"
+
+def show_school():
+    print(school)
+
+show_school()</code></pre>
+
+<h3>Lambda functions</h3>
+<p>A lambda is a small anonymous function containing one expression.</p>
+<pre><code>square = lambda number: number * number
+print(square(5))</code></pre>
+</section>
+
+<section class="lesson">
+<h2>10. Lists</h2>
+<p>A list stores multiple values in an ordered, changeable collection. Lists can contain values of different data types.</p>
+
+<h3>Creating a list</h3>
+<pre><code>subjects = ["Physics", "Chemistry", "Biology"]
+numbers = [10, 20, 30, 40]
+mixed = ["Amina", 18, True]</code></pre>
+
+<h3>Indexing</h3>
+<p>List indexing begins at zero.</p>
+<pre><code>subjects = ["Physics", "Chemistry", "Biology"]
+
+print(subjects[0])
+print(subjects[1])
+print(subjects[-1])</code></pre>
+
+<h3>Changing list values</h3>
+<pre><code>subjects[0] = "Mathematics"
+print(subjects)</code></pre>
+
+<h3>Common list methods</h3>
+<pre><code>fruits = ["apple", "banana"]
+
+fruits.append("orange")
+fruits.insert(1, "mango")
+fruits.remove("banana")
+last_item = fruits.pop()
+
+print(fruits)
+print(last_item)</code></pre>
+
+<h3>Useful operations</h3>
+<pre><code>numbers = [5, 2, 9, 1]
+
+print(len(numbers))
+print(max(numbers))
+print(min(numbers))
+print(sum(numbers))
+
+numbers.sort()
+print(numbers)</code></pre>
+
+<h3>Slicing</h3>
+<pre><code>numbers = [10, 20, 30, 40, 50]
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[2:])</code></pre>
+
+<h3>List comprehension</h3>
+<pre><code>squares = [number ** 2 for number in range(1, 6)]
+print(squares)</code></pre>
+</section>
+
+<section class="lesson">
+<h2>11. Tuples and Sets</h2>
+<h3>Tuples</h3>
+<p>A tuple is an ordered collection that cannot normally be changed after creation.</p>
+<pre><code>coordinates = (10, 20)
+student = ("Amina", 18, "Computer")
+
+print(student[0])
+print(len(student))</code></pre>
+<p>Tuples are useful for representing fixed collections of related values.</p>
+
+<h3>Tuple unpacking</h3>
+<pre><code>student = ("John", 20, "Python")
+name, age, course = student
+
+print(name)
+print(age)
+print(course)</code></pre>
+
+<h3>Sets</h3>
+<p>A set stores unique elements. It is useful when duplicates should be removed.</p>
+<pre><code>numbers = {1, 2, 2, 3, 4}
+print(numbers)</code></pre>
+
+<h3>Set operations</h3>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+
+print(A.union(B))
+print(A.intersection(B))
+print(A.difference(B))</code></pre>
+<p>Sets do not provide list-style positional indexing.</p>
+</section>
+
+<section class="lesson">
+<h2>12. Dictionaries</h2>
+<p>A dictionary stores data as key-value pairs. Each key identifies a value.</p>
+
+<h3>Creating a dictionary</h3>
+<pre><code>student = {
+    "name": "Amina",
+    "age": 18,
+    "course": "Python",
+    "marks": 90
+}
+
+print(student["name"])
+print(student["marks"])</code></pre>
+
+<h3>Accessing values safely</h3>
+<pre><code>print(student.get("email", "No email registered"))</code></pre>
+
+<h3>Adding and updating</h3>
+<pre><code>student["email"] = "amina@example.com"
+student["marks"] = 95
+
+print(student)</code></pre>
+
+<h3>Removing items</h3>
+<pre><code>student.pop("age")
+print(student)</code></pre>
+
+<h3>Looping through a dictionary</h3>
+<pre><code>for key, value in student.items():
+    print(key, ":", value)</code></pre>
+
+<h3>Nested dictionaries</h3>
+<pre><code>students = {
+    "student1": {"name": "Amina", "marks": 90},
+    "student2": {"name": "John", "marks": 85}
+}
+
+print(students["student1"]["name"])</code></pre>
+</section>
+
+<section class="lesson">
+<h2>13. Strings and Text Processing</h2>
+<p>A string is a sequence of characters. Strings are immutable, meaning individual characters cannot be changed in place.</p>
+
+<h3>Creating strings</h3>
+<pre><code>name = "JAICHA TECH"
+message = 'Learning Python'
+paragraph = """Python is a programming language.
+It is useful for many different tasks."""</code></pre>
+
+<h3>Indexing and slicing</h3>
+<pre><code>word = "PROGRAMMING"
+
+print(word[0])
+print(word[-1])
+print(word[0:4])</code></pre>
+
+<h3>Useful string methods</h3>
+<pre><code>text = "  learn python programming  "
+
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.strip())
+print(text.replace("python", "Java"))
+print(text.count("p"))</code></pre>
+
+<h3>Checking strings</h3>
+<pre><code>email = "student@example.com"
+
+print(email.startswith("student"))
+print(email.endswith(".com"))
+print("@" in email)</code></pre>
+
+<h3>Splitting and joining</h3>
+<pre><code>subjects = "Physics,Chemistry,Mathematics"
+subject_list = subjects.split(",")
+
+print(subject_list)
+
+joined = " | ".join(subject_list)
+print(joined)</code></pre>
+</section>
+
+<section class="lesson">
+<h2>14. File Handling</h2>
+<p>File handling allows programs to store information beyond the lifetime of the program. Python provides the built-in <code>open()</code> function.</p>
+
+<h3>File modes</h3>
+<table>
+<tr><th>Mode</th><th>Purpose</th></tr>
+<tr><td>r</td><td>Read an existing file</td></tr>
+<tr><td>w</td><td>Write; replaces existing content</td></tr>
+<tr><td>a</td><td>Append to a file</td></tr>
+<tr><td>x</td><td>Create a new file; fails if it exists</td></tr>
+<tr><td>b</td><td>Binary mode modifier</td></tr>
+</table>
+
+<h3>Writing a file</h3>
+<pre><code>with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("Welcome to Python.\n")
+    file.write("This is file handling.")
+
+</code></pre>
+
+<h3>Reading a file</h3>
+<pre><code>with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+
+print(content)</code></pre>
+
+<h3>Appending information</h3>
+<pre><code>with open("notes.txt", "a", encoding="utf-8") as file:
+    file.write("\nNew lesson added.")</code></pre>
+
+<h3>Reading line by line</h3>
+<pre><code>with open("notes.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        print(line.strip())</code></pre>
+
+<div class="note">The <code>with</code> statement automatically closes the file when the block finishes, including when an error occurs.</div>
+</section>
+
+<section class="lesson">
+<h2>15. Errors and Exception Handling</h2>
+<p>An error can stop a program from completing its work. Learning to identify and handle errors is an important programming skill.</p>
+
+<h3>Common error categories</h3>
+<ul>
+<li><strong>SyntaxError:</strong> Code violates Python syntax rules.</li>
+<li><strong>NameError:</strong> A name is not defined.</li>
+<li><strong>TypeError:</strong> An operation uses an unsuitable type.</li>
+<li><strong>ValueError:</strong> A value has an unsuitable format.</li>
+<li><strong>IndexError:</strong> A sequence index is out of range.</li>
+<li><strong>KeyError:</strong> A dictionary key does not exist.</li>
+<li><strong>FileNotFoundError:</strong> A requested file cannot be found.</li>
+</ul>
+
+<h3>try and except</h3>
+<pre><code>try:
+    number = int(input("Enter a number: "))
+    print(100 / number)
+
+except ValueError:
+    print("Please enter a valid whole number.")
+
+except ZeroDivisionError:
+    print("Division by zero is not allowed.")</code></pre>
+
+<h3>else and finally</h3>
+<pre><code>try:
+    result = 10 / 2
+except ZeroDivisionError:
+    print("Cannot divide by zero.")
+else:
+    print("Result:", result)
+finally:
+    print("Calculation finished.")</code></pre>
+
+<h3>Raising an exception</h3>
+<pre><code>def set_age(age):
+    if age < 0:
+        raise ValueError("Age cannot be negative")
+    return age
+
+print(set_age(20))</code></pre>
+
+<h3>Debugging</h3>
+<ol>
+<li>Read the error message carefully.</li>
+<li>Identify the file and line number.</li>
+<li>Check variable names and data types.</li>
+<li>Inspect the values used in the failing operation.</li>
+<li>Correct the problem and run the program again.</li>
+</ol>
+</section>
+
+<section class="lesson">
+<h2>16. Object-Oriented Programming (OOP)</h2>
+<p>Object-Oriented Programming organises software around objects that contain data and behaviour.</p>
+
+<h3>Classes and objects</h3>
+<p>A class is a blueprint. An object is an instance created from that class.</p>
+<pre><code>class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def introduce(self):
+        print(f"My name is {self.name}.")
+        print(f"My age is {self.age}.")
+
+student1 = Student("Amina", 18)
+student1.introduce()</code></pre>
+
+<h3>Understanding self and __init__</h3>
+<ul>
+<li><code>self</code> refers to the current object.</li>
+<li><code>__init__()</code> initialises an object when it is created.</li>
+<li>Attributes store information about an object.</li>
+<li>Methods define behaviour belonging to an object.</li>
+</ul>
+
+<h3>Encapsulation</h3>
+<p>Encapsulation groups data and related methods. Python uses naming conventions such as a leading underscore to indicate internal attributes.</p>
+<pre><code>class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self._balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self._balance += amount
+
+    def get_balance(self):
+        return self._balance
+
+account = BankAccount("Amina", 100)
+account.deposit(50)
+print(account.get_balance())</code></pre>
+
+<h3>Inheritance</h3>
+<p>Inheritance lets one class reuse and extend another class.</p>
+<pre><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        print("Hello!")
+
+class Student(Person):
+    def study(self):
+        print(self.name, "is studying.")
+
+student = Student("John")
+student.speak()
+student.study()</code></pre>
+
+<h3>Polymorphism</h3>
+<p>Polymorphism allows different objects to respond to the same method name in their own ways.</p>
+<pre><code>class Dog:
+    def sound(self):
+        print("Bark")
+
+class Cat:
+    def sound(self):
+        print("Meow")
+
+for animal in [Dog(), Cat()]:
+    animal.sound()</code></pre>
+
+<h3>Composition</h3>
+<p>Composition builds complex objects by combining other objects.</p>
+<pre><code>class Engine:
+    def start(self):
+        print("Engine started")
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def start(self):
+        self.engine.start()
+
+car = Car()
+car.start()</code></pre>
+</section>
+
+<section class="lesson">
+<h2>17. Modules, Packages and Virtual Environments</h2>
+<h3>What is a module?</h3>
+<p>A module is a Python file that contains reusable code, such as functions, classes or variables.</p>
+
+<h3>Importing built-in modules</h3>
+<pre><code>import math
+
+print(math.sqrt(25))
+print(math.pi)</code></pre>
+
+<h3>Importing selected functions</h3>
+<pre><code>from random import randint
+
+number = randint(1, 10)
+print(number)</code></pre>
+
+<h3>Creating your own module</h3>
+<p>Create a file called <code>calculator.py</code>:</p>
+<pre><code>def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b</code></pre>
+<p>In another file in the same directory:</p>
+<pre><code>import calculator
+
+print(calculator.add(10, 5))
+print(calculator.multiply(10, 5))</code></pre>
+
+<h3>Packages</h3>
+<p>A package organises related modules into a directory. Python packages commonly include an <code>__init__.py</code> file.</p>
+
+<h3>Installing a package</h3>
+<pre><code>python3 -m pip install requests</code></pre>
+
+<h3>Virtual environments</h3>
+<p>A virtual environment keeps a project's installed packages separate from other Python projects.</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install requests</code></pre>
+<p>To leave the environment:</p>
+<pre><code>deactivate</code></pre>
+
+<div class="note">For Kali Linux, use virtual environments for project-specific packages instead of changing system-managed Python packages.</div>
+</section>
+
+<section class="lesson">
+<h2>18. JSON, SQLite and Database Fundamentals</h2>
+<h3>What is JSON?</h3>
+<p>JSON stands for JavaScript Object Notation. It is a text format commonly used to exchange structured data between applications.</p>
+
+<h3>Working with JSON</h3>
+<pre><code>import json
+
+student = {
+    "name": "Amina",
+    "course": "Python",
+    "marks": 90
+}
+
+json_text = json.dumps(student, indent=4)
+print(json_text)
+
+restored = json.loads(json_text)
+print(restored["name"])</code></pre>
+
+<h3>Saving JSON to a file</h3>
+<pre><code>import json
+
+student = {"name": "John", "marks": 85}
+
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(student, file, indent=4)</code></pre>
+
+<h3>What is a database?</h3>
+<p>A database stores information in an organised way so that applications can create, retrieve, update and delete records.</p>
+
+<h3>SQLite</h3>
+<p>SQLite is a lightweight relational database. Python includes the <code>sqlite3</code> module.</p>
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("school.db")
+cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    marks INTEGER
+)
+""")
+
+cursor.execute(
+    "INSERT INTO students (name, marks) VALUES (?, ?)",
+    ("Amina", 90)
+)
+
+connection.commit()
+
+cursor.execute("SELECT id, name, marks FROM students")
+students = cursor.fetchall()
+
+for student in students:
+    print(student)
+
+connection.close()</code></pre>
+
+<h3>Important database concepts</h3>
+<ul>
+<li><strong>Table:</strong> A collection of related records.</li>
+<li><strong>Row:</strong> One record in a table.</li>
+<li><strong>Column:</strong> A particular field of information.</li>
+<li><strong>Primary key:</strong> A field that uniquely identifies a record.</li>
+<li><strong>Query:</strong> An instruction sent to a database.</li>
+</ul>
+<div class="note warning">Use parameterised SQL queries with placeholders such as <code>?</code>. Do not build SQL commands by joining untrusted user input into query strings.</div>
+</section>
+
+<section class="lesson">
+<h2>Practical Project 1: Student Marks Calculator</h2>
+<p>Build a program that accepts a student's name and marks, calculates the average, and displays a result.</p>
+<pre><code>name = input("Student name: ")
+
+subjects = ["Physics", "Chemistry", "Mathematics"]
+marks = []
+
+for subject in subjects:
+    score = float(input(f"Enter {subject} marks: "))
+    marks.append(score)
+
+average = sum(marks) / len(marks)
+
+print("\nSTUDENT REPORT")
+print("Name:", name)
+print("Average:", round(average, 2))
+
+if average >= 80:
+    print("Grade: A")
+elif average >= 70:
+    print("Grade: B")
+elif average >= 60:
+    print("Grade: C")
+elif average >= 50:
+    print("Grade: D")
+else:
+    print("Grade: F")</code></pre>
+<h3>What you should learn</h3>
+<ul>
+<li>Collecting user input.</li>
+<li>Converting text to numbers.</li>
+<li>Using lists and loops.</li>
+<li>Calculating an average.</li>
+<li>Using conditional statements.</li>
+</ul>
+</section>
+
+<section class="lesson">
+<h2>Practical Project 2: Simple Calculator</h2>
+<pre><code>def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "Cannot divide by zero"
+    return a / b
+
+first = float(input("First number: "))
+operator = input("Choose +, -, * or /: ")
+second = float(input("Second number: "))
+
+if operator == "+":
+    result = add(first, second)
+elif operator == "-":
+    result = subtract(first, second)
+elif operator == "*":
+    result = multiply(first, second)
+elif operator == "/":
+    result = divide(first, second)
+else:
+    result = "Unknown operator"
+
+print("Result:", result)</code></pre>
+</section>
+
+<section class="lesson">
+<h2>Practical Project 3: Student Records Manager</h2>
+<p>Create a simple command-line application that stores student records in a JSON file.</p>
+<pre><code>import json
+from pathlib import Path
+
+FILE = Path("students.json")
+
+def load_students():
+    if FILE.exists():
+        with FILE.open("r", encoding="utf-8") as file:
+            return json.load(file)
+    return []
+
+def save_students(students):
+    with FILE.open("w", encoding="utf-8") as file:
+        json.dump(students, file, indent=4)
+
+students = load_students()
+
+while True:
+    print("\nSTUDENT RECORDS")
+    print("1. Add student")
+    print("2. View students")
+    print("3. Exit")
+
+    choice = input("Choose: ")
+
+    if choice == "1":
+        name = input("Name: ")
+        course = input("Course: ")
+        students.append({"name": name, "course": course})
+        save_students(students)
+        print("Student saved.")
+
+    elif choice == "2":
+        for student in students:
+            print(student["name"], "-", student["course"])
+
+    elif choice == "3":
+        break
+
+    else:
+        print("Invalid choice.")</code></pre>
+<p>This project introduces persistent storage, functions, lists, dictionaries, loops and JSON.</p>
+</section>
+
+<section class="lesson">
+<h2>Python Practice Questions</h2>
+<h3>Part A: Multiple Choice</h3>
+<ol>
+<li>Which function displays output in Python?
+  <ul><li>A. input()</li><li>B. print()</li><li>C. read()</li><li>D. display()</li></ul>
+</li>
+<li>Which data type stores True or False?</li>
+<li>Which symbol begins a single-line comment?</li>
+<li>What does <code>len()</code> return?</li>
+<li>Which keyword defines a function?</li>
+<li>Which collection stores unique values?</li>
+<li>Which statement handles an exception?</li>
+<li>Which module provides SQLite support?</li>
+<li>Which loop repeats while a condition is true?</li>
+<li>Which keyword creates a class?</li>
+</ol>
+
+<h3>Part B: Short Answer</h3>
+<ol>
+<li>Define Python programming.</li>
+<li>Explain the difference between a variable and a data type.</li>
+<li>Differentiate between a list and a tuple.</li>
+<li>Explain the purpose of a function.</li>
+<li>What is object-oriented programming?</li>
+<li>Explain the purpose of exception handling.</li>
+<li>What is a Python module?</li>
+<li>Explain the difference between JSON and SQLite.</li>
+</ol>
+
+<h3>Part C: Practical Programming</h3>
+<ol>
+<li>Write a program that adds three numbers.</li>
+<li>Write a program that determines whether a number is even or odd.</li>
+<li>Create a function that calculates the area of a rectangle.</li>
+<li>Write a loop that displays numbers from 1 to 100.</li>
+<li>Create a list of five subjects and display each subject.</li>
+<li>Create a dictionary containing a student's name, age and course.</li>
+<li>Write a program that saves information to a text file.</li>
+<li>Create a class called <code>Teacher</code> with two attributes and one method.</li>
+</ol>
+</section>
+
+<section class="lesson">
+<h2>Final Python Course Challenge</h2>
+<p>Build a complete command-line School Management System.</p>
+<h3>Required features</h3>
+<ul>
+<li>Add student records.</li>
+<li>View all registered students.</li>
+<li>Search for a student by name.</li>
+<li>Record student marks.</li>
+<li>Calculate student averages.</li>
+<li>Display grades.</li>
+<li>Save records to a database or JSON file.</li>
+<li>Handle invalid inputs without crashing.</li>
+<li>Organise the program using functions and classes.</li>
+</ul>
+<h3>Assessment criteria</h3>
+<table>
+<tr><th>Area</th><th>Marks</th></tr>
+<tr><td>Correct program structure</td><td>20</td></tr>
+<tr><td>Variables, data types and logic</td><td>15</td></tr>
+<tr><td>Functions and classes</td><td>20</td></tr>
+<tr><td>Data storage</td><td>20</td></tr>
+<tr><td>Error handling</td><td>15</td></tr>
+<tr><td>Testing and explanation</td><td>10</td></tr>
+<tr><th>Total</th><th>100</th></tr>
+</table>
+</section>
+
+<section class="lesson">
+<h2>Python Learning Roadmap</h2>
+<pre><code>PYTHON PROGRAMMING
+        |
+        v
+  FUNDAMENTALS
+  - Syntax
+  - Variables
+  - Data types
+  - Operators
+        |
+        v
+  PROGRAM CONTROL
+  - Conditions
+  - Loops
+  - Functions
+        |
+        v
+  DATA STRUCTURES
+  - Lists
+  - Tuples
+  - Sets
+  - Dictionaries
+        |
+        v
+  ADVANCED CONCEPTS
+  - Files
+  - Exceptions
+  - OOP
+  - Modules
+        |
+        v
+  APPLICATION DEVELOPMENT
+  - JSON
+  - SQLite
+  - Projects</code></pre>
+</section>
+
+<div class="lesson">
+<h2>Course Completion</h2>
+<p>Mark each lesson as completed as you study it. Your progress is saved in this browser.</p>
+<button onclick="resetProgress()">Reset Python Progress</button>
+</div>
+
+</main>
+
+<footer>
+  JAICHA TECH — Learn. Build. Innovate.
+</footer>
+
+<script>
+const totalLessons = 18;
+const storageKey = "jaichaPythonCompleted";
+
+function getCompleted() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function updateProgress() {
+  const completed = getCompleted();
+  const percent = (completed.length / totalLessons) * 100;
+  document.getElementById("bar").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    completed.length + " of " + totalLessons + " lessons completed";
+}
+
+function resetProgress() {
+  if (confirm("Reset your Python course progress?")) {
+    localStorage.removeItem(storageKey);
+    updateProgress();
+  }
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>

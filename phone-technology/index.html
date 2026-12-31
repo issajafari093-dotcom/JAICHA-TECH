@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | Mobile Technology</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f2bd50;--text:#edf3fa;--muted:#aab8c9;--line:#294057;--green:#49d6a0;--blue:#65b8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.75}
+header{background:linear-gradient(130deg,#101f32,#1c3654);padding:38px 20px;border-bottom:2px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:29px}
+header p{color:var(--muted)}
+.container{max-width:1100px;margin:auto;padding:20px}
+nav{background:var(--panel);padding:14px;border-radius:12px;margin:20px 0}
+nav a{color:var(--gold);text-decoration:none;margin:5px 12px 5px 0;display:inline-block}
+section{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px;margin:22px 0;scroll-margin-top:15px}
+h2{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:9px}
+h3{color:var(--blue);margin-top:23px}
+p,li{color:#d4deea}
+pre{background:#050b13;padding:16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);color:#a9e5c9;white-space:pre-wrap}
+code{color:#a9e5c9}
+.diagram{background:#091626;border:1px solid var(--line);border-radius:12px;padding:15px;margin:18px 0;text-align:center;overflow:hidden}
+.diagram svg{width:100%;max-width:680px;height:auto}
+.diagram figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.note{background:#182b40;border-left:4px solid var(--gold);padding:12px 15px;margin:17px 0;border-radius:5px}
+.warning{background:#30251a;border-left:4px solid #f2a64b;padding:12px 15px;margin:17px 0;border-radius:5px}
+.exercise{background:#102b2a;border-left:4px solid var(--green);padding:12px 15px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:#162a40;padding:15px;border-radius:10px;border:1px solid var(--line)}
+.tile strong{color:var(--gold)}
+.boxes{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.node{background:#193b5a;border:1px solid #4381b2;padding:12px;border-radius:9px;min-width:110px;text-align:center;color:white}
+.arrow{color:var(--gold);font-size:24px}
+.progress{height:12px;background:#263b52;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:.3s}
+.lesson{border-bottom:1px solid var(--line);padding:10px 0}
+.lesson label{cursor:pointer}
+button{background:var(--gold);color:#101820;border:0;padding:10px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:600px){header h1{font-size:23px}section{padding:16px}.container{padding:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<h1>JAICHA TECH — MOBILE TECHNOLOGY</h1>
+<p>Learn. Build. Innovate.</p>
+<p>Complete Android, smartphone hardware, software and mobile troubleshooting course.</p>
+</div>
+</header>
+
+<main class="container">
+
+<nav>
+<a href="../index.html">Home</a>
+<a href="../courses/index.html">Programming Courses</a>
+<a href="../student/dashboard.html">Student Dashboard</a>
+<a href="../examinations/index.html">Examinations</a>
+</nav>
+
+<section>
+<h2>Course Introduction</h2>
+<p>Mobile technology involves smartphones, tablets, mobile operating systems, communication technologies, applications, hardware and mobile software development.</p>
+<p>This course focuses mainly on Android devices while introducing general smartphone concepts.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 650 300" role="img" aria-label="Illustration of a smartphone">
+<rect x="235" y="10" width="180" height="275" rx="25" fill="#293e56" stroke="#65b8ff" stroke-width="4"/>
+<rect x="248" y="35" width="154" height="218" rx="8" fill="#102b48"/>
+<rect x="275" y="52" width="100" height="65" rx="8" fill="#24577e"/>
+<circle cx="325" cy="155" r="24" fill="#65b8ff" opacity=".8"/>
+<rect x="270" y="195" width="110" height="8" rx="4" fill="#aab8c9"/>
+<rect x="270" y="213" width="80" height="8" rx="4" fill="#aab8c9"/>
+<circle cx="325" cy="268" r="7" fill="#aab8c9"/>
+<text x="325" y="290" fill="#f2bd50" text-anchor="middle" font-size="12">SMARTPHONE</text>
+</svg>
+<figcaption>Illustration: a simplified modern smartphone.</figcaption>
+</figure>
+
+<h3>What you will learn</h3>
+<ul>
+<li>Smartphone components and their functions.</li>
+<li>Android architecture and operating system concepts.</li>
+<li>Android settings and application management.</li>
+<li>Storage, memory and file management.</li>
+<li>USB connections and data transfer.</li>
+<li>Developer options and USB debugging.</li>
+<li>ADB and Fastboot fundamentals.</li>
+<li>Mobile networking and connectivity.</li>
+<li>Updates, recovery and device maintenance.</li>
+<li>Mobile security and troubleshooting.</li>
+<li>Introduction to Android application development.</li>
+</ul>
+</section>
+
+<section>
+<h2>Course Progress</h2>
+<p>Completed lessons: <strong id="count">0</strong> / 20</p>
+<div class="progress"><div id="bar"></div></div>
+</section>
+
+<section>
+<h2>Lesson 1: Introduction to Mobile Technology</h2>
+<p>A smartphone is a portable computing device that combines communication, computing, sensors, cameras, storage and application software.</p>
+<h3>Major smartphone functions</h3>
+<div class="grid">
+<div class="tile"><strong>Communication</strong><p>Voice calls, messaging and internet access.</p></div>
+<div class="tile"><strong>Computing</strong><p>Runs applications and processes information.</p></div>
+<div class="tile"><strong>Photography</strong><p>Captures images and videos using cameras.</p></div>
+<div class="tile"><strong>Navigation</strong><p>Uses location technologies such as GPS.</p></div>
+<div class="tile"><strong>Entertainment</strong><p>Plays music, games and videos.</p></div>
+<div class="tile"><strong>Productivity</strong><p>Supports documents, education and work.</p></div>
+</div>
+<h3>Mobile device categories</h3>
+<ul>
+<li>Smartphones.</li>
+<li>Tablets.</li>
+<li>Smartwatches.</li>
+<li>Mobile hotspots.</li>
+<li>Rugged handheld computers.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 2: Smartphone Hardware Components</h2>
+<p>Hardware means the physical parts of a smartphone.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 650 390" role="img" aria-label="Smartphone internal hardware components">
+<rect x="220" y="12" width="210" height="350" rx="25" fill="#253c56" stroke="#65b8ff" stroke-width="3"/>
+<rect x="238" y="30" width="174" height="315" rx="12" fill="#10253d"/>
+<rect x="260" y="55" width="130" height="58" rx="7" fill="#245c84"/>
+<text x="325" y="89" fill="white" text-anchor="middle" font-size="14">MAINBOARD</text>
+<rect x="275" y="128" width="100" height="45" rx="6" fill="#34765f"/>
+<text x="325" y="155" fill="white" text-anchor="middle" font-size="13">BATTERY</text>
+<rect x="267" y="190" width="116" height="34" rx="5" fill="#9b7544"/>
+<text x="325" y="212" fill="white" text-anchor="middle" font-size="12">CAMERA</text>
+<rect x="275" y="240" width="100" height="35" rx="5" fill="#435d78"/>
+<text x="325" y="262" fill="white" text-anchor="middle" font-size="12">SPEAKER</text>
+<rect x="280" y="290" width="90" height="22" rx="5" fill="#477b99"/>
+<text x="325" y="305" fill="white" text-anchor="middle" font-size="10">USB AREA</text>
+<path d="M220 82 H110 M430 145 H535 M220 205 H110 M430 260 H535" stroke="#f2bd50" stroke-width="2"/>
+<text x="105" y="72" fill="#f2bd50" text-anchor="end" font-size="13">Mainboard</text>
+<text x="540" y="135" fill="#f2bd50" font-size="13">Battery</text>
+<text x="105" y="195" fill="#f2bd50" text-anchor="end" font-size="13">Camera</text>
+<text x="540" y="250" fill="#f2bd50" font-size="13">Speaker</text>
+<text x="325" y="385" fill="#aab8c9" text-anchor="middle" font-size="12">Conceptual illustration — component positions vary by model.</text>
+</svg>
+<figcaption>Illustration of common internal smartphone components.</figcaption>
+</figure>
+
+<h3>Important components</h3>
+<ul>
+<li><b>Processor (SoC):</b> Executes instructions and coordinates computing tasks.</li>
+<li><b>RAM:</b> Temporary working memory used by active applications.</li>
+<li><b>Internal storage:</b> Stores the operating system, applications and personal files.</li>
+<li><b>Battery:</b> Supplies electrical energy.</li>
+<li><b>Display:</b> Shows images and provides visual interaction.</li>
+<li><b>Touch digitizer:</b> Detects finger and stylus input.</li>
+<li><b>Camera module:</b> Captures images and videos.</li>
+<li><b>Motherboard/mainboard:</b> Connects major electronic components.</li>
+<li><b>USB port:</b> Supports charging and data communication.</li>
+<li><b>Speakers and microphones:</b> Handle sound output and input.</li>
+<li><b>Antennas:</b> Support cellular, Wi-Fi, Bluetooth and other radio communication.</li>
+<li><b>Sensors:</b> Detect motion, light, proximity and other environmental information.</li>
+</ul>
+<h3>RAM versus internal storage</h3>
+<div class="grid">
+<div class="tile"><strong>RAM</strong><p>Temporary memory. Active applications use it while running.</p></div>
+<div class="tile"><strong>Internal storage</strong><p>Long-term storage for applications, documents, photographs and system files.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Lesson 3: Android Operating System</h2>
+<p>Android is a mobile operating system built around the Linux kernel and an application framework.</p>
+<h3>What Android does</h3>
+<ul>
+<li>Manages device hardware.</li>
+<li>Runs mobile applications.</li>
+<li>Controls application permissions.</li>
+<li>Manages memory and storage.</li>
+<li>Handles network communication.</li>
+<li>Provides user interfaces and system services.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 650 390" role="img" aria-label="Android architecture layers">
+<rect x="95" y="12" width="460" height="55" rx="8" fill="#24577e"/>
+<text x="325" y="45" fill="white" text-anchor="middle">Applications</text>
+<rect x="95" y="78" width="460" height="55" rx="8" fill="#286a65"/>
+<text x="325" y="111" fill="white" text-anchor="middle">Application Framework</text>
+<rect x="95" y="144" width="460" height="55" rx="8" fill="#765b39"/>
+<text x="325" y="177" fill="white" text-anchor="middle">Android Runtime and Native Libraries</text>
+<rect x="95" y="210" width="460" height="55" rx="8" fill="#534f83"/>
+<text x="325" y="243" fill="white" text-anchor="middle">Hardware Abstraction Layer</text>
+<rect x="95" y="276" width="460" height="55" rx="8" fill="#355a79"/>
+<text x="325" y="309" fill="white" text-anchor="middle">Linux Kernel</text>
+<text x="325" y="365" fill="#aab8c9" text-anchor="middle">Simplified Android software architecture</text>
+</svg>
+<figcaption>Android software layers, simplified for learning.</figcaption>
+</figure>
+<h3>Android architecture layers</h3>
+<ol>
+<li><b>Applications:</b> User-facing apps such as browsers, messaging and cameras.</li>
+<li><b>Application framework:</b> APIs and services used by applications.</li>
+<li><b>Android Runtime:</b> Executes Android application code.</li>
+<li><b>Native libraries:</b> Provide lower-level functions such as graphics and media support.</li>
+<li><b>Hardware Abstraction Layer:</b> Standard interfaces between Android services and hardware implementations.</li>
+<li><b>Linux kernel:</b> Manages processes, memory, drivers and other low-level operations.</li>
+</ol>
+</section>
+
+<section>
+<h2>Lesson 4: Android Versions and Device Manufacturers</h2>
+<p>Android versions introduce changes to security, application compatibility, privacy and system features.</p>
+<h3>Version identification</h3>
+<ol>
+<li>Open Settings.</li>
+<li>Choose About phone.</li>
+<li>Find Android version.</li>
+<li>Review the security update information.</li>
+</ol>
+<h3>Android device manufacturers</h3>
+<ul>
+<li>Google Pixel.</li>
+<li>Samsung Galaxy.</li>
+<li>Xiaomi and Redmi.</li>
+<li>OPPO.</li>
+<li>TECNO.</li>
+<li>Infinix.</li>
+<li>Motorola.</li>
+<li>OnePlus.</li>
+</ul>
+<h3>Why software differs</h3>
+<p>Manufacturers may customize the Android interface, add system applications and provide different update schedules.</p>
+<div class="note">A manufacturer's software support policy varies by model and region. Always verify update eligibility using the official support information for the exact device.</div>
+</section>
+
+<section>
+<h2>Lesson 5: Android Settings and Device Configuration</h2>
+<p>Android Settings is the central area for controlling device behaviour.</p>
+<h3>Common settings</h3>
+<div class="grid">
+<div class="tile"><strong>Network & Internet</strong><p>Wi-Fi, mobile data, hotspot and VPN.</p></div>
+<div class="tile"><strong>Connected devices</strong><p>Bluetooth and USB connections.</p></div>
+<div class="tile"><strong>Display</strong><p>Brightness, screen timeout and display options.</p></div>
+<div class="tile"><strong>Sound</strong><p>Volume, ringtone and vibration.</p></div>
+<div class="tile"><strong>Battery</strong><p>Battery use and power management.</p></div>
+<div class="tile"><strong>Storage</strong><p>Space used by applications and files.</p></div>
+<div class="tile"><strong>Security</strong><p>Screen lock and device protection.</p></div>
+<div class="tile"><strong>System</strong><p>Languages, gestures and system updates.</p></div>
+</div>
+<h3>Changing settings safely</h3>
+<p>Before changing an unfamiliar option, read its description and understand what it controls. Menu names vary between manufacturers.</p>
+</section>
+
+<section>
+<h2>Lesson 6: Android Applications and Permissions</h2>
+<p>An application is software designed to perform a task on a mobile device.</p>
+<h3>Application categories</h3>
+<ul>
+<li>Communication applications.</li>
+<li>Education applications.</li>
+<li>Productivity applications.</li>
+<li>Entertainment applications.</li>
+<li>Navigation applications.</li>
+<li>Development applications.</li>
+</ul>
+<h3>Android permissions</h3>
+<p>Permissions control access to sensitive device features and data.</p>
+<ul>
+<li>Camera: access to the camera.</li>
+<li>Microphone: access to audio input.</li>
+<li>Location: access to location information.</li>
+<li>Contacts: access to saved contacts.</li>
+<li>Photos and videos: access to selected media.</li>
+<li>Notifications: permission to display notifications.</li>
+</ul>
+<h3>Review permissions</h3>
+<ol>
+<li>Open Settings.</li>
+<li>Open Privacy or Security and privacy.</li>
+<li>Select Permission manager.</li>
+<li>Choose a permission category.</li>
+<li>Review which applications have access.</li>
+</ol>
+<div class="note">Grant only permissions that are necessary for an application's intended function.</div>
+</section>
+
+<section>
+<h2>Lesson 7: Mobile Storage and File Management</h2>
+<p>Android devices use internal storage and, on supported models, removable storage.</p>
+<h3>Common storage categories</h3>
+<ul>
+<li>Applications and application data.</li>
+<li>Photographs and videos.</li>
+<li>Downloads and documents.</li>
+<li>Music and audio.</li>
+<li>System files and updates.</li>
+<li>Cached data.</li>
+</ul>
+<h3>Common Android folders</h3>
+<pre>Internal storage/
+├── DCIM/
+├── Pictures/
+├── Movies/
+├── Music/
+├── Download/
+└── Documents/</pre>
+<h3>File management practices</h3>
+<ul>
+<li>Organize documents into folders.</li>
+<li>Back up important photographs.</li>
+<li>Review large downloads.</li>
+<li>Remove duplicate personal files carefully.</li>
+<li>Use trusted file-management applications.</li>
+</ul>
+<h3>Storage versus memory</h3>
+<p>Storage retains data even when the phone is switched off. RAM is working memory used while applications run.</p>
+</section>
+
+<section>
+<h2>Lesson 8: Mobile Connectivity and Communication</h2>
+<p>Smartphones use several technologies to communicate with networks and nearby devices.</p>
+<div class="grid">
+<div class="tile"><strong>Cellular</strong><p>Connects to mobile operator networks.</p></div>
+<div class="tile"><strong>Wi-Fi</strong><p>Connects to wireless local networks.</p></div>
+<div class="tile"><strong>Bluetooth</strong><p>Connects nearby accessories and devices.</p></div>
+<div class="tile"><strong>NFC</strong><p>Supports short-range communication.</p></div>
+<div class="tile"><strong>GPS/GNSS</strong><p>Supports satellite-based positioning.</p></div>
+<div class="tile"><strong>USB</strong><p>Supports wired communication and charging.</p></div>
+</div>
+<h3>Mobile network generations</h3>
+<ul>
+<li>2G: introduced digital mobile voice and messaging capabilities.</li>
+<li>3G: expanded mobile data services.</li>
+<li>4G/LTE: improved broadband mobile connectivity.</li>
+<li>5G: provides newer mobile network capabilities.</li>
+</ul>
+<h3>Understanding a SIM card</h3>
+<p>A SIM or eSIM allows a mobile device to identify and authenticate with a supported mobile operator network.</p>
+<h3>Basic connectivity troubleshooting</h3>
+<ol>
+<li>Check Airplane mode.</li>
+<li>Check whether the correct SIM is enabled.</li>
+<li>Check mobile data and Wi-Fi settings.</li>
+<li>Review network coverage.</li>
+<li>Restart the device if appropriate.</li>
+<li>Contact the mobile operator if the problem continues.</li>
+</ol>
+</section>
+
+<section>
+<h2>Lesson 9: USB Connections and Data Transfer</h2>
+<p>USB is a standard connection used for charging, communication and data transfer between supported devices.</p>
+<figure class="diagram">
+<svg viewBox="0 0 650 270" role="img" aria-label="Phone USB connection to computer">
+<rect x="45" y="40" width="135" height="185" rx="20" fill="#263e59" stroke="#65b8ff" stroke-width="3"/>
+<rect x="58" y="58" width="109" height="142" rx="8" fill="#102b48"/>
+<text x="112" y="135" fill="white" font-size="16" text-anchor="middle">PHONE</text>
+<rect x="480" y="65" width="130" height="115" rx="8" fill="#294c6b" stroke="#65b8ff" stroke-width="3"/>
+<rect x="493" y="78" width="104" height="82" fill="#102b48"/>
+<path d="M545 180 V207 H585" stroke="#aab8c9" stroke-width="8" fill="none"/>
+<path d="M180 130 H480" stroke="#f2bd50" stroke-width="5"/>
+<rect x="270" y="115" width="95" height="30" rx="6" fill="#8b7547"/>
+<text x="317" y="135" fill="white" text-anchor="middle" font-size="12">USB CABLE</text>
+<text x="112" y="250" fill="#f2bd50" text-anchor="middle">Android</text>
+<text x="545" y="250" fill="#f2bd50" text-anchor="middle">Computer</text>
+</svg>
+<figcaption>Illustration of a phone connected to a computer using USB.</figcaption>
+</figure>
+<h3>Common USB connection modes</h3>
+<ul>
+<li><b>Charging:</b> Supplies electrical power.</li>
+<li><b>File transfer (MTP):</b> Allows supported files to be transferred.</li>
+<li><b>Photo transfer (PTP):</b> Provides a photo-transfer mode.</li>
+<li><b>USB tethering:</b> Shares a phone's internet connection with another device.</li>
+<li><b>MIDI:</b> Supports communication with compatible music equipment.</li>
+</ul>
+<h3>File transfer procedure</h3>
+<ol>
+<li>Connect the phone to a computer using a suitable USB cable.</li>
+<li>Unlock the phone.</li>
+<li>Open the USB notification or connection preferences.</li>
+<li>Select File Transfer if available.</li>
+<li>Open the phone in the computer's file manager.</li>
+<li>Copy permitted files.</li>
+<li>Eject or safely disconnect when finished.</li>
+</ol>
+<div class="note">Some USB cables support charging only. If data transfer does not work, check the cable, port, device permissions and computer drivers.</div>
+</section>
+
+<section>
+<h2>Lesson 10: Android Developer Options</h2>
+<p>Developer Options is a collection of advanced settings intended mainly for application developers and technical troubleshooting.</p>
+<h3>Common features</h3>
+<ul>
+<li>USB debugging.</li>
+<li>Bug report generation.</li>
+<li>Animation scale controls.</li>
+<li>Running services information.</li>
+<li>Application debugging options.</li>
+<li>Wireless debugging on supported devices.</li>
+</ul>
+<h3>Understanding USB debugging</h3>
+<p>USB debugging enables Android Debug Bridge communication between a development computer and an Android device after the device authorizes the connection.</p>
+<h3>Important security considerations</h3>
+<ul>
+<li>Do not approve debugging requests from unknown computers.</li>
+<li>Disable debugging when it is not needed.</li>
+<li>Review previously authorized computers.</li>
+<li>Keep the device locked when unattended.</li>
+</ul>
+<div class="note">Developer Options are not required for normal phone use. Avoid changing unfamiliar advanced settings.</div>
+</section>
+
+<section>
+<h2>Lesson 11: Android Debug Bridge (ADB)</h2>
+<p>ADB stands for Android Debug Bridge. It is a development tool that allows a computer to communicate with an authorized Android device.</p>
+<h3>ADB architecture</h3>
+<figure class="diagram">
+<div class="boxes">
+<div class="node">Computer<br>ADB Client</div><span class="arrow">↔</span>
+<div class="node">ADB Server</div><span class="arrow">↔</span>
+<div class="node">Android<br>ADB Daemon</div>
+</div>
+<figcaption>Simplified ADB client-server-device communication.</figcaption>
+</figure>
+<h3>ADB components</h3>
+<ul>
+<li><b>Client:</b> The command-line program used by the developer.</li>
+<li><b>Server:</b> Manages communication between the computer and connected devices.</li>
+<li><b>Daemon:</b> A background process on the Android device that communicates with ADB.</li>
+</ul>
+<h3>Install platform tools</h3>
+<p>On a supported computer, install Android SDK Platform Tools from the official Android developer website.</p>
+<h3>Useful diagnostic commands</h3>
+<pre>adb version
+adb help
+adb devices</pre>
+<p>The devices command lists devices that are connected and authorized for debugging.</p>
+<h3>Why might a device not appear?</h3>
+<ul>
+<li>USB debugging is disabled.</li>
+<li>The computer has not been authorized.</li>
+<li>The cable does not support data.</li>
+<li>The USB connection is unstable.</li>
+<li>Required computer drivers are unavailable.</li>
+<li>ADB platform tools are missing or outdated.</li>
+</ul>
+<div class="note">ADB is a legitimate development and maintenance tool. Use it only with devices you own or are authorized to manage. It does not automatically bypass a screen lock or device security.</div>
+</section>
+
+<section>
+<h2>Lesson 12: Fastboot and Android Boot Concepts</h2>
+<p>Fastboot is a protocol used by supported Android devices during bootloader-level maintenance and development.</p>
+<h3>Important Android boot components</h3>
+<ul>
+<li>Boot ROM: initial code built into device hardware.</li>
+<li>Bootloader: prepares the device to start the operating system.</li>
+<li>Kernel: manages core operating system operations.</li>
+<li>Recovery environment: provides maintenance and update functions.</li>
+<li>Android system: the normal operating environment.</li>
+</ul>
+<figure class="diagram">
+<div class="boxes"><div class="node">Power on</div><span class="arrow">→</span><div class="node">Boot ROM</div><span class="arrow">→</span><div class="node">Bootloader</div></div>
+<div class="arrow">↓</div>
+<div class="boxes"><div class="node">Kernel</div><span class="arrow">→</span><div class="node">Android System</div></div>
+<figcaption>Simplified Android startup sequence.</figcaption>
+</figure>
+<h3>Fastboot tool identification</h3>
+<pre>fastboot --version
+fastboot --help</pre>
+<p>These commands display the tool version and its help information.</p>
+<div class="warning">Bootloader unlocking, flashing and partition modification can erase data or make a device unusable. This course covers concepts and safe identification, not bypassing device locks or security protections.</div>
+</section>
+
+<section>
+<h2>Lesson 13: Android Updates and Firmware</h2>
+<p>Updates improve security, compatibility and functionality.</p>
+<h3>Types of updates</h3>
+<ul>
+<li>Android version updates.</li>
+<li>Security patches.</li>
+<li>Google Play system updates.</li>
+<li>Application updates.</li>
+<li>Manufacturer firmware updates.</li>
+</ul>
+<h3>Check for updates</h3>
+<ol>
+<li>Open Settings.</li>
+<li>Open System or Software Update.</li>
+<li>Select Check for updates.</li>
+<li>Read the update information.</li>
+<li>Follow the device manufacturer's instructions.</li>
+</ol>
+<h3>Before an update</h3>
+<ul>
+<li>Back up important files.</li>
+<li>Ensure sufficient storage.</li>
+<li>Use a reliable network connection.</li>
+<li>Ensure adequate battery power.</li>
+<li>Use official updates for the exact model.</li>
+</ul>
+<h3>Firmware versus applications</h3>
+<p>Firmware is low-level software associated with device operation. Applications provide user-facing functions and are installed on top of the operating system.</p>
+</section>
+
+<section>
+<h2>Lesson 14: Mobile Recovery and Reset Concepts</h2>
+<p>Recovery environments provide maintenance options when normal Android operation is unavailable or an update requires special installation steps.</p>
+<h3>Common recovery functions</h3>
+<ul>
+<li>Apply supported updates.</li>
+<li>Restart the device.</li>
+<li>Display diagnostic information.</li>
+<li>Perform a factory reset on supported devices.</li>
+</ul>
+<h3>Factory reset explained</h3>
+<p>A factory reset restores supported device settings to their initial state and normally removes user data from internal storage.</p>
+<h3>Before resetting a device</h3>
+<ul>
+<li>Back up personal data.</li>
+<li>Understand which information will be erased.</li>
+<li>Make sure you know the device's legitimate account credentials.</li>
+<li>Follow the manufacturer's official reset instructions.</li>
+</ul>
+<div class="warning">A factory reset is not a method for bypassing account verification or proving ownership. Device protection may require the previously associated account after a reset.</div>
+</section>
+
+<section>
+<h2>Lesson 15: Mobile Network and APN Fundamentals</h2>
+<p>Mobile devices use network configuration to communicate with mobile operators.</p>
+<h3>What is an APN?</h3>
+<p>APN means Access Point Name. It identifies the network gateway settings used by a mobile device to connect to a carrier's data service.</p>
+<h3>Common mobile network settings</h3>
+<ul>
+<li>Preferred network type.</li>
+<li>Mobile data.</li>
+<li>Data roaming.</li>
+<li>Access Point Name.</li>
+<li>Network operator selection.</li>
+<li>SIM settings.</li>
+</ul>
+<h3>Understanding APN fields</h3>
+<ul>
+<li>Name: a descriptive label.</li>
+<li>APN: operator-provided access point name.</li>
+<li>Username and password: only when required by the operator.</li>
+<li>Authentication type: operator-defined authentication setting.</li>
+<li>APN type: identifies services supported by the APN.</li>
+<li>Protocol: IPv4, IPv6 or another supported configuration.</li>
+</ul>
+<div class="note">Use the exact APN configuration supplied by your mobile operator. Incorrect settings can prevent mobile data from working.</div>
+<h3>Basic mobile-data troubleshooting</h3>
+<ol>
+<li>Check that mobile data is enabled.</li>
+<li>Check the selected SIM.</li>
+<li>Check signal coverage.</li>
+<li>Check whether the mobile plan is active.</li>
+<li>Review the operator's APN settings.</li>
+<li>Contact the carrier if the issue remains.</li>
+</ol>
+</section>
+
+<section>
+<h2>Lesson 16: Mobile Security and Privacy</h2>
+<p>Mobile security protects personal information, accounts, applications and device functions.</p>
+<h3>Important security controls</h3>
+<ul>
+<li>Screen lock.</li>
+<li>Biometric authentication where supported.</li>
+<li>Application permissions.</li>
+<li>Google Play Protect and other built-in security features.</li>
+<li>Operating system updates.</li>
+<li>Account security and multi-factor authentication.</li>
+<li>Encrypted device storage where supported.</li>
+</ul>
+<h3>Common mobile security risks</h3>
+<ul>
+<li>Fake applications.</li>
+<li>Phishing messages.</li>
+<li>Untrusted downloads.</li>
+<li>Weak account passwords.</li>
+<li>Excessive application permissions.</li>
+<li>Unprotected public Wi-Fi use.</li>
+<li>Lost or stolen devices.</li>
+</ul>
+<h3>Security checklist</h3>
+<ol>
+<li>Use a strong screen lock.</li>
+<li>Install applications from trusted sources.</li>
+<li>Review application permissions.</li>
+<li>Keep Android updated.</li>
+<li>Protect Google and other important accounts.</li>
+<li>Back up important information.</li>
+<li>Do not share verification codes.</li>
+</ol>
+</section>
+
+<section>
+<h2>Lesson 17: Battery, Charging and Power Management</h2>
+<p>Smartphones commonly use rechargeable lithium-ion or lithium-polymer battery technology.</p>
+<h3>Battery concepts</h3>
+<ul>
+<li>Capacity: commonly expressed in milliampere-hours (mAh).</li>
+<li>Voltage: electrical potential supplied by the battery.</li>
+<li>Charging power: measured in watts.</li>
+<li>Battery health: an indication of the battery's condition over time.</li>
+<li>Power consumption: energy used by the display, processor, radios and applications.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 650 220" role="img" aria-label="Battery charging illustration">
+<rect x="155" y="60" width="340" height="105" rx="12" fill="#172d44" stroke="#65b8ff" stroke-width="4"/>
+<rect x="495" y="92" width="22" height="42" rx="5" fill="#65b8ff"/>
+<rect x="170" y="75" width="210" height="75" rx="5" fill="#3b9a72"/>
+<path d="M290 85 L265 116 H290 L280 143 L320 104 H295 Z" fill="#f2bd50"/>
+<text x="325" y="195" fill="#aab8c9" text-anchor="middle">Simplified battery illustration</text>
+</svg>
+<figcaption>Illustration of a rechargeable phone battery.</figcaption>
+</figure>
+<h3>Factors affecting battery use</h3>
+<ul>
+<li>Screen brightness and refresh rate.</li>
+<li>Mobile signal strength.</li>
+<li>Background applications.</li>
+<li>Location services.</li>
+<li>Gaming and intensive processing.</li>
+<li>Temperature.</li>
+</ul>
+<h3>Safe battery practices</h3>
+<ul>
+<li>Use a compatible, reputable charger.</li>
+<li>Avoid extreme heat.</li>
+<li>Keep charging ports clean and dry.</li>
+<li>Stop using damaged charging accessories.</li>
+<li>Seek qualified repair if a battery is swollen or damaged.</li>
+</ul>
+<div class="warning">Do not puncture, open, crush or attempt to repair a damaged lithium battery yourself.</div>
+</section>
+
+<section>
+<h2>Lesson 18: Mobile Hardware Troubleshooting</h2>
+<p>Hardware troubleshooting identifies problems in physical components.</p>
+<h3>Common symptoms and possible causes</h3>
+<div class="grid">
+<div class="tile"><strong>No sound</strong><p>Volume settings, audio routing, speaker or software problem.</p></div>
+<div class="tile"><strong>Charging problem</strong><p>Cable, charger, port, battery or charging circuitry.</p></div>
+<div class="tile"><strong>Touchscreen problem</strong><p>Screen protector, display digitizer or software issue.</p></div>
+<div class="tile"><strong>Overheating</strong><p>Heavy workload, environmental heat, battery or hardware issue.</p></div>
+<div class="tile"><strong>Camera problem</strong><p>Permissions, application issue or camera hardware.</p></div>
+<div class="tile"><strong>Network problem</strong><p>Coverage, SIM, settings, antenna or carrier issue.</p></div>
+</div>
+<h3>Structured troubleshooting method</h3>
+<ol>
+<li>Ask what the device was doing when the problem started.</li>
+<li>Identify the exact model.</li>
+<li>Record the symptoms.</li>
+<li>Check settings and software first.</li>
+<li>Look for visible external damage without dismantling the device.</li>
+<li>Use manufacturer diagnostics where available.</li>
+<li>Refer hardware repairs to a qualified technician when necessary.</li>
+</ol>
+</section>
+
+<section>
+<h2>Lesson 19: Android Application Development</h2>
+<p>Android applications can be developed using supported development tools and programming languages.</p>
+<h3>Important development technologies</h3>
+<ul>
+<li>Android Studio: official integrated development environment.</li>
+<li>Kotlin: a major language for modern Android development.</li>
+<li>Java: also used for Android development.</li>
+<li>XML: used in many Android interface and resource definitions.</li>
+<li>Jetpack Compose: modern declarative Android UI toolkit.</li>
+<li>Gradle: build automation system used in Android projects.</li>
+</ul>
+<figure class="diagram">
+<div class="boxes">
+<div class="node">Source Code</div><span class="arrow">→</span>
+<div class="node">Build System</div><span class="arrow">→</span>
+<div class="node">APK / App Bundle</div>
+</div>
+<div class="arrow">↓</div>
+<div class="boxes"><div class="node">Android Device</div></div>
+<figcaption>Simplified Android application development workflow.</figcaption>
+</figure>
+<h3>Typical development stages</h3>
+<ol>
+<li>Plan the application.</li>
+<li>Design the user interface.</li>
+<li>Write application code.</li>
+<li>Build the application.</li>
+<li>Test on an emulator or authorized device.</li>
+<li>Fix errors and improve the application.</li>
+<li>Prepare a release using the appropriate signing process.</li>
+</ol>
+<h3>Example Kotlin code</h3>
+<pre>fun main() {
+    val appName = "JAICHA TECH"
+    println("Welcome to $appName")
+}</pre>
+<p>This is a simple Kotlin console example, not a complete Android application.</p>
+</section>
+
+<section>
+<h2>Lesson 20: Practical Mobile Technology Projects</h2>
+<h3>Project 1: Smartphone Specification Report</h3>
+<p>Choose a phone model and document:</p>
+<ul>
+<li>Manufacturer and model.</li>
+<li>Operating system version.</li>
+<li>Processor family.</li>
+<li>RAM and storage configuration.</li>
+<li>Display technology.</li>
+<li>Battery capacity.</li>
+<li>Camera specifications.</li>
+<li>Connectivity features.</li>
+</ul>
+
+<h3>Project 2: Android Settings Guide</h3>
+<p>Create a guide explaining how to locate and understand:</p>
+<ul>
+<li>Android version.</li>
+<li>Storage information.</li>
+<li>Application permissions.</li>
+<li>Network settings.</li>
+<li>Battery information.</li>
+<li>Software updates.</li>
+</ul>
+
+<h3>Project 3: USB Connection Report</h3>
+<p>Document the differences between charging, file transfer, photo transfer and USB tethering. Use your own authorized devices.</p>
+
+<h3>Project 4: ADB Learning Report</h3>
+<p>Explain the ADB client, server and device daemon. Describe what adb devices is used for and why authorization is important.</p>
+
+<h3>Project 5: Mobile Troubleshooting Handbook</h3>
+<p>Prepare a report covering five common smartphone problems, possible causes, safe diagnostic steps and when professional repair is necessary.</p>
+
+<h3>Project 6: Android App Design</h3>
+<p>Design a simple student-notes application. Include a home screen, notes list, note editor and a basic navigation diagram.</p>
+</section>
+
+<section>
+<h2>Mobile Technology Examination Practice</h2>
+<div class="exercise">
+<b>1. Multiple choice:</b> Which component executes instructions in a smartphone?
+<p>A. Speaker<br>B. Processor<br>C. Camera lens<br>D. SIM tray</p>
+</div>
+<div class="exercise">
+<b>2. True or false:</b> RAM and internal storage perform exactly the same function.
+</div>
+<div class="exercise">
+<b>3. Multiple choice:</b> What does ADB stand for?
+<p>A. Android Data Backup<br>B. Android Debug Bridge<br>C. Automatic Device Boot<br>D. Application Data Browser</p>
+</div>
+<div class="exercise">
+<b>4. Short answer:</b> Explain the purpose of Android permissions.
+</div>
+<div class="exercise">
+<b>5. Practical:</b> Locate the Android version on a phone and record it.
+</div>
+<div class="exercise">
+<b>6. Multiple choice:</b> Which USB mode is commonly used for transferring files?
+<p>A. MTP<br>B. Airplane mode<br>C. Bluetooth mode<br>D. Silent mode</p>
+</div>
+<div class="exercise">
+<b>7. True or false:</b> ADB devices can display connected devices that are authorized for debugging.
+</div>
+<div class="exercise">
+<b>8. Short answer:</b> Explain two differences between ADB and Fastboot.
+</div>
+<div class="exercise">
+<b>9. Practical:</b> Prepare a smartphone specification report.
+</div>
+<div class="exercise">
+<b>10. Short answer:</b> Explain why backing up data is important before a factory reset.
+</div>
+<div class="exercise">
+<b>11. Multiple choice:</b> What does APN mean?
+<p>A. Android Phone Network<br>B. Access Point Name<br>C. Application Permission Number<br>D. Automatic Phone Navigation</p>
+</div>
+<div class="exercise">
+<b>12. Practical:</b> Write a safe troubleshooting checklist for a phone that cannot connect to Wi-Fi.
+</div>
+</section>
+
+<section>
+<h2>Lesson Completion Checklist</h2>
+<p>Tick each lesson after studying the notes and completing its practical work.</p>
+<div id="checklist"></div>
+<button onclick="resetProgress()">Reset Course Progress</button>
+</section>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>Mobile Technology Complete Course</p>
+</footer>
+
+</main>
+
+<script>
+const lessons = [
+"Introduction to Mobile Technology",
+"Smartphone Hardware Components",
+"Android Operating System",
+"Android Versions and Device Manufacturers",
+"Android Settings and Device Configuration",
+"Android Applications and Permissions",
+"Mobile Storage and File Management",
+"Mobile Connectivity and Communication",
+"USB Connections and Data Transfer",
+"Android Developer Options",
+"Android Debug Bridge (ADB)",
+"Fastboot and Android Boot Concepts",
+"Android Updates and Firmware",
+"Mobile Recovery and Reset Concepts",
+"Mobile Network and APN Fundamentals",
+"Mobile Security and Privacy",
+"Battery, Charging and Power Management",
+"Mobile Hardware Troubleshooting",
+"Android Application Development",
+"Practical Mobile Technology Projects"
+];
+
+const key = "jaichaMobileTechnologyCompleted";
+let completed = JSON.parse(localStorage.getItem(key) || "[]");
+
+function render() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const div = document.createElement("div");
+        div.className = "lesson";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+
+            localStorage.setItem(key, JSON.stringify(completed));
+            updateProgress();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(
+            " " + (index + 1) + ". " + lesson
+        ));
+
+        div.appendChild(label);
+        container.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    document.getElementById("count").textContent = completed.length;
+    document.getElementById("bar").style.width =
+        (completed.length / lessons.length * 100) + "%";
+}
+
+function resetProgress() {
+    if (confirm("Reset all Mobile Technology course progress?")) {
+        completed = [];
+        localStorage.removeItem(key);
+        render();
+    }
+}
+
+render();
+</script>
+
+</body>
+</html>

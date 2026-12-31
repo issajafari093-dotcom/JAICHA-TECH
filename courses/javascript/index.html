@@ -1,0 +1,1583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Complete Course | JAICHA TECH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#e8eef5;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#10243a;padding:22px;text-align:center;border-bottom:2px solid #e5b83e}
+header h1,h2,h3{color:#e5b83e}
+header h1{margin:0}
+nav{background:#132b43;padding:12px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:#e5b83e;text-decoration:none;margin:8px;display:inline-block}
+.container{max-width:1050px;margin:auto;padding:20px}
+section{background:#10243a;border:1px solid #29435e;border-radius:10px;padding:23px;margin:22px 0}
+h2{border-bottom:1px solid #40566d;padding-bottom:8px}
+pre{background:#050d18;color:#d6e6f5;padding:17px;border-radius:7px;overflow-x:auto;border-left:3px solid #e5b83e}
+code{color:#f2cb67}
+.note{background:#172f49;padding:14px;border-left:4px solid #e5b83e;margin:15px 0}
+.exercise{background:#173c37;padding:15px;border-left:4px solid #43bd91;margin-top:15px}
+button{background:#e5b83e;color:#081321;padding:11px;border:0;border-radius:5px;cursor:pointer;margin:5px;font-weight:bold}
+.progress{height:9px;background:#293e54;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:#e5b83e}
+footer{text-align:center;padding:25px;color:#aab8c7}
+.small{color:#b6c5d5;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>JAICHA TECH</h1>
+<p>JAVASCRIPT COMPLETE COURSE</p>
+<p>Learn. Build. Innovate.</p>
+</header>
+
+<nav>
+<a href="../../index.html">Home</a>
+<a href="../index.html">All Courses</a>
+<a href="../../student/dashboard.html">Student Dashboard</a>
+<a href="../../examinations/index.html">Examinations</a>
+</nav>
+
+<div class="container">
+
+<section>
+<h2>Welcome to JavaScript Academy</h2>
+<p>JavaScript is a programming language used to create interactive websites and applications. It can run in web browsers and in environments such as Node.js.</p>
+
+<h3>Course objectives</h3>
+<ul>
+<li>Understand JavaScript and its role in web development.</li>
+<li>Set up a JavaScript development environment.</li>
+<li>Understand variables, data types and operators.</li>
+<li>Use conditions and loops.</li>
+<li>Write reusable functions.</li>
+<li>Work with arrays, objects and strings.</li>
+<li>Manipulate HTML using the DOM.</li>
+<li>Handle user events.</li>
+<li>Understand modern JavaScript features.</li>
+<li>Work with asynchronous code, APIs and JSON.</li>
+<li>Build practical JavaScript projects.</li>
+</ul>
+
+<h3>Requirements</h3>
+<ul>
+<li>Basic HTML knowledge.</li>
+<li>Basic CSS knowledge.</li>
+<li>Visual Studio Code or another code editor.</li>
+<li>A modern web browser.</li>
+</ul>
+
+<div class="note">HTML creates the structure, CSS controls the appearance, and JavaScript adds behaviour and interactivity.</div>
+
+<h3>Learning progress</h3>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText">0 of 14 topics completed</p>
+</section>
+
+<section id="topic1">
+<h2>1. Introduction to JavaScript</h2>
+
+<h3>1.1 What is JavaScript?</h3>
+<p>JavaScript is a high-level programming language commonly used to make websites interactive. It supports variables, functions, objects, events and asynchronous programming.</p>
+
+<h3>1.2 Uses of JavaScript</h3>
+<ul>
+<li>Interactive websites.</li>
+<li>Web applications.</li>
+<li>Server-side applications using Node.js.</li>
+<li>Mobile applications through suitable frameworks.</li>
+<li>Desktop applications through suitable frameworks.</li>
+<li>Games and browser-based tools.</li>
+</ul>
+
+<h3>1.3 JavaScript in a browser</h3>
+<p>A browser contains a JavaScript engine that executes JavaScript code. The browser also provides Web APIs such as the DOM, timers and network requests.</p>
+
+<h3>1.4 Adding JavaScript to HTML</h3>
+<p>Inline JavaScript:</p>
+<pre>
+&lt;button onclick="alert('Hello!')"&gt;
+    Click Me
+&lt;/button&gt;
+</pre>
+
+<p>Internal JavaScript:</p>
+<pre>
+&lt;script&gt;
+    alert("Welcome to JAICHA TECH");
+&lt;/script&gt;
+</pre>
+
+<p>External JavaScript:</p>
+<pre>
+&lt;script src="script.js" defer&gt;&lt;/script&gt;
+</pre>
+
+<h3>1.5 Your first JavaScript program</h3>
+<pre>
+console.log("Hello, World!");
+</pre>
+
+<p>Open the browser developer tools and select Console to see the output.</p>
+
+<h3>1.6 JavaScript comments</h3>
+<pre>
+// This is a single-line comment
+
+/*
+This is a
+multi-line comment
+*/
+</pre>
+
+<h3>1.7 JavaScript is case-sensitive</h3>
+<pre>
+let studentName = "Alex";
+
+// studentName and studentname
+// are different identifiers.
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create an HTML page connected to an external JavaScript file. Display a message in the browser console and show an alert.
+</div>
+</section>
+
+<section id="topic2">
+<h2>2. Development Environment</h2>
+
+<h3>2.1 Required tools</h3>
+<ul>
+<li>Visual Studio Code or another text editor.</li>
+<li>Modern browser such as Firefox or Chrome.</li>
+<li>JavaScript runtime such as Node.js for server-side practice.</li>
+</ul>
+
+<h3>2.2 Creating a project</h3>
+<pre>
+javascript-project/
+│
+├── index.html
+├── style.css
+└── script.js
+</pre>
+
+<h3>2.3 HTML connection</h3>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;JavaScript Practice&lt;/title&gt;
+    &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My First JavaScript Page&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<h3>2.4 JavaScript file</h3>
+<pre>
+console.log("JavaScript is connected!");
+</pre>
+
+<h3>2.5 Browser developer tools</h3>
+<p>Developer tools help developers inspect HTML, CSS, JavaScript errors and network requests.</p>
+
+<p>Useful tools include:</p>
+<ul>
+<li>Console: displays messages and errors.</li>
+<li>Elements/Inspector: examines HTML and CSS.</li>
+<li>Network: examines network requests.</li>
+<li>Sources/Debugger: helps debug JavaScript.</li>
+<li>Storage: examines browser storage.</li>
+</ul>
+
+<h3>2.6 Node.js basics</h3>
+<p>Node.js allows JavaScript to run outside the browser.</p>
+<pre>
+node --version
+</pre>
+<p>Run a JavaScript file:</p>
+<pre>
+node app.js
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Set up the project structure, connect JavaScript to HTML and run a JavaScript file using a browser or Node.js.
+</div>
+</section>
+
+<section id="topic3">
+<h2>3. Variables and Data Types</h2>
+
+<h3>3.1 What is a variable?</h3>
+<p>A variable is a named reference to a value used by a program.</p>
+
+<h3>3.2 Declaring variables</h3>
+<pre>
+let studentName = "Alex";
+const country = "Tanzania";
+var oldVariable = 100;
+</pre>
+
+<p><strong>let:</strong> Used when a variable may be reassigned.</p>
+<p><strong>const:</strong> Used when the variable binding should not be reassigned.</p>
+<p><strong>var:</strong> Older declaration style with different scoping behaviour.</p>
+
+<h3>3.3 Reassigning variables</h3>
+<pre>
+let age = 20;
+age = 21;
+
+console.log(age);
+</pre>
+
+<h3>3.4 Primitive data types</h3>
+<ul>
+<li>String</li>
+<li>Number</li>
+<li>BigInt</li>
+<li>Boolean</li>
+<li>Undefined</li>
+<li>Null</li>
+<li>Symbol</li>
+</ul>
+
+<h3>3.5 Strings</h3>
+<pre>
+let name = "John";
+let message = 'Welcome';
+let sentence = `Hello ${name}`;
+</pre>
+
+<h3>3.6 Numbers</h3>
+<pre>
+let price = 2500;
+let temperature = 28.5;
+</pre>
+
+<h3>3.7 Boolean</h3>
+<pre>
+let isLoggedIn = true;
+let hasPaid = false;
+</pre>
+
+<h3>3.8 Undefined and null</h3>
+<pre>
+let result;
+let selectedItem = null;
+</pre>
+<p>Undefined usually indicates a value has not been assigned. Null represents an intentional absence of a value.</p>
+
+<h3>3.9 Checking data types</h3>
+<pre>
+console.log(typeof "Hello");
+console.log(typeof 100);
+console.log(typeof true);
+</pre>
+
+<h3>3.10 Constants and objects</h3>
+<pre>
+const student = {
+    name: "Alex",
+    age: 20
+};
+
+student.age = 21;
+
+// The object can be modified,
+// but student cannot be reassigned.
+</pre>
+
+<h3>3.11 Naming conventions</h3>
+<ul>
+<li>Use meaningful names.</li>
+<li>Use camelCase for common variable names.</li>
+<li>Do not begin ordinary identifiers with a number.</li>
+<li>Avoid reserved JavaScript keywords.</li>
+</ul>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create variables for a student's name, age, course, registration status and marks. Display them using console.log().
+</div>
+</section>
+
+<section id="topic4">
+<h2>4. Input and Output</h2>
+
+<h3>4.1 Console output</h3>
+<pre>
+console.log("Hello");
+console.warn("Warning");
+console.error("Something went wrong");
+</pre>
+
+<h3>4.2 Alert box</h3>
+<pre>
+alert("Welcome to JAICHA TECH");
+</pre>
+
+<h3>4.3 Prompt input</h3>
+<pre>
+let name = prompt("Enter your name");
+
+console.log("Welcome " + name);
+</pre>
+
+<p>Prompt returns text or null if the user cancels.</p>
+
+<h3>4.4 Confirm dialog</h3>
+<pre>
+let answer = confirm("Do you want to continue?");
+
+console.log(answer);
+</pre>
+
+<h3>4.5 HTML input</h3>
+<pre>
+&lt;input id="username" type="text"&gt;
+&lt;button id="submitBtn"&gt;Submit&lt;/button&gt;
+
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+const button = document.getElementById("submitBtn");
+
+button.addEventListener("click", function() {
+    const name = document.getElementById("username").value;
+    document.getElementById("result").textContent =
+        "Welcome " + name;
+});
+&lt;/script&gt;
+</pre>
+
+<h3>4.6 Converting input</h3>
+<p>HTML input values are normally strings. Convert them when numeric operations are required.</p>
+<pre>
+let first = Number(prompt("First number"));
+let second = Number(prompt("Second number"));
+
+console.log(first + second);
+</pre>
+
+<h3>4.7 Number conversion</h3>
+<pre>
+Number("25");
+parseInt("25");
+parseFloat("25.5");
+String(100);
+Boolean(1);
+</pre>
+
+<h3>4.8 Basic validation</h3>
+<pre>
+const age = Number(prompt("Enter your age"));
+
+if (Number.isFinite(age)) {
+    console.log("Valid number");
+} else {
+    console.log("Please enter a number");
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a simple webpage that accepts two numbers and displays their sum.
+</div>
+</section>
+
+<section id="topic5">
+<h2>5. Operators</h2>
+
+<h3>5.1 Arithmetic operators</h3>
+<pre>
+let a = 10;
+let b = 3;
+
+console.log(a + b); // Addition
+console.log(a - b); // Subtraction
+console.log(a * b); // Multiplication
+console.log(a / b); // Division
+console.log(a % b); // Remainder
+console.log(a ** b); // Exponentiation
+</pre>
+
+<h3>5.2 Assignment operators</h3>
+<pre>
+let x = 10;
+
+x += 5;
+x -= 2;
+x *= 3;
+x /= 2;
+</pre>
+
+<h3>5.3 Comparison operators</h3>
+<pre>
+console.log(10 == "10");
+console.log(10 === "10");
+console.log(10 != "10");
+console.log(10 !== "10");
+console.log(10 > 5);
+console.log(10 <= 20);
+</pre>
+<p>Strict equality (===) compares values without automatic type conversion.</p>
+
+<h3>5.4 Logical operators</h3>
+<pre>
+let age = 20;
+let hasID = true;
+
+console.log(age >= 18 && hasID);
+console.log(age >= 18 || hasID);
+console.log(!hasID);
+</pre>
+
+<h3>5.5 Increment and decrement</h3>
+<pre>
+let count = 5;
+
+count++;
+count--;
+</pre>
+
+<h3>5.6 Ternary operator</h3>
+<pre>
+let age = 20;
+
+let status = age >= 18
+    ? "Adult"
+    : "Minor";
+
+console.log(status);
+</pre>
+
+<h3>5.7 Operator precedence</h3>
+<pre>
+let result = 10 + 5 * 2;
+
+console.log(result); // 20
+</pre>
+<p>Multiplication is evaluated before addition. Use parentheses to make the intended order clear.</p>
+
+<h3>5.8 Nullish coalescing</h3>
+<pre>
+let username = null;
+
+let displayName = username ?? "Guest";
+</pre>
+
+<h3>5.9 Optional chaining</h3>
+<pre>
+const user = {};
+
+console.log(user.profile?.email);
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a calculator that accepts two numbers and performs addition, subtraction, multiplication and division.
+</div>
+</section>
+
+<section id="topic6">
+<h2>6. Conditional Statements</h2>
+
+<h3>6.1 What are conditions?</h3>
+<p>Conditional statements allow a program to choose different actions depending on whether a condition is true or false.</p>
+
+<h3>6.2 If statement</h3>
+<pre>
+let age = 20;
+
+if (age >= 18) {
+    console.log("Eligible");
+}
+</pre>
+
+<h3>6.3 If...else</h3>
+<pre>
+let marks = 65;
+
+if (marks >= 50) {
+    console.log("Pass");
+} else {
+    console.log("Fail");
+}
+</pre>
+
+<h3>6.4 If...else if...else</h3>
+<pre>
+let marks = 75;
+
+if (marks >= 80) {
+    console.log("A");
+} else if (marks >= 70) {
+    console.log("B");
+} else if (marks >= 60) {
+    console.log("C");
+} else if (marks >= 50) {
+    console.log("D");
+} else {
+    console.log("F");
+}
+</pre>
+
+<h3>6.5 Nested conditions</h3>
+<pre>
+let age = 20;
+let registered = true;
+
+if (age >= 18) {
+    if (registered) {
+        console.log("Access allowed");
+    }
+}
+</pre>
+
+<h3>6.6 Switch statement</h3>
+<pre>
+let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    default:
+        console.log("Unknown day");
+}
+</pre>
+
+<h3>6.7 Truthy and falsy values</h3>
+<p>Falsy values include false, 0, -0, 0n, an empty string, null, undefined and NaN. Other values are generally truthy.</p>
+
+<pre>
+let username = "";
+
+if (username) {
+    console.log("Name provided");
+} else {
+    console.log("Name is empty");
+}
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Build a grading system that receives marks and displays a grade according to defined ranges. Validate that the marks are between 0 and 100.
+</div>
+</section>
+
+<section id="topic7">
+<h2>7. Loops</h2>
+
+<h3>7.1 What is a loop?</h3>
+<p>A loop repeats a block of code while a condition is satisfied or while items remain in a collection.</p>
+
+<h3>7.2 For loop</h3>
+<pre>
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+</pre>
+
+<h3>7.3 While loop</h3>
+<pre>
+let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}
+</pre>
+
+<h3>7.4 Do...while loop</h3>
+<pre>
+let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);
+</pre>
+
+<h3>7.5 For...of</h3>
+<pre>
+const subjects = [
+    "Physics",
+    "Chemistry",
+    "Mathematics"
+];
+
+for (const subject of subjects) {
+    console.log(subject);
+}
+</pre>
+
+<h3>7.6 For...in</h3>
+<pre>
+const student = {
+    name: "Alex",
+    age: 20
+};
+
+for (const key in student) {
+    console.log(key, student[key]);
+}
+</pre>
+
+<h3>7.7 Break</h3>
+<pre>
+for (let i = 1; i <= 10; i++) {
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}
+</pre>
+
+<h3>7.8 Continue</h3>
+<pre>
+for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}
+</pre>
+
+<h3>7.9 Nested loops</h3>
+<pre>
+for (let row = 1; row <= 3; row++) {
+    for (let col = 1; col <= 3; col++) {
+        console.log(row, col);
+    }
+}
+</pre>
+
+<h3>7.10 Avoiding infinite loops</h3>
+<p>Ensure loop conditions can eventually become false. An infinite loop can make a program unresponsive.</p>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Print a multiplication table from 1 to 10 using nested loops.
+</div>
+</section>
+
+<section id="topic8">
+<h2>8. Functions</h2>
+
+<h3>8.1 What is a function?</h3>
+<p>A function is a reusable block of code designed to perform a task.</p>
+
+<h3>8.2 Function declaration</h3>
+<pre>
+function greet() {
+    console.log("Welcome!");
+}
+
+greet();
+</pre>
+
+<h3>8.3 Parameters and arguments</h3>
+<pre>
+function greet(name) {
+    console.log("Hello " + name);
+}
+
+greet("Alex");
+</pre>
+
+<h3>8.4 Return values</h3>
+<pre>
+function add(a, b) {
+    return a + b;
+}
+
+let answer = add(10, 5);
+console.log(answer);
+</pre>
+
+<h3>8.5 Function expressions</h3>
+<pre>
+const multiply = function(a, b) {
+    return a * b;
+};
+
+console.log(multiply(4, 5));
+</pre>
+
+<h3>8.6 Arrow functions</h3>
+<pre>
+const subtract = (a, b) => {
+    return a - b;
+};
+</pre>
+
+<p>Short arrow function:</p>
+<pre>
+const square = number => number * number;
+</pre>
+
+<h3>8.7 Default parameters</h3>
+<pre>
+function welcome(name = "Student") {
+    return "Welcome " + name;
+}
+</pre>
+
+<h3>8.8 Rest parameters</h3>
+<pre>
+function total(...numbers) {
+    return numbers.reduce((sum, n) => sum + n, 0);
+}
+
+console.log(total(10, 20, 30));
+</pre>
+
+<h3>8.9 Scope</h3>
+<p>Scope determines where a variable can be accessed. JavaScript has global scope, function scope and block scope.</p>
+
+<pre>
+let globalName = "JAICHA";
+
+function showName() {
+    let localName = "Student";
+    console.log(globalName, localName);
+}
+</pre>
+
+<h3>8.10 Callback functions</h3>
+<pre>
+function processUser(name, callback) {
+    callback(name);
+}
+
+processUser("Alex", function(name) {
+    console.log("Hello " + name);
+});
+</pre>
+
+<h3>8.11 Higher-order functions</h3>
+<p>A higher-order function accepts a function as an argument or returns a function.</p>
+
+<h3>8.12 Closures</h3>
+<pre>
+function createCounter() {
+    let count = 0;
+
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+
+console.log(counter());
+console.log(counter());
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create reusable functions for calculating the area of a rectangle, converting temperatures and calculating student grades.
+</div>
+</section>
+
+<section id="topic9">
+<h2>9. Arrays</h2>
+
+<h3>9.1 What is an array?</h3>
+<p>An array stores an ordered collection of values in one variable.</p>
+
+<h3>9.2 Creating arrays</h3>
+<pre>
+const subjects = [
+    "Physics",
+    "Chemistry",
+    "Mathematics"
+];
+</pre>
+
+<h3>9.3 Accessing elements</h3>
+<pre>
+console.log(subjects[0]);
+console.log(subjects[1]);
+</pre>
+<p>Array indexing begins at zero.</p>
+
+<h3>9.4 Changing elements</h3>
+<pre>
+subjects[0] = "Biology";
+</pre>
+
+<h3>9.5 Array length</h3>
+<pre>
+console.log(subjects.length);
+</pre>
+
+<h3>9.6 Adding and removing elements</h3>
+<pre>
+subjects.push("Computer");
+subjects.pop();
+
+subjects.unshift("English");
+subjects.shift();
+</pre>
+
+<h3>9.7 Finding elements</h3>
+<pre>
+const numbers = [10, 20, 30];
+
+console.log(numbers.includes(20));
+console.log(numbers.indexOf(30));
+</pre>
+
+<h3>9.8 Slice and splice</h3>
+<pre>
+const values = [1, 2, 3, 4, 5];
+
+const selected = values.slice(1, 3);
+
+values.splice(1, 1);
+</pre>
+<p>Slice returns a selected portion without changing the original array. Splice can change the original array.</p>
+
+<h3>9.9 Map</h3>
+<pre>
+const numbers = [1, 2, 3];
+
+const doubled = numbers.map(n => n * 2);
+</pre>
+
+<h3>9.10 Filter</h3>
+<pre>
+const numbers = [10, 15, 20, 25];
+
+const largeNumbers = numbers.filter(n => n >= 20);
+</pre>
+
+<h3>9.11 Reduce</h3>
+<pre>
+const numbers = [10, 20, 30];
+
+const total = numbers.reduce(
+    (sum, number) => sum + number,
+    0
+);
+</pre>
+
+<h3>9.12 Sorting</h3>
+<pre>
+const numbers = [40, 10, 30, 20];
+
+numbers.sort((a, b) => a - b);
+</pre>
+<p>For numbers, provide a comparison function to get numeric sorting.</p>
+
+<h3>9.13 Destructuring</h3>
+<pre>
+const colors = ["red", "green", "blue"];
+
+const [first, second] = colors;
+</pre>
+
+<h3>9.14 Spread operator</h3>
+<pre>
+const first = [1, 2];
+const second = [...first, 3, 4];
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a student marks array. Calculate the total, average, highest mark and lowest mark.
+</div>
+</section>
+
+<section id="topic10">
+<h2>10. Objects</h2>
+
+<h3>10.1 What is an object?</h3>
+<p>An object stores related data as properties and can also contain methods.</p>
+
+<h3>10.2 Creating an object</h3>
+<pre>
+const student = {
+    name: "Alex",
+    age: 20,
+    course: "Programming"
+};
+</pre>
+
+<h3>10.3 Accessing properties</h3>
+<pre>
+console.log(student.name);
+console.log(student["age"]);
+</pre>
+
+<h3>10.4 Changing properties</h3>
+<pre>
+student.age = 21;
+student.city = "Dar es Salaam";
+</pre>
+
+<h3>10.5 Deleting properties</h3>
+<pre>
+delete student.city;
+</pre>
+
+<h3>10.6 Object methods</h3>
+<pre>
+const user = {
+    name: "Alex",
+
+    greet() {
+        return "Hello " + this.name;
+    }
+};
+
+console.log(user.greet());
+</pre>
+
+<h3>10.7 Object.keys, values and entries</h3>
+<pre>
+console.log(Object.keys(student));
+console.log(Object.values(student));
+console.log(Object.entries(student));
+</pre>
+
+<h3>10.8 Object destructuring</h3>
+<pre>
+const {name, age} = student;
+</pre>
+
+<h3>10.9 Spread syntax</h3>
+<pre>
+const updatedStudent = {
+    ...student,
+    age: 22
+};
+</pre>
+
+<h3>10.10 Nested objects</h3>
+<pre>
+const person = {
+    name: "Alex",
+    address: {
+        city: "Tanga",
+        country: "Tanzania"
+    }
+};
+
+console.log(person.address.city);
+</pre>
+
+<h3>10.11 Optional chaining</h3>
+<pre>
+console.log(person.contact?.email);
+</pre>
+
+<h3>10.12 JSON introduction</h3>
+<p>JSON is a text format for exchanging structured data. It is commonly used by web applications and APIs.</p>
+
+<pre>
+const student = {
+    name: "Alex",
+    age: 20
+};
+
+const jsonText = JSON.stringify(student);
+const objectAgain = JSON.parse(jsonText);
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create an object representing a student, including name, registration number, subjects and marks. Display the student's information.
+</div>
+</section>
+
+<section id="topic11">
+<h2>11. Strings and String Methods</h2>
+
+<h3>11.1 Creating strings</h3>
+<pre>
+let first = "JAICHA";
+let second = 'TECH';
+let third = `Welcome`;
+</pre>
+
+<h3>11.2 String length</h3>
+<pre>
+console.log(first.length);
+</pre>
+
+<h3>11.3 Changing case</h3>
+<pre>
+console.log(first.toUpperCase());
+console.log(first.toLowerCase());
+</pre>
+
+<h3>11.4 Finding text</h3>
+<pre>
+let text = "Learn JavaScript";
+
+console.log(text.includes("JavaScript"));
+console.log(text.indexOf("Learn"));
+console.log(text.startsWith("Learn"));
+console.log(text.endsWith("Script"));
+</pre>
+
+<h3>11.5 Extracting text</h3>
+<pre>
+let text = "JavaScript";
+
+console.log(text.slice(0, 4));
+console.log(text.substring(0, 4));
+</pre>
+
+<h3>11.6 Replacing text</h3>
+<pre>
+let message = "Hello Student";
+
+console.log(message.replace("Student", "Developer"));
+</pre>
+
+<h3>11.7 Removing spaces</h3>
+<pre>
+let name = "  Alex  ";
+
+console.log(name.trim());
+</pre>
+
+<h3>11.8 Splitting strings</h3>
+<pre>
+let names = "Alex,John,Mary";
+
+let result = names.split(",");
+</pre>
+
+<h3>11.9 Joining strings</h3>
+<pre>
+let words = ["Learn", "Build", "Innovate"];
+
+console.log(words.join(" "));
+</pre>
+
+<h3>11.10 Template literals</h3>
+<pre>
+let name = "Alex";
+let course = "JavaScript";
+
+let message = `Hello ${name}, welcome to ${course}.`;
+</pre>
+
+<h3>11.11 String immutability</h3>
+<p>JavaScript strings are immutable. String methods return new strings rather than changing the original string.</p>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a registration form that trims a student's name, checks whether it is empty and displays a formatted welcome message.
+</div>
+</section>
+
+<section id="topic12">
+<h2>12. DOM Manipulation</h2>
+
+<h3>12.1 What is the DOM?</h3>
+<p>The Document Object Model represents an HTML document as a tree of objects. JavaScript can use it to read and change page content, structure and styles.</p>
+
+<h3>12.2 Selecting elements</h3>
+<pre>
+const title = document.getElementById("title");
+
+const items = document.getElementsByClassName("item");
+
+const paragraphs = document.getElementsByTagName("p");
+
+const firstCard = document.querySelector(".card");
+
+const allCards = document.querySelectorAll(".card");
+</pre>
+
+<h3>12.3 Changing text</h3>
+<pre>
+document.getElementById("title").textContent =
+    "Welcome to JAICHA TECH";
+</pre>
+
+<h3>12.4 Changing HTML</h3>
+<pre>
+document.getElementById("content").innerHTML =
+    "&lt;strong&gt;Hello Student&lt;/strong&gt;";
+</pre>
+<div class="note">Only use innerHTML with trusted or safely sanitized content. Use textContent for ordinary user-provided text to avoid HTML injection.</div>
+
+<h3>12.5 Changing styles</h3>
+<pre>
+const title = document.getElementById("title");
+
+title.style.color = "gold";
+title.style.fontSize = "30px";
+</pre>
+
+<h3>12.6 Changing classes</h3>
+<pre>
+const card = document.querySelector(".card");
+
+card.classList.add("active");
+card.classList.remove("hidden");
+card.classList.toggle("selected");
+</pre>
+
+<h3>12.7 Creating elements</h3>
+<pre>
+const paragraph = document.createElement("p");
+
+paragraph.textContent = "New paragraph";
+
+document.body.appendChild(paragraph);
+</pre>
+
+<h3>12.8 Removing elements</h3>
+<pre>
+const item = document.querySelector(".item");
+
+item.remove();
+</pre>
+
+<h3>12.9 Working with attributes</h3>
+<pre>
+const image = document.querySelector("img");
+
+image.setAttribute("alt", "Course illustration");
+
+console.log(image.getAttribute("alt"));
+</pre>
+
+<h3>12.10 Forms and values</h3>
+<pre>
+const input = document.querySelector("#username");
+
+console.log(input.value);
+</pre>
+
+<h3>12.11 Traversing the DOM</h3>
+<pre>
+const card = document.querySelector(".card");
+
+console.log(card.parentElement);
+console.log(card.children);
+console.log(card.nextElementSibling);
+</pre>
+
+<h3>12.12 DOMContentLoaded</h3>
+<pre>
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("Page is ready");
+});
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Create a webpage with a heading, paragraph, input and button. Use JavaScript to update the heading and add new list items.
+</div>
+</section>
+
+<section id="topic13">
+<h2>13. Events and Event Handling</h2>
+
+<h3>13.1 What is an event?</h3>
+<p>An event is an occurrence that JavaScript can respond to, such as a click, key press, form submission or page loading.</p>
+
+<h3>13.2 Click event</h3>
+<pre>
+const button = document.querySelector("button");
+
+button.addEventListener("click", () => {
+    alert("Button clicked!");
+});
+</pre>
+
+<h3>13.3 Mouse events</h3>
+<pre>
+element.addEventListener("mouseover", () => {
+    console.log("Mouse entered");
+});
+
+element.addEventListener("mouseout", () => {
+    console.log("Mouse left");
+});
+</pre>
+
+<h3>13.4 Keyboard events</h3>
+<pre>
+document.addEventListener("keydown", event => {
+    console.log(event.key);
+});
+</pre>
+
+<h3>13.5 Input event</h3>
+<pre>
+const input = document.querySelector("input");
+
+input.addEventListener("input", () => {
+    console.log(input.value);
+});
+</pre>
+
+<h3>13.6 Submit event</h3>
+<pre>
+const form = document.querySelector("form");
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    console.log("Form submitted");
+});
+</pre>
+
+<h3>13.7 Event object</h3>
+<pre>
+button.addEventListener("click", event => {
+    console.log(event.type);
+    console.log(event.target);
+});
+</pre>
+
+<h3>13.8 Preventing default behaviour</h3>
+<pre>
+document.querySelector("a").addEventListener("click", event => {
+    event.preventDefault();
+});
+</pre>
+
+<h3>13.9 Event bubbling</h3>
+<p>Many events bubble from the target element through its ancestors. This allows parent elements to handle events from their children.</p>
+
+<h3>13.10 Event delegation</h3>
+<pre>
+document.querySelector("#list").addEventListener("click", event => {
+    if (event.target.matches("li")) {
+        console.log(event.target.textContent);
+    }
+});
+</pre>
+
+<h3>13.11 Removing event listeners</h3>
+<pre>
+function handleClick() {
+    console.log("Clicked");
+}
+
+button.addEventListener("click", handleClick);
+button.removeEventListener("click", handleClick);
+</pre>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Build a task list. Allow a user to add a task, mark it complete and remove it using event listeners.
+</div>
+</section>
+
+<section id="topic14">
+<h2>14. Modern JavaScript, Asynchronous JavaScript, APIs and JSON</h2>
+
+<h3>14.1 let and const</h3>
+<p>Modern JavaScript commonly uses let and const rather than var. Block scope helps make code easier to reason about.</p>
+
+<h3>14.2 Template literals</h3>
+<pre>
+const name = "Alex";
+
+console.log(`Welcome ${name}`);
+</pre>
+
+<h3>14.3 Destructuring</h3>
+<pre>
+const user = {
+    name: "Alex",
+    age: 20
+};
+
+const {name, age} = user;
+</pre>
+
+<h3>14.4 Spread and rest</h3>
+<pre>
+const oldNumbers = [1, 2, 3];
+const newNumbers = [...oldNumbers, 4];
+
+function addAll(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+</pre>
+
+<h3>14.5 Modules</h3>
+<p>Modules allow code to be separated into reusable files.</p>
+
+<p>File: <code>math.js</code></p>
+<pre>
+export function add(a, b) {
+    return a + b;
+}
+</pre>
+
+<p>File: <code>app.js</code></p>
+<pre>
+import { add } from "./math.js";
+
+console.log(add(10, 20));
+</pre>
+
+<p>HTML connection:</p>
+<pre>
+&lt;script type="module" src="app.js"&gt;&lt;/script&gt;
+</pre>
+
+<h3>14.6 Error handling</h3>
+<pre>
+try {
+    let result = JSON.parse("{invalid}");
+} catch (error) {
+    console.error("Error:", error.message);
+} finally {
+    console.log("Finished");
+}
+</pre>
+
+<h3>14.7 What is asynchronous JavaScript?</h3>
+<p>Asynchronous programming allows operations such as network requests and timers to complete without requiring the entire program to wait synchronously.</p>
+
+<h3>14.8 setTimeout</h3>
+<pre>
+setTimeout(() => {
+    console.log("Executed after two seconds");
+}, 2000);
+</pre>
+
+<h3>14.9 setInterval</h3>
+<pre>
+const timer = setInterval(() => {
+    console.log("Running");
+}, 1000);
+
+// Stop it:
+clearInterval(timer);
+</pre>
+
+<h3>14.10 Promises</h3>
+<pre>
+const task = new Promise((resolve, reject) => {
+    const success = true;
+
+    if (success) {
+        resolve("Task completed");
+    } else {
+        reject(new Error("Task failed"));
+    }
+});
+
+task
+    .then(result => console.log(result))
+    .catch(error => console.error(error));
+</pre>
+
+<h3>14.11 Async and await</h3>
+<pre>
+async function getMessage() {
+    return "Hello";
+}
+
+getMessage().then(console.log);
+</pre>
+
+<h3>14.12 Fetch API</h3>
+<p>Fetch is used to make network requests.</p>
+<pre>
+async function loadData() {
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        const data = await response.json();
+
+        console.log(data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+loadData();
+</pre>
+
+<h3>14.13 Understanding JSON</h3>
+<pre>
+const student = {
+    name: "Alex",
+    course: "JavaScript"
+};
+
+const text = JSON.stringify(student);
+
+const restored = JSON.parse(text);
+</pre>
+
+<h3>14.14 Local storage</h3>
+<pre>
+localStorage.setItem("username", "Alex");
+
+const name = localStorage.getItem("username");
+
+localStorage.removeItem("username");
+</pre>
+
+<p>Local storage saves string data in the current browser. It is not a secure place for passwords or secrets, and data is not automatically shared between users or devices.</p>
+
+<h3>14.15 Session storage</h3>
+<pre>
+sessionStorage.setItem("page", "dashboard");
+
+const page = sessionStorage.getItem("page");
+</pre>
+
+<h3>14.16 Basic security principles</h3>
+<ul>
+<li>Do not store passwords in localStorage.</li>
+<li>Do not trust data received from users.</li>
+<li>Validate inputs on the server when a backend exists.</li>
+<li>Do not expose private API keys in public JavaScript.</li>
+<li>Use HTTPS for production websites.</li>
+<li>Use textContent for ordinary user-provided text.</li>
+</ul>
+
+<div class="exercise">
+<strong>Practical exercise:</strong> Build a webpage that fetches public sample data, displays it as cards and handles network errors.
+</div>
+</section>
+
+<section id="finalproject">
+<h2>FINAL JAVASCRIPT PROJECT</h2>
+<h3>Project: Student Management Application</h3>
+
+<p>Build a simple student management application using HTML, CSS and JavaScript.</p>
+
+<h3>Project requirements</h3>
+<ol>
+<li>Create a student registration form.</li>
+<li>Collect a student's name and course.</li>
+<li>Validate form input.</li>
+<li>Add students to an array.</li>
+<li>Display student records on the page.</li>
+<li>Allow records to be removed.</li>
+<li>Calculate and display student totals.</li>
+<li>Save non-sensitive demonstration data in localStorage.</li>
+<li>Use functions to organize the code.</li>
+<li>Use event listeners to handle interactions.</li>
+<li>Display useful validation and error messages.</li>
+<li>Make the application responsive.</li>
+</ol>
+
+<h3>Suggested project structure</h3>
+<pre>
+student-management/
+│
+├── index.html
+├── css/
+│   └── style.css
+│
+└── js/
+    ├── app.js
+    └── students.js
+</pre>
+
+<h3>Assessment checklist</h3>
+<ul>
+<li>Correct JavaScript syntax.</li>
+<li>Proper use of variables and data types.</li>
+<li>Functions and conditional statements.</li>
+<li>Arrays and objects.</li>
+<li>DOM manipulation.</li>
+<li>Event handling.</li>
+<li>Input validation.</li>
+<li>Local storage handling.</li>
+<li>Readable and organized code.</li>
+</ul>
+</section>
+
+<section>
+<h2>Course Summary</h2>
+<p>You have studied JavaScript fundamentals, programming logic, functions, arrays, objects, DOM manipulation, events, modern syntax, asynchronous programming and APIs.</p>
+<p><strong>Next course: Python — Complete Programming Course.</strong></p>
+</section>
+
+<section>
+<h2>Track Your Progress</h2>
+<p class="small">Progress is stored in this browser only.</p>
+<div id="topicButtons"></div>
+</section>
+
+</div>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>© 2026 JAICHA TECH</p>
+</footer>
+
+<script>
+const topicCount = 14;
+const storageKey = "jaichaJavaScriptCompleted";
+
+let completed = JSON.parse(
+    localStorage.getItem(storageKey) || "[]"
+);
+
+function updateProgress() {
+    document.getElementById("progressBar").style.width =
+        (completed.length / topicCount * 100) + "%";
+
+    document.getElementById("progressText").textContent =
+        completed.length + " of " + topicCount + " topics completed";
+}
+
+function renderButtons() {
+    const area = document.getElementById("topicButtons");
+    area.innerHTML = "";
+
+    for (let i = 1; i <= topicCount; i++) {
+        const button = document.createElement("button");
+
+        button.textContent = completed.includes(i)
+            ? "Topic " + i + " ✓"
+            : "Mark Topic " + i + " Complete";
+
+        button.onclick = () => {
+            completed = completed.includes(i)
+                ? completed.filter(x => x !== i)
+                : [...completed, i];
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(completed)
+            );
+
+            renderButtons();
+            updateProgress();
+        };
+
+        area.appendChild(button);
+    }
+}
+
+renderButtons();
+updateProgress();
+</script>
+
+</body>
+</html>

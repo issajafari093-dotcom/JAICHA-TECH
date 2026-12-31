@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Academy | JAICHA TECH</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f5bd4f;--text:#edf3fb;--muted:#a9b8ca;--line:#263b53;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{background:#0d1b2d;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header a{color:var(--gold);text-decoration:none}
+.brand{font-size:21px;font-weight:bold}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{font-size:14px}
+.hero{padding:55px 6%;background:linear-gradient(120deg,#102b45,#101a2a)}
+.hero h1{font-size:clamp(30px,5vw,48px);color:var(--gold);margin:0}
+.hero p{max-width:750px;color:var(--muted)}
+.tag{display:inline-block;border:1px solid #85652d;color:var(--gold);padding:5px 12px;border-radius:20px;font-size:12px}
+.container{max-width:1150px;margin:auto;padding:25px 5%}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+.sidebar,.lesson,.info{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.sidebar{padding:18px;position:sticky;top:12px;max-height:85vh;overflow:auto}
+.sidebar h3{color:var(--gold);margin-top:0}
+.sidebar a{display:block;color:var(--muted);text-decoration:none;padding:8px;border-radius:7px;font-size:14px}
+.sidebar a:hover{background:#20344c;color:var(--gold)}
+.lesson{padding:25px;margin-bottom:20px;scroll-margin-top:20px}
+h2{color:var(--gold);margin-top:0}
+h3{color:#f0ca7d}
+p,li{color:#d4dfeb}
+code{background:#07111f;color:#8ee5c2;padding:2px 5px;border-radius:4px}
+pre{background:#07111f;border:1px solid var(--line);padding:16px;border-radius:9px;overflow-x:auto;color:#9ce9c5}
+.diagram{background:#081625;border:1px solid var(--line);padding:12px;border-radius:10px;margin:20px 0;overflow:hidden}
+.diagram svg{width:100%;height:auto;display:block;max-height:340px}
+.diagram text{font-family:Arial,sans-serif;font-size:13px;fill:#fff}
+.node{fill:#173654;stroke:#f5bd4f;stroke-width:2}
+.arrow{stroke:#f5bd4f;stroke-width:2;fill:none}
+.caption{font-size:13px;color:var(--muted);text-align:center}
+.info{padding:17px;margin:15px 0}
+.warning{border-left:4px solid var(--gold)}
+.tip{border-left:4px solid var(--green)}
+.question{background:#0a1828;padding:12px;border-radius:8px;margin:10px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:var(--muted)}
+.check input{margin-top:7px;accent-color:var(--gold)}
+button{background:var(--gold);border:0;border-radius:7px;padding:10px 16px;font-weight:bold;cursor:pointer}
+.progress{height:10px;background:#26384d;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--green);transition:.3s}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:relative;max-height:350px}.lesson{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">JAICHA <span style="color:#f5bd4f">TECH</span></div>
+ <nav>
+  <a href="../index.html">Home</a>
+  <a href="../courses/index.html">Courses</a>
+  <a href="../student/dashboard.html">Student Dashboard</a>
+  <a href="../examinations/index.html">Examinations</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <span class="tag">TECHNOLOGY ACADEMY · COURSE 13</span>
+ <h1>Cybersecurity Academy</h1>
+ <p>Learn how to protect computers, smartphones, networks, accounts and digital information. Develop responsible cybersecurity and defensive IT skills.</p>
+ <p><strong>Learn. Build. Innovate.</strong></p>
+</section>
+
+<div class="container">
+ <div class="info tip">
+  <strong>Course objective:</strong> Understand security principles, recognise common threats, protect devices, manage permissions and respond responsibly to security incidents.
+ </div>
+ <div class="info">
+  <strong>Course progress</strong>
+  <p id="progressText">0 of 20 lessons completed</p>
+  <div class="progress"><div id="progressBar"></div></div>
+ </div>
+
+ <div class="layout">
+ <aside class="sidebar">
+  <h3>Course contents</h3>
+  <a href="#l1">1. Introduction</a>
+  <a href="#l2">2. CIA Triad</a>
+  <a href="#l3">3. Cyber Threats</a>
+  <a href="#l4">4. Password Security</a>
+  <a href="#l5">5. Authentication</a>
+  <a href="#l6">6. Network Security</a>
+  <a href="#l7">7. Firewalls</a>
+  <a href="#l8">8. Encryption</a>
+  <a href="#l9">9. Linux Security</a>
+  <a href="#l10">10. File Permissions</a>
+  <a href="#l11">11. Secure Browsing</a>
+  <a href="#l12">12. Mobile Security</a>
+  <a href="#l13">13. Updates and Vulnerabilities</a>
+  <a href="#l14">14. Backups</a>
+  <a href="#l15">15. Incident Response</a>
+  <a href="#l16">16. Ethical Cybersecurity</a>
+  <a href="#l17">17. Data Protection</a>
+  <a href="#l18">18. Security Monitoring</a>
+  <a href="#l19">19. Practical Projects</a>
+  <a href="#l20">20. Revision Questions</a>
+  <hr style="border-color:#263b53">
+  <a href="../courses/index.html">← All Courses</a>
+ </aside>
+
+ <main>
+
+ <section class="lesson" id="l1">
+ <h2>Lesson 1: Introduction to Cybersecurity</h2>
+ <p><strong>Cybersecurity</strong> is the practice of protecting computers, networks, applications and information from unauthorised access, damage, misuse or disruption.</p>
+ <h3>Why cybersecurity matters</h3>
+ <ul>
+  <li>Protects personal information.</li>
+  <li>Protects school and business records.</li>
+  <li>Reduces the risk of account theft.</li>
+  <li>Helps keep systems reliable.</li>
+  <li>Protects digital communication.</li>
+ </ul>
+ <h3>Major cybersecurity areas</h3>
+ <ul>
+  <li><strong>Network security:</strong> Protecting network infrastructure and traffic.</li>
+  <li><strong>Application security:</strong> Building and maintaining safer software.</li>
+  <li><strong>Information security:</strong> Protecting stored and transmitted data.</li>
+  <li><strong>Endpoint security:</strong> Protecting computers and phones.</li>
+  <li><strong>Cloud security:</strong> Protecting cloud-hosted systems and information.</li>
+ </ul>
+ <div class="diagram">
+ <svg viewBox="0 0 600 250" role="img" aria-label="Cybersecurity protecting different digital assets">
+  <circle cx="300" cy="120" r="65" class="node"/>
+  <path d="M300 70 L340 88 V120 Q340 155 300 170 Q260 155 260 120 V88 Z" fill="#f5bd4f" opacity=".9"/>
+  <text x="300" y="125" text-anchor="middle" style="fill:#07111f;font-weight:bold">SECURE</text>
+  <g class="node">
+   <rect x="15" y="20" width="135" height="55" rx="8"/>
+   <rect x="450" y="20" width="135" height="55" rx="8"/>
+   <rect x="15" y="175" width="135" height="55" rx="8"/>
+   <rect x="450" y="175" width="135" height="55" rx="8"/>
+  </g>
+  <g><text x="82" y="53" text-anchor="middle">Computers</text><text x="517" y="53" text-anchor="middle">Networks</text><text x="82" y="208" text-anchor="middle">Information</text><text x="517" y="208" text-anchor="middle">Applications</text></g>
+  <path class="arrow" d="M150 50 L250 95 M450 50 L350 95 M150 202 L250 145 M450 202 L350 145"/>
+ </svg>
+ </div>
+ </section>
+
+ <section class="lesson" id="l2">
+ <h2>Lesson 2: The CIA Triad</h2>
+ <p>The CIA Triad is a fundamental model used to explain three important security goals.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 280" role="img" aria-label="CIA triad confidentiality integrity availability">
+  <path d="M300 25 L80 235 L520 235 Z" fill="none" stroke="#f5bd4f" stroke-width="4"/>
+  <circle cx="300" cy="25" r="12" fill="#49d6a0"/>
+  <circle cx="80" cy="235" r="12" fill="#49d6a0"/>
+  <circle cx="520" cy="235" r="12" fill="#49d6a0"/>
+  <text x="300" y="65" text-anchor="middle">Confidentiality</text>
+  <text x="80" y="210" text-anchor="middle">Integrity</text>
+  <text x="520" y="210" text-anchor="middle">Availability</text>
+  <text x="300" y="165" text-anchor="middle">Information</text>
+  <text x="300" y="190" text-anchor="middle">Security</text>
+ </svg>
+ </div>
+ <h3>1. Confidentiality</h3>
+ <p>Information should only be available to authorised people. Access controls and encryption help protect confidentiality.</p>
+ <h3>2. Integrity</h3>
+ <p>Information should remain accurate and should not be changed without authorisation. Hashes, digital signatures and access controls can support integrity.</p>
+ <h3>3. Availability</h3>
+ <p>Systems and information should be accessible when needed. Backups, maintenance and reliable infrastructure help availability.</p>
+ <h3>Example</h3>
+ <p>A school database needs confidentiality for student records, integrity for accurate marks and availability during examination periods.</p>
+ </section>
+
+ <section class="lesson" id="l3">
+ <h2>Lesson 3: Common Cyber Threats</h2>
+ <p>A cyber threat is a potential cause of harm to a computer system, account, network or information.</p>
+ <h3>Examples</h3>
+ <ul>
+  <li><strong>Malware:</strong> Software designed to perform harmful or unauthorised actions.</li>
+  <li><strong>Ransomware:</strong> Malware that makes information unavailable and demands payment.</li>
+  <li><strong>Phishing:</strong> Deceptive messages intended to trick people into revealing information or taking unsafe actions.</li>
+  <li><strong>Social engineering:</strong> Manipulating people into disclosing information or performing actions.</li>
+  <li><strong>Spyware:</strong> Software that collects information without proper authorisation.</li>
+  <li><strong>Data breach:</strong> Unauthorised exposure or access to information.</li>
+  <li><strong>Insider risk:</strong> Harm caused by misuse of legitimate access or accidental mistakes.</li>
+ </ul>
+ <h3>Warning signs of suspicious messages</h3>
+ <ul>
+  <li>Unexpected requests for passwords or verification codes.</li>
+  <li>Unusual links or attachments.</li>
+  <li>Pressure to act immediately.</li>
+  <li>Unexpected account or payment alerts.</li>
+  <li>Sender addresses that do not match the claimed organisation.</li>
+ </ul>
+ <div class="info warning">Do not open suspicious attachments or enter credentials through unexpected links. Verify requests through an official channel.</div>
+ </section>
+
+ <section class="lesson" id="l4">
+ <h2>Lesson 4: Password Security</h2>
+ <p>Passwords help verify identity and protect access to digital accounts.</p>
+ <h3>Characteristics of a strong password</h3>
+ <ul>
+  <li>Long and difficult to guess.</li>
+  <li>Unique to each account.</li>
+  <li>Not based on public personal information.</li>
+  <li>Not reused across important services.</li>
+ </ul>
+ <h3>Passphrases</h3>
+ <p>A passphrase is a longer sequence of words. A unique, randomly generated passphrase can be easier to remember than a short complicated password.</p>
+ <h3>Password managers</h3>
+ <p>Password managers securely store and generate unique passwords. Protect the password manager with a strong master passphrase and multi-factor authentication where available.</p>
+ <h3>Never share</h3>
+ <ul>
+  <li>Passwords.</li>
+  <li>One-time verification codes.</li>
+  <li>Recovery codes.</li>
+  <li>Private authentication links.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l5">
+ <h2>Lesson 5: Authentication and Authorisation</h2>
+ <p>These terms are related but have different meanings.</p>
+ <h3>Authentication</h3>
+ <p>Authentication verifies who or what is requesting access.</p>
+ <h3>Authorisation</h3>
+ <p>Authorisation determines which resources an authenticated user is allowed to access.</p>
+ <h3>Authentication factors</h3>
+ <ul>
+  <li><strong>Something you know:</strong> A password or PIN.</li>
+  <li><strong>Something you have:</strong> A security key or registered device.</li>
+  <li><strong>Something you are:</strong> A biometric characteristic, such as a fingerprint.</li>
+ </ul>
+ <h3>Multi-factor authentication (MFA)</h3>
+ <p>MFA requires two or more different authentication factors. It provides stronger protection than a password alone.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 210" role="img" aria-label="Authentication followed by authorisation">
+  <rect class="node" x="20" y="70" width="160" height="70" rx="8"/>
+  <rect class="node" x="220" y="70" width="160" height="70" rx="8"/>
+  <rect class="node" x="420" y="70" width="160" height="70" rx="8"/>
+  <text x="100" y="100" text-anchor="middle">User</text><text x="100" y="120" text-anchor="middle">Signs in</text>
+  <text x="300" y="100" text-anchor="middle">Authentication</text><text x="300" y="120" text-anchor="middle">Verify identity</text>
+  <text x="500" y="100" text-anchor="middle">Authorisation</text><text x="500" y="120" text-anchor="middle">Check permissions</text>
+  <path class="arrow" d="M180 105 H220 M380 105 H420"/>
+ </svg>
+ </div>
+ </section>
+
+ <section class="lesson" id="l6">
+ <h2>Lesson 6: Network Security</h2>
+ <p>Network security uses policies, technologies and processes to protect network infrastructure and communication.</p>
+ <h3>Important controls</h3>
+ <ul>
+  <li>Firewalls.</li>
+  <li>Secure Wi-Fi encryption.</li>
+  <li>Network segmentation.</li>
+  <li>Strong administrator authentication.</li>
+  <li>Regular firmware updates.</li>
+  <li>Monitoring and logging.</li>
+  <li>Restricting unnecessary network services.</li>
+ </ul>
+ <h3>Network segmentation</h3>
+ <p>Segmentation divides a network into separate sections. For example, a school may separate administration computers, student devices and guest Wi-Fi.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 230" role="img" aria-label="Network separated into administration student and guest networks">
+  <rect class="node" x="205" y="10" width="190" height="48" rx="8"/>
+  <text x="300" y="40" text-anchor="middle">Managed router</text>
+  <path class="arrow" d="M300 58 V90 M100 90 H500 M100 90 V125 M300 90 V125 M500 90 V125"/>
+  <rect class="node" x="20" y="125" width="160" height="75" rx="8"/>
+  <rect class="node" x="220" y="125" width="160" height="75" rx="8"/>
+  <rect class="node" x="420" y="125" width="160" height="75" rx="8"/>
+  <text x="100" y="155" text-anchor="middle">Administration</text><text x="100" y="178" text-anchor="middle">Network</text>
+  <text x="300" y="155" text-anchor="middle">Student</text><text x="300" y="178" text-anchor="middle">Network</text>
+  <text x="500" y="155" text-anchor="middle">Guest</text><text x="500" y="178" text-anchor="middle">Network</text>
+ </svg>
+ </div>
+ </section>
+
+ <section class="lesson" id="l7">
+ <h2>Lesson 7: Firewalls</h2>
+ <p>A firewall monitors and controls network traffic according to configured security rules.</p>
+ <h3>Types of firewalls</h3>
+ <ul>
+  <li><strong>Host firewall:</strong> Runs on an individual computer.</li>
+  <li><strong>Network firewall:</strong> Protects traffic entering or leaving a network.</li>
+  <li><strong>Cloud firewall:</strong> Applies traffic controls to cloud resources.</li>
+  <li><strong>Application-aware firewall:</strong> Can inspect traffic at a more detailed application level.</li>
+ </ul>
+ <h3>Firewall rules</h3>
+ <p>Rules can consider source address, destination address, protocol, port and direction of traffic.</p>
+ <h3>Default-deny principle</h3>
+ <p>A default-deny approach blocks traffic unless it is explicitly permitted. Rules should be carefully designed so legitimate services continue to work.</p>
+ <div class="info tip">A firewall is one layer of protection. It does not replace secure passwords, updates, backups or careful user behaviour.</div>
+ </section>
+
+ <section class="lesson" id="l8">
+ <h2>Lesson 8: Encryption</h2>
+ <p>Encryption transforms readable information into a protected form so that it cannot be understood without the required key.</p>
+ <h3>Symmetric encryption</h3>
+ <p>The same secret key is used to encrypt and decrypt information. It is efficient for protecting large amounts of data.</p>
+ <h3>Asymmetric encryption</h3>
+ <p>Uses a related public key and private key. Public-key cryptography supports secure key exchange and digital signatures.</p>
+ <h3>Hashing</h3>
+ <p>Hashing produces a fixed-length digest from input data. Secure hash functions are designed to make it impractical to recover the original input from the digest.</p>
+ <pre>Example concept:
+Original data → Hash function → Digest</pre>
+ <h3>HTTPS</h3>
+ <p>HTTPS uses TLS to protect web communication. It helps provide confidentiality and integrity and authenticates the server through digital certificates.</p>
+ <div class="info warning">Encryption and hashing are different. Hashing is not a reversible way to hide information.</div>
+ </section>
+
+ <section class="lesson" id="l9">
+ <h2>Lesson 9: Linux Security Fundamentals</h2>
+ <p>Linux security includes user accounts, permissions, software updates, service management and system configuration.</p>
+ <h3>Important commands</h3>
+ <pre># Display current username
+whoami
+
+# Display user identity and groups
+id
+
+# Display system information
+uname -a
+
+# View filesystem usage
+df -h
+
+# View memory information
+free -h
+
+# Check available package updates on Kali
+sudo apt update</pre>
+ <h3>Principle of least privilege</h3>
+ <p>Users and applications should receive only the permissions necessary to perform their legitimate tasks.</p>
+ <h3>Root account</h3>
+ <p>The root account has extensive administrative privileges. Use administrative access only when necessary and understand commands before running them.</p>
+ <div class="info warning">Do not copy unknown terminal commands from untrusted websites. A command run with administrative privileges can affect the entire system.</div>
+ </section>
+
+ <section class="lesson" id="l10">
+ <h2>Lesson 10: Linux File Permissions</h2>
+ <p>Linux permissions control which users can read, write or execute files and directories.</p>
+ <h3>Three permission groups</h3>
+ <ul>
+  <li><strong>Owner:</strong> The user who owns the file.</li>
+  <li><strong>Group:</strong> Users belonging to the file's group.</li>
+  <li><strong>Others:</strong> Other system users.</li>
+ </ul>
+ <h3>Permission symbols</h3>
+ <ul>
+  <li><code>r</code> = Read.</li>
+  <li><code>w</code> = Write.</li>
+  <li><code>x</code> = Execute.</li>
+ </ul>
+ <h3>Example permissions</h3>
+ <pre>-rwxr-xr--
+</pre>
+ <p>This example represents read/write/execute for the owner, read/execute for the group, and read-only for others.</p>
+ <h3>Inspect permissions</h3>
+ <pre>ls -l</pre>
+ <h3>Change permissions — practice on your own test file</h3>
+ <pre>chmod 600 private-notes.txt</pre>
+ <p>This grants read/write access to the owner and no access to group or others. Use only on a file you own and understand.</p>
+ </section>
+
+ <section class="lesson" id="l11">
+ <h2>Lesson 11: Secure Web Browsing</h2>
+ <p>Safe browsing reduces exposure to scams, deceptive downloads, unsafe websites and privacy risks.</p>
+ <h3>Good browsing practices</h3>
+ <ul>
+  <li>Check the spelling of domain names.</li>
+  <li>Prefer HTTPS, while remembering that HTTPS alone does not prove a site is trustworthy.</li>
+  <li>Download software from official sources.</li>
+  <li>Keep your browser updated.</li>
+  <li>Review website permissions.</li>
+  <li>Be cautious with unexpected downloads.</li>
+  <li>Sign out of accounts on shared computers.</li>
+ </ul>
+ <h3>Browser permissions</h3>
+ <p>Websites may request access to your camera, microphone, location or notifications. Grant permissions only when needed and to websites you trust.</p>
+ </section>
+
+ <section class="lesson" id="l12">
+ <h2>Lesson 12: Mobile Security</h2>
+ <p>Smartphones contain personal messages, photographs, accounts and other sensitive information. They need proper security controls.</p>
+ <h3>Protect an Android device</h3>
+ <ul>
+  <li>Use a secure screen lock.</li>
+  <li>Install Android and app updates.</li>
+  <li>Install apps from trusted sources.</li>
+  <li>Review app permissions regularly.</li>
+  <li>Use device-finding and backup features where available.</li>
+  <li>Avoid unknown APK files.</li>
+  <li>Do not share verification codes.</li>
+  <li>Review devices signed into important accounts.</li>
+ </ul>
+ <h3>App permissions</h3>
+ <p>An application may request camera, microphone, contacts, files or location permissions. Check whether each permission is necessary for the app's purpose.</p>
+ <h3>Lost-device preparation</h3>
+ <p>Keep recovery information current, enable supported device-location features and know how to secure your accounts from another trusted device.</p>
+ </section>
+
+ <section class="lesson" id="l13">
+ <h2>Lesson 13: Vulnerabilities and Software Updates</h2>
+ <p>A vulnerability is a weakness in software, hardware or configuration that could affect security.</p>
+ <h3>Common causes</h3>
+ <ul>
+  <li>Outdated software.</li>
+  <li>Incorrect permissions.</li>
+  <li>Weak authentication.</li>
+  <li>Unnecessary exposed services.</li>
+  <li>Unsafe application design.</li>
+  <li>Incorrect security configuration.</li>
+ </ul>
+ <h3>Security updates</h3>
+ <p>Updates can fix bugs, improve reliability and address known security vulnerabilities.</p>
+ <h3>Responsible maintenance</h3>
+ <ol>
+  <li>Use trusted software sources.</li>
+  <li>Review update information.</li>
+  <li>Back up important data.</li>
+  <li>Apply updates according to the device or organisation's maintenance policy.</li>
+  <li>Verify that important applications still work.</li>
+ </ol>
+ </section>
+
+ <section class="lesson" id="l14">
+ <h2>Lesson 14: Backups and Recovery</h2>
+ <p>A backup is a separate copy of information that can be used to restore data after loss, damage or accidental deletion.</p>
+ <h3>Backup types</h3>
+ <ul>
+  <li><strong>Full backup:</strong> Copies all selected information.</li>
+  <li><strong>Incremental backup:</strong> Copies changes made since the previous backup.</li>
+  <li><strong>Differential backup:</strong> Copies changes made since the last full backup.</li>
+ </ul>
+ <h3>The 3-2-1 backup principle</h3>
+ <ul>
+  <li>Keep three copies of important information.</li>
+  <li>Use two different storage types.</li>
+  <li>Keep one copy in a separate location.</li>
+ </ul>
+ <div class="diagram">
+ <svg viewBox="0 0 600 220" role="img" aria-label="Three backup copies across different storage">
+  <rect class="node" x="15" y="65" width="165" height="90" rx="8"/>
+  <rect class="node" x="218" y="65" width="165" height="90" rx="8"/>
+  <rect class="node" x="420" y="65" width="165" height="90" rx="8"/>
+  <text x="97" y="100" text-anchor="middle">Original data</text><text x="97" y="125" text-anchor="middle">Computer</text>
+  <text x="300" y="100" text-anchor="middle">Backup copy</text><text x="300" y="125" text-anchor="middle">External drive</text>
+  <text x="502" y="100" text-anchor="middle">Backup copy</text><text x="502" y="125" text-anchor="middle">Separate location</text>
+  <path class="arrow" d="M180 110 H218 M383 110 H420"/>
+ </svg>
+ </div>
+ <p>Backups should be tested periodically. A backup that cannot be restored is not a reliable recovery plan.</p>
+ </section>
+
+ <section class="lesson" id="l15">
+ <h2>Lesson 15: Incident Response</h2>
+ <p>An incident is an event that may affect the confidentiality, integrity or availability of systems or information.</p>
+ <h3>Incident response stages</h3>
+ <ol>
+  <li><strong>Preparation:</strong> Establish policies, contacts and backup arrangements.</li>
+  <li><strong>Identification:</strong> Recognise and report suspicious activity.</li>
+  <li><strong>Containment:</strong> Limit further impact using approved procedures.</li>
+  <li><strong>Eradication:</strong> Remove the underlying cause safely.</li>
+  <li><strong>Recovery:</strong> Restore systems and verify normal operation.</li>
+  <li><strong>Lessons learned:</strong> Document improvements to prevent recurrence.</li>
+ </ol>
+ <div class="info warning">If you discover a possible security incident, notify the responsible administrator or trusted adult. Do not investigate beyond your authorisation or destroy evidence.</div>
+ </section>
+
+ <section class="lesson" id="l16">
+ <h2>Lesson 16: Ethical Cybersecurity</h2>
+ <p>Ethical cybersecurity means using technical knowledge responsibly, lawfully and with respect for other people's systems and information.</p>
+ <h3>Core principles</h3>
+ <ul>
+  <li>Obtain clear permission before testing a system.</li>
+  <li>Respect privacy and confidentiality.</li>
+  <li>Work only within the agreed scope.</li>
+  <li>Avoid disrupting services or accessing private information.</li>
+  <li>Document findings honestly.</li>
+  <li>Report weaknesses through responsible channels.</li>
+ </ul>
+ <h3>Defensive learning activities</h3>
+ <ul>
+  <li>Review security settings on your own computer.</li>
+  <li>Practise password safety.</li>
+  <li>Learn Linux permissions using test files.</li>
+  <li>Draw a network security diagram.</li>
+  <li>Study sample security policies.</li>
+ </ul>
+ <div class="info tip">Permission is not implied by the fact that a device, website or Wi-Fi network is publicly visible.</div>
+ </section>
+
+ <section class="lesson" id="l17">
+ <h2>Lesson 17: Data Protection and Privacy</h2>
+ <p>Data protection involves handling personal and sensitive information responsibly throughout its lifecycle.</p>
+ <h3>Important practices</h3>
+ <ul>
+  <li>Collect only information that is necessary.</li>
+  <li>Limit access to authorised people.</li>
+  <li>Store sensitive information securely.</li>
+  <li>Use encryption where appropriate.</li>
+  <li>Keep information accurate.</li>
+  <li>Delete information when it is no longer required, following applicable rules.</li>
+  <li>Protect backups and exported files.</li>
+ </ul>
+ <h3>Data classification</h3>
+ <p>Organisations may classify information as public, internal, confidential or highly restricted. The classification determines how it should be stored and shared.</p>
+ </section>
+
+ <section class="lesson" id="l18">
+ <h2>Lesson 18: Security Monitoring and Logs</h2>
+ <p>Security monitoring involves reviewing system activity to identify errors, unusual events and possible security incidents.</p>
+ <h3>What logs can record</h3>
+ <ul>
+  <li>Successful and failed sign-in events.</li>
+  <li>Application errors.</li>
+  <li>System startup and shutdown.</li>
+  <li>Network service events.</li>
+  <li>Administrative changes.</li>
+ </ul>
+ <h3>Linux learning commands</h3>
+ <pre># View recent system log messages
+journalctl -n 30
+
+# View recent login history
+last
+
+# Display current logged-in users
+who
+
+# View system uptime
+uptime</pre>
+ <p>Log access depends on system permissions and configuration. Logs may contain private information, so handle them carefully.</p>
+ </section>
+
+ <section class="lesson" id="l19">
+ <h2>Lesson 19: Practical Cybersecurity Projects</h2>
+ <h3>Project 1: Personal security checklist</h3>
+ <p>Prepare a checklist for protecting a phone and computer. Include updates, screen locks, account security and backups.</p>
+ <h3>Project 2: Password safety guide</h3>
+ <p>Create a short guide explaining unique passwords, passphrases, password managers and MFA.</p>
+ <h3>Project 3: Linux permissions laboratory</h3>
+ <p>Create a harmless text file in your own home directory, inspect its permissions and explain what owner, group and others can do.</p>
+ <pre>touch security-practice.txt
+ls -l security-practice.txt
+chmod 600 security-practice.txt
+ls -l security-practice.txt</pre>
+ <h3>Project 4: Backup plan</h3>
+ <p>Design a backup plan for a small school, including frequency, storage locations, access restrictions and restore testing.</p>
+ <h3>Project 5: Security incident report</h3>
+ <p>Write a fictional report about an unexpected account sign-in alert. Include the event, immediate safe actions, reporting process and lessons learned.</p>
+ </section>
+
+ <section class="lesson" id="l20">
+ <h2>Lesson 20: Revision Questions</h2>
+ <div class="question"><strong>1.</strong> Define cybersecurity.</div>
+ <div class="question"><strong>2.</strong> Explain the three principles of the CIA Triad.</div>
+ <div class="question"><strong>3.</strong> What is malware?</div>
+ <div class="question"><strong>4.</strong> Explain phishing and give two warning signs.</div>
+ <div class="question"><strong>5.</strong> State four characteristics of good password management.</div>
+ <div class="question"><strong>6.</strong> Differentiate authentication from authorisation.</div>
+ <div class="question"><strong>7.</strong> What is multi-factor authentication?</div>
+ <div class="question"><strong>8.</strong> What is the purpose of a firewall?</div>
+ <div class="question"><strong>9.</strong> Explain encryption and hashing.</div>
+ <div class="question"><strong>10.</strong> What does the principle of least privilege mean?</div>
+ <div class="question"><strong>11.</strong> Explain Linux read, write and execute permissions.</div>
+ <div class="question"><strong>12.</strong> Give four safe web browsing practices.</div>
+ <div class="question"><strong>13.</strong> List five ways to secure an Android device.</div>
+ <div class="question"><strong>14.</strong> What is a software vulnerability?</div>
+ <div class="question"><strong>15.</strong> Explain the 3-2-1 backup principle.</div>
+ <div class="question"><strong>16.</strong> List the main stages of incident response.</div>
+ <div class="question"><strong>17.</strong> Why is permission necessary before security testing?</div>
+ <div class="question"><strong>18.</strong> What is security monitoring?</div>
+ <h3>Practical assessment</h3>
+ <ol>
+  <li>Create a personal computer security checklist.</li>
+  <li>Explain the difference between encryption and hashing.</li>
+  <li>Inspect permissions on a test file you own.</li>
+  <li>Design a secure backup plan.</li>
+  <li>Write an incident response report for a fictional security alert.</li>
+ </ol>
+ <div class="info tip"><strong>Final challenge:</strong> Design a cybersecurity policy for a small school. Include account security, device protection, network security, backups, privacy and incident reporting.</div>
+ </section>
+
+ <div class="lesson">
+  <h2>Course completion</h2>
+  <p>Mark lessons as completed after studying them. Your progress is saved in this browser.</p>
+  <div id="checklist"></div>
+  <p id="finalStatus"></p>
+  <button onclick="resetProgress()">Reset course progress</button>
+ </div>
+
+ </main>
+ </div>
+</div>
+
+<footer>
+ <strong>JAICHA TECH</strong><br>
+ Learn. Build. Innovate.<br>
+ Cybersecurity Academy
+</footer>
+
+<script>
+const lessonNames=[
+"Introduction to Cybersecurity","CIA Triad","Common Cyber Threats",
+"Password Security","Authentication and Authorisation","Network Security",
+"Firewalls","Encryption","Linux Security","File Permissions",
+"Secure Web Browsing","Mobile Security","Vulnerabilities and Updates",
+"Backups and Recovery","Incident Response","Ethical Cybersecurity",
+"Data Protection and Privacy","Security Monitoring","Practical Projects",
+"Revision Questions"
+];
+
+const storageKey="jaichaCybersecurityCompleted";
+let completed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+
+function saveProgress(){
+ localStorage.setItem(storageKey,JSON.stringify(completed));
+ renderProgress();
+}
+
+function renderProgress(){
+ const box=document.getElementById("checklist");
+ box.innerHTML="";
+ lessonNames.forEach((name,index)=>{
+  const label=document.createElement("label");
+  label.className="check";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.checked=completed.includes(index);
+  input.addEventListener("change",()=>{
+   if(input.checked){
+    if(!completed.includes(index))completed.push(index);
+   }else{
+    completed=completed.filter(item=>item!==index);
+   }
+   saveProgress();
+  });
+  const span=document.createElement("span");
+  span.textContent=(index+1)+". "+name;
+  label.append(input,span);
+  box.appendChild(label);
+ });
+ const count=completed.length;
+ const percent=Math.round(count/lessonNames.length*100);
+ document.getElementById("progressText").textContent=
+ count+" of "+lessonNames.length+" lessons completed ("+percent+"%)";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("finalStatus").textContent=
+ count===lessonNames.length
+ ?"Congratulations! You have completed the Cybersecurity Academy lessons."
+ :"Keep studying. Complete all lessons to finish this course.";
+}
+
+function resetProgress(){
+ if(confirm("Are you sure you want to reset your Cybersecurity Academy progress?")){
+  completed=[];
+  saveProgress();
+ }
+}
+renderProgress();
+</script>
+</body>
+</html>

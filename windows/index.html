@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | Windows Technology</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f2bd50;--text:#edf3fa;--muted:#aab8c9;--line:#294057;--green:#49d6a0;--blue:#65b8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.75}
+header{background:linear-gradient(130deg,#101f32,#1c3654);padding:38px 20px;border-bottom:2px solid var(--gold)}
+header h1{color:var(--gold);margin:0;font-size:30px}
+header p{color:var(--muted)}
+.container{max-width:1100px;margin:auto;padding:20px}
+nav{background:var(--panel);padding:14px;border-radius:12px;margin:20px 0}
+nav a{color:var(--gold);text-decoration:none;margin:5px 12px 5px 0;display:inline-block}
+section{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px;margin:22px 0;scroll-margin-top:15px}
+h2{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:9px}
+h3{color:var(--blue);margin-top:24px}
+p,li{color:#d4deea}
+pre{background:#050b13;padding:16px;border-radius:9px;overflow-x:auto;border:1px solid var(--line);color:#a9e5c9;white-space:pre-wrap}
+code{color:#a9e5c9}
+.diagram{background:#091626;border:1px solid var(--line);border-radius:12px;padding:15px;margin:18px 0;text-align:center;overflow:hidden}
+.diagram svg{width:100%;max-width:650px;height:auto}
+.diagram figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.boxes{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.node{background:#193b5a;border:1px solid #4381b2;padding:12px;border-radius:9px;min-width:110px;text-align:center;color:white}
+.arrow{color:var(--gold);font-size:24px}
+.note{background:#182b40;border-left:4px solid var(--gold);padding:12px 15px;margin:17px 0;border-radius:5px}
+.exercise{background:#102b2a;border-left:4px solid var(--green);padding:12px 15px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:#162a40;padding:15px;border-radius:10px;border:1px solid var(--line)}
+.tile strong{color:var(--gold)}
+button{background:var(--gold);color:#101820;border:0;padding:10px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
+.progress{height:12px;background:#263b52;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:.3s}
+.lesson{border-bottom:1px solid var(--line);padding:10px 0}
+.lesson label{cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:600px){header h1{font-size:24px}section{padding:16px}.container{padding:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<h1>JAICHA TECH — WINDOWS TECHNOLOGY</h1>
+<p>Learn. Build. Innovate.</p>
+<p>A complete beginner-to-advanced learning course for Microsoft Windows.</p>
+</div>
+</header>
+
+<main class="container">
+
+<nav>
+<a href="../index.html">Home</a>
+<a href="../courses/index.html">Programming Courses</a>
+<a href="../student/dashboard.html">Student Dashboard</a>
+<a href="../examinations/index.html">Examinations</a>
+</nav>
+
+<section>
+<h2>Course Introduction</h2>
+<p>Microsoft Windows is an operating system developed by Microsoft. It provides an environment for running applications, managing files, connecting devices and performing computer tasks.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 650 300" role="img" aria-label="Windows desktop illustration">
+<rect x="35" y="15" width="580" height="250" rx="14" fill="#172f4b" stroke="#65b8ff" stroke-width="3"/>
+<rect x="55" y="35" width="540" height="190" rx="5" fill="#0b1e34"/>
+<rect x="55" y="205" width="540" height="20" fill="#263d58"/>
+<rect x="65" y="48" width="125" height="65" rx="5" fill="#244d75"/>
+<rect x="205" y="48" width="125" height="65" rx="5" fill="#244d75"/>
+<rect x="345" y="48" width="125" height="65" rx="5" fill="#244d75"/>
+<rect x="65" y="125" width="125" height="65" rx="5" fill="#244d75"/>
+<rect x="205" y="125" width="125" height="65" rx="5" fill="#244d75"/>
+<rect x="345" y="125" width="125" height="65" rx="5" fill="#244d75"/>
+<text x="325" y="252" fill="#f2bd50" text-anchor="middle" font-size="14">WINDOWS DESKTOP</text>
+<path d="M265 265 L385 265 L405 285 L245 285 Z" fill="#657c96"/>
+</svg>
+<figcaption>Illustration: a simplified computer desktop environment.</figcaption>
+</figure>
+
+<h3>Learning objectives</h3>
+<ul>
+<li>Understand operating systems and Windows versions.</li>
+<li>Navigate the Windows desktop.</li>
+<li>Manage files, folders and storage.</li>
+<li>Configure Windows settings.</li>
+<li>Understand hardware, drivers and Device Manager.</li>
+<li>Use Command Prompt and PowerShell.</li>
+<li>Understand Windows installation and recovery.</li>
+<li>Manage networking and security.</li>
+<li>Diagnose common computer problems.</li>
+</ul>
+</section>
+
+<section>
+<h2>Course Progress</h2>
+<p>Completed lessons: <strong id="count">0</strong> / 20</p>
+<div class="progress"><div id="bar"></div></div>
+</section>
+
+<section>
+<h2>Lesson 1: Introduction to Operating Systems</h2>
+<h3>What is an operating system?</h3>
+<p>An operating system (OS) is system software that manages computer hardware and software resources. It provides services that applications use to operate.</p>
+<h3>Main responsibilities</h3>
+<ul>
+<li>Process management: controls running programs.</li>
+<li>Memory management: allocates RAM to applications.</li>
+<li>File management: organizes files and folders.</li>
+<li>Device management: coordinates hardware.</li>
+<li>Security: manages permissions and accounts.</li>
+<li>User interface: provides graphical and command-line interaction.</li>
+</ul>
+
+<figure class="diagram">
+<div class="boxes">
+<div class="node">User</div><div class="arrow">↓</div>
+<div class="node">Applications</div><div class="arrow">↓</div>
+<div class="node">Operating System</div><div class="arrow">↓</div>
+<div class="node">Hardware</div>
+</div>
+<figcaption>How users and applications interact with computer hardware through an operating system.</figcaption>
+</figure>
+
+<h3>Examples of operating systems</h3>
+<div class="grid">
+<div class="tile"><strong>Windows</strong><p>Common on personal computers.</p></div>
+<div class="tile"><strong>Linux</strong><p>Used on servers, desktops and development systems.</p></div>
+<div class="tile"><strong>macOS</strong><p>Apple's desktop operating system.</p></div>
+<div class="tile"><strong>Android</strong><p>Mobile operating system based on Linux.</p></div>
+</div>
+<h3>Windows applications</h3>
+<p>Applications such as browsers, word processors, media players and development environments run on top of Windows.</p>
+</section>
+
+<section>
+<h2>Lesson 2: Windows Versions and Editions</h2>
+<p>Windows has developed through several generations.</p>
+<h3>Important versions</h3>
+<ul>
+<li>Windows XP: an older widely used Windows release.</li>
+<li>Windows 7: introduced a familiar desktop experience.</li>
+<li>Windows 8 and 8.1: introduced a touch-focused Start screen.</li>
+<li>Windows 10: brought back a familiar Start menu and broad desktop support.</li>
+<li>Windows 11: modern Windows desktop with updated interface and system requirements.</li>
+</ul>
+<h3>Windows editions</h3>
+<ul>
+<li><b>Home:</b> designed for general personal use.</li>
+<li><b>Pro:</b> includes additional business and administration features.</li>
+<li><b>Enterprise:</b> designed for organizations with advanced management requirements.</li>
+<li><b>Education:</b> intended for educational environments.</li>
+</ul>
+<h3>Find your Windows version</h3>
+<pre>Press Windows + R
+Type: winver
+Press Enter</pre>
+<p>You can also open Settings → System → About.</p>
+<div class="note">Different Windows versions have different support periods. Check Microsoft's official lifecycle information before choosing an installation.</div>
+</section>
+
+<section>
+<h2>Lesson 3: Understanding the Windows Desktop</h2>
+<p>The desktop is the main graphical workspace displayed after signing in.</p>
+<h3>Main desktop components</h3>
+<div class="grid">
+<div class="tile"><strong>Desktop</strong><p>Main workspace for shortcuts and files.</p></div>
+<div class="tile"><strong>Start Menu</strong><p>Access applications, search and power options.</p></div>
+<div class="tile"><strong>Taskbar</strong><p>Shows running and pinned applications.</p></div>
+<div class="tile"><strong>System Tray</strong><p>Displays notifications and status icons.</p></div>
+<div class="tile"><strong>File Explorer</strong><p>Browse files, folders and drives.</p></div>
+<div class="tile"><strong>Settings</strong><p>Configure the computer.</p></div>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 650 290" role="img" aria-label="Windows desktop components diagram">
+<rect x="20" y="15" width="610" height="250" rx="10" fill="#102c48" stroke="#65b8ff" stroke-width="2"/>
+<rect x="20" y="230" width="610" height="35" fill="#263e59"/>
+<rect x="38" y="242" width="16" height="12" fill="#65b8ff"/>
+<rect x="70" y="239" width="90" height="18" rx="4" fill="#476785"/>
+<rect x="170" y="239" width="90" height="18" rx="4" fill="#476785"/>
+<text x="325" y="95" fill="white" font-size="24" text-anchor="middle">DESKTOP</text>
+<text x="325" y="125" fill="#aab8c9" font-size="14" text-anchor="middle">Application shortcuts and windows</text>
+<text x="325" y="255" fill="white" font-size="13" text-anchor="middle">TASKBAR</text>
+<text x="550" y="220" fill="#f2bd50" font-size="12">System tray</text>
+<path d="M550 215 L590 243" stroke="#f2bd50" fill="none"/>
+</svg>
+<figcaption>Simplified Windows desktop layout.</figcaption>
+</figure>
+<h3>Useful keyboard shortcuts</h3>
+<ul>
+<li>Windows + D: show desktop.</li>
+<li>Windows + E: open File Explorer.</li>
+<li>Windows + I: open Settings.</li>
+<li>Windows + L: lock the computer.</li>
+<li>Alt + Tab: switch applications.</li>
+<li>Ctrl + Shift + Esc: open Task Manager.</li>
+<li>Windows + R: open Run.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 4: File and Folder Management</h2>
+<p>A file stores information. A folder organizes files and other folders.</p>
+<h3>Common file types</h3>
+<ul>
+<li>.txt — text file.</li>
+<li>.pdf — portable document.</li>
+<li>.jpg and .png — images.</li>
+<li>.mp3 — audio.</li>
+<li>.mp4 — video.</li>
+<li>.html — web page.</li>
+<li>.py — Python program.</li>
+<li>.exe — Windows executable program.</li>
+<li>.zip — compressed archive.</li>
+</ul>
+<h3>Create a folder</h3>
+<ol>
+<li>Open File Explorer using Windows + E.</li>
+<li>Choose a location.</li>
+<li>Right-click an empty area.</li>
+<li>Select New → Folder.</li>
+<li>Enter a name.</li>
+</ol>
+<h3>File operations</h3>
+<ul>
+<li>Copy: Ctrl + C.</li>
+<li>Paste: Ctrl + V.</li>
+<li>Cut: Ctrl + X.</li>
+<li>Rename: F2.</li>
+<li>Delete: Delete key.</li>
+<li>Select all: Ctrl + A.</li>
+<li>Search: Ctrl + F or use the search box.</li>
+</ul>
+<h3>Understand file paths</h3>
+<pre>C:\Users\Student\Documents\JAICHA</pre>
+<p>C: represents a drive. Users contains user profiles. Student is an example user folder. Documents contains personal documents. JAICHA is a subfolder.</p>
+<h3>File extensions</h3>
+<p>File extensions help Windows identify file types. Enable File name extensions in File Explorer → View to see them.</p>
+<div class="note">Do not rename an extension unless you understand the file format. Changing .jpg to .pdf does not convert an image into a PDF.</div>
+</section>
+
+<section>
+<h2>Lesson 5: Windows Settings and Personalization</h2>
+<p>Windows Settings is the central interface for configuring the operating system.</p>
+<h3>Open Settings</h3>
+<pre>Windows + I</pre>
+<h3>Important settings categories</h3>
+<ul>
+<li>System: display, sound, notifications and power.</li>
+<li>Bluetooth & devices: connected peripherals.</li>
+<li>Network & internet: Wi-Fi, Ethernet and VPN settings.</li>
+<li>Personalization: wallpaper, colors and themes.</li>
+<li>Apps: installed applications and default apps.</li>
+<li>Accounts: sign-in and account settings.</li>
+<li>Privacy & security: privacy controls and Windows Security.</li>
+<li>Windows Update: updates and update history.</li>
+</ul>
+<h3>Personalization</h3>
+<ol>
+<li>Open Settings.</li>
+<li>Select Personalization.</li>
+<li>Choose Background to change wallpaper.</li>
+<li>Choose Colors to configure appearance.</li>
+<li>Choose Themes to manage themes.</li>
+</ol>
+<h3>Display settings</h3>
+<p>Display settings control resolution, scaling, orientation and multiple monitor arrangements.</p>
+<h3>Sound settings</h3>
+<p>Choose output devices such as speakers or headphones and configure volume and input devices.</p>
+</section>
+
+<section>
+<h2>Lesson 6: Computer Hardware and System Information</h2>
+<p>Hardware means the physical components of a computer.</p>
+<div class="grid">
+<div class="tile"><strong>CPU</strong><p>Executes instructions and calculations.</p></div>
+<div class="tile"><strong>RAM</strong><p>Temporary working memory for active programs.</p></div>
+<div class="tile"><strong>SSD/HDD</strong><p>Long-term storage for files and applications.</p></div>
+<div class="tile"><strong>Motherboard</strong><p>Connects computer components.</p></div>
+<div class="tile"><strong>GPU</strong><p>Processes graphics and visual output.</p></div>
+<div class="tile"><strong>Power supply</strong><p>Provides electrical power to components.</p></div>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 650 290" role="img" aria-label="Computer hardware block diagram">
+<rect x="220" y="20" width="210" height="65" rx="9" fill="#214c70" stroke="#65b8ff"/>
+<text x="325" y="58" fill="white" text-anchor="middle" font-size="20">CPU</text>
+<path d="M325 85 V115 M120 115 H530 M120 115 V145 M325 115 V145 M530 115 V145" stroke="#f2bd50" stroke-width="3" fill="none"/>
+<rect x="35" y="145" width="170" height="75" rx="8" fill="#193c5c" stroke="#65b8ff"/>
+<rect x="240" y="145" width="170" height="75" rx="8" fill="#193c5c" stroke="#65b8ff"/>
+<rect x="445" y="145" width="170" height="75" rx="8" fill="#193c5c" stroke="#65b8ff"/>
+<text x="120" y="188" fill="white" text-anchor="middle">RAM</text>
+<text x="325" y="188" fill="white" text-anchor="middle">STORAGE</text>
+<text x="530" y="188" fill="white" text-anchor="middle">GPU</text>
+<text x="325" y="260" fill="#aab8c9" text-anchor="middle">Components communicate through the motherboard.</text>
+</svg>
+<figcaption>Simplified hardware relationship diagram.</figcaption>
+</figure>
+<h3>Check computer information</h3>
+<pre>Windows + R
+msinfo32</pre>
+<p>System Information displays hardware resources, components and software environment.</p>
+<h3>Other useful diagnostic tools</h3>
+<pre>winver
+dxdiag
+taskmgr</pre>
+<ul>
+<li>winver: Windows version.</li>
+<li>dxdiag: DirectX and graphics diagnostic information.</li>
+<li>taskmgr: Task Manager.</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 7: BIOS, UEFI and Boot Process</h2>
+<p>BIOS and UEFI are firmware interfaces that initialize hardware and begin the operating system startup process.</p>
+<h3>BIOS versus UEFI</h3>
+<ul>
+<li>BIOS is the older firmware approach.</li>
+<li>UEFI is the modern firmware interface.</li>
+<li>UEFI supports modern boot features and commonly works with GPT disks.</li>
+</ul>
+<figure class="diagram">
+<div class="boxes">
+<div class="node">Power on</div><span class="arrow">→</span>
+<div class="node">BIOS / UEFI</div><span class="arrow">→</span>
+<div class="node">Boot manager</div>
+</div>
+<div class="arrow">↓</div>
+<div class="boxes"><div class="node">Windows loader</div><span class="arrow">→</span><div class="node">Windows starts</div></div>
+<figcaption>Simplified computer startup sequence.</figcaption>
+</figure>
+<h3>Important concepts</h3>
+<ul>
+<li>POST: Power-On Self-Test.</li>
+<li>Boot order: priority of startup devices.</li>
+<li>Secure Boot: helps prevent unauthorized boot software.</li>
+<li>TPM: security hardware used by supported Windows features.</li>
+<li>GPT: modern disk partitioning format.</li>
+<li>MBR: older partitioning format.</li>
+</ul>
+<h3>Check BIOS mode from Windows</h3>
+<pre>Windows + R
+msinfo32</pre>
+<p>Look for BIOS Mode in System Summary.</p>
+<div class="note">Firmware menus differ between computer manufacturers. Do not change firmware settings without understanding their purpose.</div>
+</section>
+
+<section>
+<h2>Lesson 8: Windows Installation Requirements</h2>
+<p>Before installing Windows, check whether the computer meets the requirements for the selected Windows version.</p>
+<h3>General preparation</h3>
+<ul>
+<li>Check processor compatibility.</li>
+<li>Check available RAM and storage.</li>
+<li>Check firmware and Secure Boot requirements where applicable.</li>
+<li>Check TPM requirements for Windows 11.</li>
+<li>Back up important files.</li>
+<li>Obtain installation media from Microsoft.</li>
+<li>Have required device drivers available if needed.</li>
+</ul>
+<h3>Windows 11 requirements</h3>
+<p>Windows 11 has specific supported processor, memory, storage, firmware and security requirements. Consult Microsoft's current official requirements because they can change.</p>
+<h3>Understand installation choices</h3>
+<div class="grid">
+<div class="tile"><strong>Upgrade</strong><p>Moves to a newer supported Windows version while retaining eligible content.</p></div>
+<div class="tile"><strong>Clean installation</strong><p>Installs Windows into a selected target location and may erase existing data.</p></div>
+<div class="tile"><strong>Recovery</strong><p>Attempts to repair or restore an existing Windows installation.</p></div>
+</div>
+<div class="note">A clean installation or partition change can erase data. Back up important files before proceeding.</div>
+</section>
+
+<section>
+<h2>Lesson 9: Bootable USB and Installation Concepts</h2>
+<p>A bootable USB contains installation or recovery files that a computer can start from.</p>
+<h3>What you need</h3>
+<ul>
+<li>A compatible USB drive.</li>
+<li>Official Windows installation media.</li>
+<li>A compatible computer.</li>
+<li>A backup of important data.</li>
+</ul>
+<figure class="diagram">
+<div class="boxes">
+<div class="node">Windows image</div><span class="arrow">→</span>
+<div class="node">USB installer</div><span class="arrow">→</span>
+<div class="node">Computer boot</div>
+</div>
+<figcaption>Conceptual flow of creating and using installation media.</figcaption>
+</figure>
+<h3>Installation stages</h3>
+<ol>
+<li>Start the computer using installation media.</li>
+<li>Select language and keyboard preferences.</li>
+<li>Choose the installation option.</li>
+<li>Review the destination carefully.</li>
+<li>Complete setup and configure the user account.</li>
+<li>Install updates and appropriate drivers.</li>
+</ol>
+<h3>Important terms</h3>
+<ul>
+<li>ISO: disk image file.</li>
+<li>Boot menu: temporary device selection menu.</li>
+<li>Partition: logical section of a storage device.</li>
+<li>Format: prepares a storage volume with a filesystem.</li>
+<li>Driver: software that helps Windows communicate with hardware.</li>
+</ul>
+<div class="note">Never delete or format partitions unless you know exactly what they contain. Do not bypass licensing or activation requirements.</div>
+</section>
+
+<section>
+<h2>Lesson 10: Disk Management and Storage</h2>
+<p>Disk Management is a Windows utility for viewing and managing storage disks and partitions.</p>
+<h3>Open Disk Management</h3>
+<pre>Windows + R
+diskmgmt.msc</pre>
+<h3>Important storage terms</h3>
+<ul>
+<li>Disk: physical or virtual storage device.</li>
+<li>Partition: a defined region of a disk.</li>
+<li>Volume: a formatted storage area Windows can use.</li>
+<li>Filesystem: the method used to organize files.</li>
+<li>Drive letter: a label such as C: or D:.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 650 170" role="img" aria-label="Disk partition diagram">
+<rect x="30" y="45" width="590" height="65" rx="8" fill="#152b42" stroke="#65b8ff" stroke-width="2"/>
+<rect x="35" y="50" width="345" height="55" rx="5" fill="#245d83"/>
+<rect x="385" y="50" width="230" height="55" rx="5" fill="#397b68"/>
+<text x="207" y="83" fill="white" text-anchor="middle">C: Windows</text>
+<text x="500" y="83" fill="white" text-anchor="middle">D: Data</text>
+<text x="325" y="140" fill="#aab8c9" text-anchor="middle">Example only — not a recommended partition size.</text>
+</svg>
+<figcaption>Illustration of a disk containing two volumes.</figcaption>
+</figure>
+<h3>Useful storage commands</h3>
+<pre>chkdsk
+defrag
+diskpart</pre>
+<p>These commands have different purposes. DiskPart is an advanced disk-management tool; incorrect commands can destroy data. Do not experiment with destructive commands.</p>
+<h3>Check free storage</h3>
+<p>Open Settings → System → Storage, or use File Explorer → This PC.</p>
+</section>
+
+<section>
+<h2>Lesson 11: Device Manager and Drivers</h2>
+<p>Device Manager displays hardware devices and their driver status.</p>
+<h3>Open Device Manager</h3>
+<pre>Windows + R
+devmgmt.msc</pre>
+<h3>Common device categories</h3>
+<ul>
+<li>Keyboards.</li>
+<li>Mice and pointing devices.</li>
+<li>Display adapters.</li>
+<li>Network adapters.</li>
+<li>Sound, video and game controllers.</li>
+<li>Universal Serial Bus controllers.</li>
+<li>Storage controllers.</li>
+</ul>
+<h3>What is a driver?</h3>
+<p>A driver is software that allows Windows to communicate with a hardware device.</p>
+<h3>Common driver problems</h3>
+<ul>
+<li>Missing driver.</li>
+<li>Outdated driver.</li>
+<li>Incompatible driver.</li>
+<li>Corrupted driver installation.</li>
+<li>Hardware malfunction.</li>
+</ul>
+<h3>Safe troubleshooting approach</h3>
+<ol>
+<li>Identify the device and its exact model.</li>
+<li>Check its status in Device Manager.</li>
+<li>Check Windows Update.</li>
+<li>Use the computer manufacturer's official support website.</li>
+<li>Install the correct driver for the exact hardware and Windows version.</li>
+<li>Restart and test the device.</li>
+</ol>
+<div class="note">Avoid third-party driver packs from unknown websites.</div>
+</section>
+
+<section>
+<h2>Lesson 12: Windows Networking</h2>
+<p>Windows supports wired and wireless networking for internet access and communication between devices.</p>
+<h3>Common network types</h3>
+<ul>
+<li>Ethernet: wired network connection.</li>
+<li>Wi-Fi: wireless local network connection.</li>
+<li>Mobile hotspot: shares a mobile connection.</li>
+<li>VPN: creates an encrypted connection to another network.</li>
+</ul>
+<h3>Understand the connection</h3>
+<figure class="diagram">
+<div class="boxes">
+<div class="node">Internet</div><span class="arrow">↔</span>
+<div class="node">Router</div><span class="arrow">↔</span>
+<div class="node">Windows PC</div>
+</div>
+<figcaption>A basic home or office network.</figcaption>
+</figure>
+<h3>Useful CMD commands</h3>
+<pre>ipconfig
+ipconfig /all
+ping example.com
+nslookup example.com
+tracert example.com</pre>
+<h3>Command explanations</h3>
+<ul>
+<li>ipconfig: displays network configuration.</li>
+<li>ipconfig /all: shows detailed adapter information.</li>
+<li>ping: checks network reachability.</li>
+<li>nslookup: queries DNS information.</li>
+<li>tracert: displays the route toward a destination.</li>
+</ul>
+<h3>Basic troubleshooting</h3>
+<ol>
+<li>Check whether Wi-Fi is enabled.</li>
+<li>Check whether the correct network is selected.</li>
+<li>Check whether other devices can connect.</li>
+<li>Restart the router if you administer it.</li>
+<li>Check IP and DNS configuration.</li>
+<li>Contact the network administrator or service provider if necessary.</li>
+</ol>
+</section>
+
+<section>
+<h2>Lesson 13: Command Prompt (CMD)</h2>
+<p>Command Prompt is a Windows command-line interface. It allows users to perform tasks by entering text commands.</p>
+<h3>Open CMD</h3>
+<pre>Press Windows + R
+Type cmd
+Press Enter</pre>
+<h3>Basic commands</h3>
+<pre>dir
+cd
+mkdir
+rmdir
+copy
+move
+ren
+type
+cls
+whoami
+hostname
+systeminfo</pre>
+<h3>Examples</h3>
+<p>Display files:</p>
+<pre>dir</pre>
+<p>Change directory:</p>
+<pre>cd Documents</pre>
+<p>Create a folder:</p>
+<pre>mkdir JAICHA</pre>
+<p>Create a text file:</p>
+<pre>echo Hello JAICHA > notes.txt</pre>
+<p>Display its content:</p>
+<pre>type notes.txt</pre>
+<p>Clear the screen:</p>
+<pre>cls</pre>
+<h3>System commands</h3>
+<pre>tasklist
+hostname
+whoami
+systeminfo</pre>
+<div class="note">Some commands require administrator permissions. Use elevated access only when necessary and understand the effect of a command before running it.</div>
+</section>
+
+<section>
+<h2>Lesson 14: Windows PowerShell</h2>
+<p>PowerShell is a command-line shell and scripting environment designed for system administration and automation.</p>
+<h3>Open PowerShell</h3>
+<p>Search for PowerShell in the Start Menu.</p>
+<h3>Basic commands</h3>
+<pre>Get-Location
+Get-ChildItem
+Get-Date
+Get-ComputerInfo
+Get-Process
+Get-Service</pre>
+<h3>Understand the commands</h3>
+<ul>
+<li>Get-Location: shows current location.</li>
+<li>Get-ChildItem: lists items in a directory.</li>
+<li>Get-Date: displays date and time.</li>
+<li>Get-ComputerInfo: displays system information.</li>
+<li>Get-Process: lists processes.</li>
+<li>Get-Service: displays services.</li>
+</ul>
+<h3>Variables</h3>
+<pre>$name = "JAICHA TECH"
+Write-Output $name</pre>
+<h3>Simple loop</h3>
+<pre>1..5 | ForEach-Object {
+    Write-Output $_
+}</pre>
+<h3>CMD versus PowerShell</h3>
+<div class="grid">
+<div class="tile"><strong>CMD</strong><p>Traditional command-line environment with familiar Windows commands.</p></div>
+<div class="tile"><strong>PowerShell</strong><p>Supports scripting, automation and structured objects.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Lesson 15: Windows Security</h2>
+<p>Windows security protects the operating system, accounts, applications and information.</p>
+<h3>Important security features</h3>
+<ul>
+<li>Microsoft Defender Antivirus.</li>
+<li>Windows Firewall.</li>
+<li>Windows Security application.</li>
+<li>Secure Boot on supported devices.</li>
+<li>BitLocker on supported editions and hardware.</li>
+<li>Windows Hello on supported devices.</li>
+<li>User Account Control (UAC).</li>
+</ul>
+<h3>Open Windows Security</h3>
+<pre>Search: Windows Security</pre>
+<h3>Security principles</h3>
+<ol>
+<li>Use a strong, unique password.</li>
+<li>Keep Windows and applications updated.</li>
+<li>Install software from trusted sources.</li>
+<li>Use a standard account for everyday work when practical.</li>
+<li>Back up important files.</li>
+<li>Be careful with email attachments and unknown links.</li>
+<li>Use multi-factor authentication where available.</li>
+</ol>
+<div class="note">Antivirus software cannot guarantee complete protection. Safe browsing, updates and backups are also important.</div>
+</section>
+
+<section>
+<h2>Lesson 16: Windows Users and Permissions</h2>
+<p>Windows user accounts determine what a person can access and change.</p>
+<h3>Common account types</h3>
+<ul>
+<li>Administrator: can make system-wide changes.</li>
+<li>Standard user: has limited permissions for safer everyday use.</li>
+<li>Guest-style access: limited access where configured and supported.</li>
+</ul>
+<h3>Understand access permissions</h3>
+<p>Files and folders can have permissions such as Read, Write, Modify and Full Control.</p>
+<h3>View file properties</h3>
+<ol>
+<li>Right-click a file or folder.</li>
+<li>Select Properties.</li>
+<li>Open the Security tab.</li>
+<li>Review the listed users and permissions.</li>
+</ol>
+<h3>Why permissions matter</h3>
+<ul>
+<li>Prevent unauthorized changes.</li>
+<li>Protect private information.</li>
+<li>Limit accidental deletion.</li>
+<li>Support shared computers and organizations.</li>
+</ul>
+<div class="note">Do not change system-folder permissions unless you understand the consequences. Incorrect changes can make Windows unstable.</div>
+</section>
+
+<section>
+<h2>Lesson 17: Windows Update and Maintenance</h2>
+<p>Windows Update delivers supported security fixes, reliability improvements and feature updates.</p>
+<h3>Check for updates</h3>
+<pre>Settings → Windows Update → Check for updates</pre>
+<h3>Routine maintenance</h3>
+<ul>
+<li>Install supported security updates.</li>
+<li>Review installed applications.</li>
+<li>Remove applications you no longer need.</li>
+<li>Keep enough free disk space.</li>
+<li>Back up important documents.</li>
+<li>Check battery and storage health where available.</li>
+<li>Review startup applications.</li>
+</ul>
+<h3>Task Manager</h3>
+<pre>Ctrl + Shift + Esc</pre>
+<p>Task Manager displays processes, performance information, users and startup applications.</p>
+<h3>Storage cleanup</h3>
+<p>Open Settings → System → Storage. Review temporary files before deleting them.</p>
+<div class="note">Do not delete unfamiliar system files simply because they use storage space.</div>
+</section>
+
+<section>
+<h2>Lesson 18: Windows Recovery and Troubleshooting</h2>
+<p>Recovery tools help repair Windows when normal operation is affected.</p>
+<h3>Common symptoms</h3>
+<ul>
+<li>Windows starts slowly.</li>
+<li>Applications stop responding.</li>
+<li>No internet connection.</li>
+<li>Sound or keyboard stops working.</li>
+<li>Windows fails to start.</li>
+<li>Updates fail.</li>
+</ul>
+<h3>Basic diagnostic tools</h3>
+<pre>taskmgr
+msinfo32
+dxdiag
+devmgmt.msc
+eventvwr.msc</pre>
+<h3>System File Checker</h3>
+<p>System File Checker checks protected Windows system files. In an administrator Command Prompt, run:</p>
+<pre>sfc /scannow</pre>
+<h3>DISM repair command</h3>
+<p>DISM can service and repair a Windows image. A common health check is:</p>
+<pre>DISM /Online /Cleanup-Image /CheckHealth</pre>
+<p>A scan and repair operation may require more time and administrator permissions.</p>
+<h3>Windows recovery options</h3>
+<ul>
+<li>Startup Repair.</li>
+<li>System Restore, if restore points exist.</li>
+<li>Uninstall Updates.</li>
+<li>Reset this PC.</li>
+<li>Recovery from supported installation media.</li>
+</ul>
+<div class="note">Reset and reinstall options may remove applications or personal files depending on the selected option. Back up important data first.</div>
+</section>
+
+<section>
+<h2>Lesson 19: Advanced Windows Concepts</h2>
+<h3>Processes and services</h3>
+<p>A process is a running program. A service is a background component that provides system or application functionality.</p>
+<h3>Windows Registry</h3>
+<p>The Registry is a hierarchical database containing configuration information for Windows and applications.</p>
+<pre>Windows + R
+regedit</pre>
+<div class="note">Incorrect Registry changes can cause serious problems. Do not edit Registry values without a verified reason and backup.</div>
+<h3>Event Viewer</h3>
+<pre>Windows + R
+eventvwr.msc</pre>
+<p>Event Viewer displays logs about system, application and security events.</p>
+<h3>Virtualization</h3>
+<p>Virtualization allows a computer to run virtual machines. Each virtual machine can have its own operating system and virtual hardware.</p>
+<figure class="diagram">
+<div class="boxes">
+<div class="node">Physical computer</div><span class="arrow">↓</span>
+<div class="node">Virtualization platform</div>
+</div>
+<div class="boxes">
+<div class="node">Virtual machine 1</div>
+<div class="node">Virtual machine 2</div>
+</div>
+<figcaption>Conceptual virtualization structure.</figcaption>
+</figure>
+<h3>Remote Desktop</h3>
+<p>Remote Desktop allows authorized users to connect to supported Windows computers remotely. Availability depends on Windows edition and configuration.</p>
+<h3>Automation</h3>
+<p>PowerShell scripts can automate approved administration tasks, such as collecting system information or listing files.</p>
+</section>
+
+<section>
+<h2>Lesson 20: Practical Windows Projects</h2>
+<h3>Project 1: Computer Information Report</h3>
+<p>Create a report containing:</p>
+<ul>
+<li>Windows version.</li>
+<li>Processor model.</li>
+<li>Installed RAM.</li>
+<li>Storage capacity.</li>
+<li>BIOS mode.</li>
+<li>Network adapter information.</li>
+</ul>
+<p>Use winver, msinfo32 and ipconfig to collect information.</p>
+
+<h3>Project 2: Organized File System</h3>
+<p>Create this folder structure in your Documents directory:</p>
+<pre>JAICHA-PROJECTS/
+├── Programming/
+├── Networking/
+├── Windows/
+├── Images/
+└── Reports/</pre>
+<p>Put an appropriate README.txt file inside each main folder.</p>
+
+<h3>Project 3: Windows Diagnostic Report</h3>
+<p>Use Task Manager, Device Manager and Event Viewer to learn how Windows reports system activity. Record observations without changing system settings.</p>
+
+<h3>Project 4: Network Configuration Report</h3>
+<p>Use ipconfig and nslookup to document your own computer's network configuration and explain the purpose of each field.</p>
+
+<h3>Project 5: PowerShell Information Script</h3>
+<p>Create a file called system-report.ps1 and enter:</p>
+<pre>Write-Output "JAICHA TECH SYSTEM REPORT"
+Write-Output "-------------------------"
+
+Write-Output "Current Date:"
+Get-Date
+
+Write-Output "Computer Name:"
+$env:COMPUTERNAME
+
+Write-Output "Current User:"
+$env:USERNAME
+
+Write-Output "Current Location:"
+Get-Location
+
+Write-Output "Running Processes:"
+Get-Process | Select-Object -First 10 Name, Id</pre>
+<p>Save the file and study what each command does. Follow your Windows PowerShell execution policy and only run scripts you understand.</p>
+</section>
+
+<section>
+<h2>Windows Technology Examination Practice</h2>
+<div class="exercise">
+<b>1. Multiple choice:</b> What is the main purpose of an operating system?
+<p>A. Only browse the internet<br>B. Manage computer resources<br>C. Only play music<br>D. Only store pictures</p>
+</div>
+<div class="exercise">
+<b>2. True or false:</b> RAM is normally temporary working memory.
+</div>
+<div class="exercise">
+<b>3. Multiple choice:</b> Which shortcut opens File Explorer?
+<p>A. Windows + E<br>B. Windows + L<br>C. Alt + F4<br>D. Ctrl + P</p>
+</div>
+<div class="exercise">
+<b>4. Short answer:</b> Explain the difference between RAM and storage.
+</div>
+<div class="exercise">
+<b>5. Practical:</b> Create a folder named JAICHA TECH inside Documents.
+</div>
+<div class="exercise">
+<b>6. Multiple choice:</b> Which command displays Windows IP configuration?
+<p>A. dir<br>B. ipconfig<br>C. cls<br>D. mkdir</p>
+</div>
+<div class="exercise">
+<b>7. True or false:</b> A device driver helps Windows communicate with hardware.
+</div>
+<div class="exercise">
+<b>8. Short answer:</b> Explain two differences between BIOS and UEFI.
+</div>
+<div class="exercise">
+<b>9. Practical:</b> Open Device Manager and identify the network adapter category.
+</div>
+<div class="exercise">
+<b>10. Short answer:</b> Explain why important files should be backed up before Windows installation.
+</div>
+<div class="exercise">
+<b>11. Multiple choice:</b> Which tool displays running processes?
+<p>A. Task Manager<br>B. Paint<br>C. Notepad<br>D. Calculator</p>
+</div>
+<div class="exercise">
+<b>12. Practical:</b> Run winver and record the Windows version displayed.
+</div>
+</section>
+
+<section>
+<h2>Lesson Completion Checklist</h2>
+<p>Tick each lesson after studying its notes and completing its practical work.</p>
+<div id="checklist"></div>
+<button onclick="resetProgress()">Reset Course Progress</button>
+</section>
+
+<footer>
+<p>JAICHA TECH — Learn. Build. Innovate.</p>
+<p>Windows Technology Complete Course</p>
+</footer>
+</main>
+
+<script>
+const lessons = [
+"Introduction to Operating Systems",
+"Windows Versions and Editions",
+"Understanding the Windows Desktop",
+"File and Folder Management",
+"Windows Settings and Personalization",
+"Computer Hardware and System Information",
+"BIOS, UEFI and Boot Process",
+"Windows Installation Requirements",
+"Bootable USB and Installation Concepts",
+"Disk Management and Storage",
+"Device Manager and Drivers",
+"Windows Networking",
+"Command Prompt (CMD)",
+"Windows PowerShell",
+"Windows Security",
+"Windows Users and Permissions",
+"Windows Update and Maintenance",
+"Windows Recovery and Troubleshooting",
+"Advanced Windows Concepts",
+"Practical Windows Projects"
+];
+
+const key = "jaichaWindowsCompleted";
+let completed = JSON.parse(localStorage.getItem(key) || "[]");
+
+function render() {
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const div = document.createElement("div");
+        div.className = "lesson";
+
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked && !completed.includes(index)) {
+                completed.push(index);
+            } else {
+                completed = completed.filter(item => item !== index);
+            }
+            localStorage.setItem(key, JSON.stringify(completed));
+            updateProgress();
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(
+            " " + (index + 1) + ". " + lesson
+        ));
+
+        div.appendChild(label);
+        container.appendChild(div);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+    document.getElementById("count").textContent = completed.length;
+    document.getElementById("bar").style.width =
+        (completed.length / lessons.length * 100) + "%";
+}
+
+function resetProgress() {
+    if (confirm("Reset all Windows course progress?")) {
+        completed = [];
+        localStorage.removeItem(key);
+        render();
+    }
+}
+
+render();
+</script>
+</body>
+</html>

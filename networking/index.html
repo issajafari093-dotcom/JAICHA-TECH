@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking Academy | JAICHA TECH</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--gold:#f5bd4f;--text:#edf3fb;--muted:#a9b8ca;--line:#263b53;--green:#49d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.7}
+header{background:#0d1b2d;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header a{color:var(--gold);text-decoration:none}
+.brand{font-size:21px;font-weight:bold;letter-spacing:1px}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{font-size:14px}
+.hero{padding:55px 6%;background:linear-gradient(120deg,#102b45,#101a2a)}
+.hero h1{font-size:clamp(30px,5vw,48px);color:var(--gold);margin:0}
+.hero p{max-width:750px;color:var(--muted)}
+.tag{display:inline-block;border:1px solid #85652d;color:var(--gold);padding:5px 12px;border-radius:20px;font-size:12px}
+.container{max-width:1150px;margin:auto;padding:25px 5%}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+.sidebar,.lesson,.info{background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.sidebar{padding:18px;position:sticky;top:12px;max-height:85vh;overflow:auto}
+.sidebar h3{color:var(--gold);margin-top:0}
+.sidebar a{display:block;color:var(--muted);text-decoration:none;padding:8px;border-radius:7px;font-size:14px}
+.sidebar a:hover{background:#20344c;color:var(--gold)}
+.lesson{padding:25px;margin-bottom:20px;scroll-margin-top:20px}
+h2{color:var(--gold);margin-top:0}
+h3{color:#f0ca7d}
+p,li{color:#d4dfeb}
+code{background:#07111f;color:#8ee5c2;padding:2px 5px;border-radius:4px}
+pre{background:#07111f;border:1px solid var(--line);padding:16px;border-radius:9px;overflow-x:auto;color:#9ce9c5}
+.diagram{background:#081625;border:1px solid var(--line);padding:12px;border-radius:10px;margin:20px 0;overflow:hidden}
+.diagram svg{width:100%;height:auto;display:block;max-height:330px}
+.diagram text{font-family:Arial,sans-serif;font-size:13px;fill:#fff}
+.diagram .node{fill:#173654;stroke:#f5bd4f;stroke-width:2}
+.diagram .arrow{stroke:#f5bd4f;stroke-width:2;fill:none}
+.caption{font-size:13px;color:var(--muted);text-align:center}
+.info{padding:17px;margin:15px 0}
+.warning{border-left:4px solid var(--gold)}
+.tip{border-left:4px solid var(--green)}
+.question{background:#0a1828;padding:12px;border-radius:8px;margin:10px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:var(--muted)}
+.check input{margin-top:7px;accent-color:var(--gold)}
+button{background:var(--gold);border:0;border-radius:7px;padding:10px 16px;font-weight:bold;cursor:pointer}
+.progress{height:10px;background:#26384d;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--green);transition:.3s}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:relative;max-height:350px}.lesson{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">JAICHA <span style="color:#f5bd4f">TECH</span></div>
+ <nav>
+  <a href="../index.html">Home</a>
+  <a href="../courses/index.html">Courses</a>
+  <a href="../student/dashboard.html">Student Dashboard</a>
+  <a href="../examinations/index.html">Examinations</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <span class="tag">TECHNOLOGY ACADEMY · COURSE 12</span>
+ <h1>Networking Academy</h1>
+ <p>Learn how computers, smartphones, servers and networks communicate. Study networking from beginner concepts to practical network administration.</p>
+ <p><strong>Learn. Build. Innovate.</strong></p>
+</section>
+
+<div class="container">
+ <div class="info tip">
+  <strong>Learning objective:</strong> Understand computer networks, configure basic network settings, interpret IP addresses, troubleshoot connectivity and map networks you own or have permission to examine.
+ </div>
+
+ <div class="info">
+  <strong>Course progress</strong>
+  <p id="progressText">0 of 20 lessons completed</p>
+  <div class="progress"><div id="progressBar"></div></div>
+ </div>
+
+ <div class="layout">
+ <aside class="sidebar">
+  <h3>Course contents</h3>
+  <a href="#l1">1. Introduction to Networking</a>
+  <a href="#l2">2. Types of Networks</a>
+  <a href="#l3">3. Network Topologies</a>
+  <a href="#l4">4. Network Devices</a>
+  <a href="#l5">5. OSI Model</a>
+  <a href="#l6">6. TCP/IP Model</a>
+  <a href="#l7">7. IP Addressing</a>
+  <a href="#l8">8. Private and Public IP</a>
+  <a href="#l9">9. Subnet Masks</a>
+  <a href="#l10">10. MAC Addresses</a>
+  <a href="#l11">11. DNS</a>
+  <a href="#l12">12. DHCP</a>
+  <a href="#l13">13. Protocols and Ports</a>
+  <a href="#l14">14. Routing</a>
+  <a href="#l15">15. Wi-Fi Technology</a>
+  <a href="#l16">16. Network Mapping</a>
+  <a href="#l17">17. Network Troubleshooting</a>
+  <a href="#l18">18. Network Security</a>
+  <a href="#l19">19. Practical Projects</a>
+  <a href="#l20">20. Revision Questions</a>
+  <hr style="border-color:#263b53">
+  <a href="../courses/index.html">← All Courses</a>
+ </aside>
+
+ <main>
+
+ <section class="lesson" id="l1">
+ <h2>Lesson 1: Introduction to Computer Networking</h2>
+ <p>A <strong>computer network</strong> is a group of two or more computing devices connected so they can communicate and share information or resources.</p>
+ <h3>Why networks are important</h3>
+ <ul>
+  <li>Sharing files between computers.</li>
+  <li>Sharing printers and other devices.</li>
+  <li>Accessing websites and online services.</li>
+  <li>Communicating through email and messaging.</li>
+  <li>Managing computers from a central location.</li>
+ </ul>
+ <h3>Basic network communication</h3>
+ <div class="diagram">
+ <svg viewBox="0 0 600 220" role="img" aria-label="Three computers connected through a network switch">
+  <rect class="node" x="220" y="15" width="160" height="55" rx="9"/>
+  <text x="300" y="48" text-anchor="middle">Network switch</text>
+  <path class="arrow" d="M300 70 V105 M100 105 H500 M100 105 V135 M300 105 V135 M500 105 V135"/>
+  <rect class="node" x="35" y="135" width="130" height="55" rx="8"/>
+  <rect class="node" x="235" y="135" width="130" height="55" rx="8"/>
+  <rect class="node" x="435" y="135" width="130" height="55" rx="8"/>
+  <text x="100" y="168" text-anchor="middle">Computer 1</text>
+  <text x="300" y="168" text-anchor="middle">Computer 2</text>
+  <text x="500" y="168" text-anchor="middle">Computer 3</text>
+ </svg>
+ <p class="caption">Devices communicate through network equipment.</p>
+ </div>
+ <h3>Important terms</h3>
+ <ul>
+  <li><strong>Node:</strong> Any device connected to a network.</li>
+  <li><strong>Host:</strong> A device that sends or receives network data.</li>
+  <li><strong>Packet:</strong> A unit of data sent across a network.</li>
+  <li><strong>Bandwidth:</strong> The capacity of a connection to transfer data.</li>
+  <li><strong>Latency:</strong> The time taken for data to travel between points.</li>
+ </ul>
+ <div class="info tip">A network is not necessarily the internet. A local network can work even when it has no internet connection.</div>
+ </section>
+
+ <section class="lesson" id="l2">
+ <h2>Lesson 2: Types of Networks</h2>
+ <h3>1. PAN — Personal Area Network</h3>
+ <p>A small network around one person. Example: a phone connected to wireless earbuds through Bluetooth.</p>
+ <h3>2. LAN — Local Area Network</h3>
+ <p>A network covering a limited area such as a home, school, office or computer laboratory.</p>
+ <h3>3. WLAN — Wireless Local Area Network</h3>
+ <p>A LAN that uses wireless communication, commonly Wi-Fi.</p>
+ <h3>4. MAN — Metropolitan Area Network</h3>
+ <p>A network connecting locations across a town or city.</p>
+ <h3>5. WAN — Wide Area Network</h3>
+ <p>A network covering a large geographical area, potentially connecting countries or continents.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 220" role="img" aria-label="Comparison of personal, local and wide area networks">
+  <rect class="node" x="15" y="65" width="165" height="90" rx="10"/>
+  <rect class="node" x="218" y="65" width="165" height="90" rx="10"/>
+  <rect class="node" x="420" y="65" width="165" height="90" rx="10"/>
+  <text x="97" y="100" text-anchor="middle">PAN</text><text x="97" y="125" text-anchor="middle">Personal devices</text>
+  <text x="300" y="100" text-anchor="middle">LAN</text><text x="300" y="125" text-anchor="middle">Building / school</text>
+  <text x="502" y="100" text-anchor="middle">WAN</text><text x="502" y="125" text-anchor="middle">Large geographical area</text>
+  <path class="arrow" d="M180 110 H218 M383 110 H420"/>
+ </svg>
+ </div>
+ <h3>Comparison</h3>
+ <ul>
+  <li>PAN: very short range.</li>
+  <li>LAN: local area, usually under one organisation's control.</li>
+  <li>MAN: city-scale coverage.</li>
+  <li>WAN: large geographical coverage.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l3">
+ <h2>Lesson 3: Network Topologies</h2>
+ <p>Network topology describes how devices and connections are arranged.</p>
+ <h3>Star topology</h3>
+ <p>All devices connect to a central switch or access point. It is common in modern Ethernet LANs.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 300" role="img" aria-label="Star network topology">
+  <rect class="node" x="230" y="115" width="140" height="60" rx="9"/>
+  <text x="300" y="150" text-anchor="middle">Central switch</text>
+  <path class="arrow" d="M230 145 L100 55 M300 115 V45 M370 145 L500 55 M230 145 L100 245 M300 175 V250 M370 145 L500 245"/>
+  <g class="node"><rect x="35" y="20" width="110" height="40" rx="6"/><rect x="245" y="10" width="110" height="40" rx="6"/><rect x="455" y="20" width="110" height="40" rx="6"/><rect x="35" y="240" width="110" height="40" rx="6"/><rect x="245" y="245" width="110" height="40" rx="6"/><rect x="455" y="240" width="110" height="40" rx="6"/></g>
+  <g><text x="90" y="45" text-anchor="middle">Device</text><text x="300" y="35" text-anchor="middle">Device</text><text x="510" y="45" text-anchor="middle">Device</text><text x="90" y="265" text-anchor="middle">Device</text><text x="300" y="270" text-anchor="middle">Device</text><text x="510" y="265" text-anchor="middle">Device</text></g>
+ </svg>
+ </div>
+ <h3>Other topologies</h3>
+ <ul>
+  <li><strong>Bus:</strong> Devices share a common communication line.</li>
+  <li><strong>Ring:</strong> Devices form a circular connection.</li>
+  <li><strong>Mesh:</strong> Devices have multiple interconnections.</li>
+  <li><strong>Tree:</strong> Devices are arranged in hierarchical branches.</li>
+  <li><strong>Hybrid:</strong> Combines two or more topologies.</li>
+ </ul>
+ <div class="info">The best topology depends on cost, reliability, network size and the equipment being used.</div>
+ </section>
+
+ <section class="lesson" id="l4">
+ <h2>Lesson 4: Network Devices</h2>
+ <h3>Router</h3>
+ <p>A router connects different IP networks and forwards packets between them. A home router commonly connects a home LAN to an internet provider.</p>
+ <h3>Switch</h3>
+ <p>A switch connects devices within a LAN and forwards Ethernet frames using MAC address information.</p>
+ <h3>Modem</h3>
+ <p>A modem provides a connection to a communication service supplied by an internet provider. Some devices combine modem and router functions.</p>
+ <h3>Wireless Access Point</h3>
+ <p>An access point allows wireless devices to join a network.</p>
+ <h3>Network Interface Card (NIC)</h3>
+ <p>Hardware that allows a computer to connect to a network through Ethernet or Wi-Fi.</p>
+ <h3>Repeater</h3>
+ <p>Regenerates or extends a signal to improve coverage.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 220" role="img" aria-label="Internet connected to router, switch and computers">
+  <rect class="node" x="15" y="75" width="115" height="60" rx="8"/>
+  <rect class="node" x="190" y="75" width="115" height="60" rx="8"/>
+  <rect class="node" x="365" y="75" width="105" height="60" rx="8"/>
+  <rect class="node" x="495" y="20" width="95" height="55" rx="8"/>
+  <rect class="node" x="495" y="145" width="95" height="55" rx="8"/>
+  <text x="72" y="110" text-anchor="middle">Internet</text>
+  <text x="247" y="110" text-anchor="middle">Router</text>
+  <text x="417" y="110" text-anchor="middle">Switch</text>
+  <text x="542" y="52" text-anchor="middle">PC</text>
+  <text x="542" y="177" text-anchor="middle">PC</text>
+  <path class="arrow" d="M130 105 H190 M305 105 H365 M470 105 L495 48 M470 105 L495 172"/>
+ </svg>
+ </div>
+ </section>
+
+ <section class="lesson" id="l5">
+ <h2>Lesson 5: The OSI Model</h2>
+ <p>The Open Systems Interconnection (OSI) model is a seven-layer framework for understanding network communication and troubleshooting.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 600 380" role="img" aria-label="Seven layers of the OSI model">
+  <g>
+   <rect class="node" x="100" y="15" width="400" height="43" rx="5"/><text x="300" y="42" text-anchor="middle">7. Application</text>
+   <rect class="node" x="100" y="65" width="400" height="43" rx="5"/><text x="300" y="92" text-anchor="middle">6. Presentation</text>
+   <rect class="node" x="100" y="115" width="400" height="43" rx="5"/><text x="300" y="142" text-anchor="middle">5. Session</text>
+   <rect class="node" x="100" y="165" width="400" height="43" rx="5"/><text x="300" y="192" text-anchor="middle">4. Transport</text>
+   <rect class="node" x="100" y="215" width="400" height="43" rx="5"/><text x="300" y="242" text-anchor="middle">3. Network</text>
+   <rect class="node" x="100" y="265" width="400" height="43" rx="5"/><text x="300" y="292" text-anchor="middle">2. Data Link</text>
+   <rect class="node" x="100" y="315" width="400" height="43" rx="5"/><text x="300" y="342" text-anchor="middle">1. Physical</text>
+  </g>
+ </svg>
+ </div>
+ <ol>
+  <li><strong>Physical:</strong> Signals, cables, connectors and radio transmission.</li>
+  <li><strong>Data Link:</strong> Local network frames and MAC addressing.</li>
+  <li><strong>Network:</strong> IP addressing and routing.</li>
+  <li><strong>Transport:</strong> End-to-end delivery using TCP or UDP.</li>
+  <li><strong>Session:</strong> Management of communication sessions.</li>
+  <li><strong>Presentation:</strong> Data formats, encoding and encryption concepts.</li>
+  <li><strong>Application:</strong> Network services used by applications.</li>
+ </ol>
+ <p>Memory aid, layer 7 to 1: Application, Presentation, Session, Transport, Network, Data Link, Physical.</p>
+ </section>
+
+ <section class="lesson" id="l6">
+ <h2>Lesson 6: TCP/IP Model</h2>
+ <p>The TCP/IP model describes the networking architecture used by the internet.</p>
+ <ul>
+  <li><strong>Application:</strong> HTTP, HTTPS, DNS and other application protocols.</li>
+  <li><strong>Transport:</strong> TCP and UDP.</li>
+  <li><strong>Internet:</strong> IP addressing and packet routing.</li>
+  <li><strong>Network Access:</strong> Local network technologies such as Ethernet and Wi-Fi.</li>
+ </ul>
+ <h3>TCP versus UDP</h3>
+ <p><strong>TCP</strong> establishes a connection and provides reliable, ordered delivery with retransmission when needed.</p>
+ <p><strong>UDP</strong> sends datagrams without TCP's connection and delivery guarantees. It is useful for applications that prioritise low delay or handle reliability themselves.</p>
+ <div class="info tip">Example: web browsing commonly uses TCP, while many real-time voice and video systems use UDP-based transport.</div>
+ </section>
+
+ <section class="lesson" id="l7">
+ <h2>Lesson 7: IP Addressing</h2>
+ <p>An Internet Protocol (IP) address identifies a network interface for communication using IP.</p>
+ <h3>IPv4</h3>
+ <p>IPv4 addresses contain 32 bits and are normally written as four decimal numbers separated by dots.</p>
+ <pre>192.168.1.25</pre>
+ <p>Each number represents 8 bits and ranges from 0 to 255.</p>
+ <h3>Binary representation</h3>
+ <pre>192      .168      .1        .25
+11000000 .10101000 .00000001 .00011001</pre>
+ <h3>IPv6</h3>
+ <p>IPv6 uses 128-bit addresses, written in hexadecimal groups separated by colons.</p>
+ <pre>2001:db8:1234:0000:0000:0000:0000:0001</pre>
+ <p>IPv6 provides a much larger address space than IPv4.</p>
+ <h3>Why IP addresses matter</h3>
+ <ul>
+  <li>They identify network interfaces.</li>
+  <li>They help routers deliver packets.</li>
+  <li>They allow devices to communicate across networks.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l8">
+ <h2>Lesson 8: Private and Public IP Addresses</h2>
+ <p>A public IP address is globally routable on the internet. A private IP address is used inside private networks and is not directly routed across the public internet.</p>
+ <h3>Private IPv4 ranges</h3>
+ <ul>
+  <li><code>10.0.0.0 – 10.255.255.255</code></li>
+  <li><code>172.16.0.0 – 172.31.255.255</code></li>
+  <li><code>192.168.0.0 – 192.168.255.255</code></li>
+ </ul>
+ <h3>Example home network</h3>
+ <pre>Router:       192.168.1.1
+Laptop:       192.168.1.10
+Smartphone:   192.168.1.11
+Printer:      192.168.1.20</pre>
+ <p>These example devices share a private address range. A router commonly uses Network Address Translation (NAT) to allow multiple private devices to share an internet-facing address.</p>
+ <div class="info warning">Do not assume that knowing an IP address gives permission to access a device or network.</div>
+ </section>
+
+ <section class="lesson" id="l9">
+ <h2>Lesson 9: Subnet Masks and Subnetting</h2>
+ <p>A subnet mask identifies which part of an IPv4 address represents the network and which part represents the host.</p>
+ <h3>Example</h3>
+ <pre>IP address:  192.168.1.25
+Subnet mask: 255.255.255.0
+CIDR:        /24</pre>
+ <p>The <code>/24</code> means that the first 24 bits identify the network.</p>
+ <h3>Common CIDR examples</h3>
+ <ul>
+  <li><code>/8</code> — 255.0.0.0</li>
+  <li><code>/16</code> — 255.255.0.0</li>
+  <li><code>/24</code> — 255.255.255.0</li>
+  <li><code>/25</code> — 255.255.255.128</li>
+  <li><code>/26</code> — 255.255.255.192</li>
+ </ul>
+ <h3>Subnetting example</h3>
+ <p>For <code>192.168.1.0/24</code>, the address range belongs to one IPv4 subnet. In a conventional /24 network, addresses ending in .0 and .255 are the network and broadcast addresses respectively, leaving 254 ordinary host addresses.</p>
+ <p>Subnetting divides a larger network into smaller logical networks. It can improve organisation, address management and traffic separation.</p>
+ </section>
+
+ <section class="lesson" id="l10">
+ <h2>Lesson 10: MAC Addresses</h2>
+ <p>A Media Access Control (MAC) address is a link-layer identifier associated with a network interface.</p>
+ <h3>Example</h3>
+ <pre>00:1A:2B:3C:4D:5E</pre>
+ <p>MAC addresses are commonly represented as six pairs of hexadecimal digits.</p>
+ <h3>IP versus MAC</h3>
+ <ul>
+  <li>IP addresses are used for logical addressing between networks.</li>
+  <li>MAC addresses are used for local-link delivery on technologies such as Ethernet and Wi-Fi.</li>
+  <li>IP addresses can change when a device joins a different network.</li>
+  <li>Devices can use privacy features that change or randomise their Wi-Fi MAC address.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l11">
+ <h2>Lesson 11: DNS — Domain Name System</h2>
+ <p>DNS translates domain names into information such as IP addresses, allowing people to use names instead of memorising numerical addresses.</p>
+ <h3>Example</h3>
+ <pre>www.example.com → an IP address</pre>
+ <h3>How DNS works</h3>
+ <div class="diagram">
+ <svg viewBox="0 0 600 250" role="img" aria-label="DNS lookup process">
+  <rect class="node" x="15" y="80" width="145" height="65" rx="8"/>
+  <rect class="node" x="225" y="80" width="145" height="65" rx="8"/>
+  <rect class="node" x="440" y="80" width="145" height="65" rx="8"/>
+  <text x="87" y="108" text-anchor="middle">Your device</text><text x="87" y="127" text-anchor="middle">DNS request</text>
+  <text x="297" y="108" text-anchor="middle">DNS resolver</text><text x="297" y="127" text-anchor="middle">Looks up name</text>
+  <text x="512" y="108" text-anchor="middle">DNS records</text><text x="512" y="127" text-anchor="middle">Address returned</text>
+  <path class="arrow" d="M160 112 H225 M370 112 H440"/>
+  <text x="300" y="190" text-anchor="middle">The device can then contact the destination.</text>
+ </svg>
+ </div>
+ <h3>Common DNS record types</h3>
+ <ul>
+  <li><strong>A:</strong> Maps a name to an IPv4 address.</li>
+  <li><strong>AAAA:</strong> Maps a name to an IPv6 address.</li>
+  <li><strong>CNAME:</strong> Defines an alias for another name.</li>
+  <li><strong>MX:</strong> Identifies mail servers for a domain.</li>
+  <li><strong>TXT:</strong> Stores text information used for verification and other purposes.</li>
+ </ul>
+ <h3>Learning command</h3>
+ <pre>nslookup example.com</pre>
+ <p>This asks a configured DNS resolver for information about the domain.</p>
+ </section>
+
+ <section class="lesson" id="l12">
+ <h2>Lesson 12: DHCP — Dynamic Host Configuration Protocol</h2>
+ <p>DHCP automatically provides network configuration to devices joining a network.</p>
+ <h3>It can provide</h3>
+ <ul>
+  <li>IP address.</li>
+  <li>Subnet mask or prefix information.</li>
+  <li>Default gateway.</li>
+  <li>DNS server information.</li>
+  <li>Lease duration.</li>
+ </ul>
+ <h3>DHCP process: DORA</h3>
+ <div class="diagram">
+ <svg viewBox="0 0 600 280" role="img" aria-label="DHCP DORA process">
+  <rect class="node" x="35" y="25" width="200" height="55" rx="8"/>
+  <rect class="node" x="365" y="25" width="200" height="55" rx="8"/>
+  <text x="135" y="58" text-anchor="middle">Client device</text>
+  <text x="465" y="58" text-anchor="middle">DHCP server</text>
+  <path class="arrow" d="M135 80 V115 H465 V80"/>
+  <text x="300" y="108" text-anchor="middle">1. Discover</text>
+  <path class="arrow" d="M465 80 V150 H135 V80"/>
+  <text x="300" y="143" text-anchor="middle">2. Offer</text>
+  <path class="arrow" d="M135 80 V185 H465 V80"/>
+  <text x="300" y="178" text-anchor="middle">3. Request</text>
+  <path class="arrow" d="M465 80 V220 H135 V80"/>
+  <text x="300" y="213" text-anchor="middle">4. Acknowledge</text>
+ </svg>
+ </div>
+ <ol>
+  <li><strong>Discover:</strong> Client searches for a DHCP server.</li>
+  <li><strong>Offer:</strong> Server offers configuration.</li>
+  <li><strong>Request:</strong> Client requests the offered configuration.</li>
+  <li><strong>Acknowledge:</strong> Server confirms the lease.</li>
+ </ol>
+ <p>DHCP reduces the need to manually configure every device.</p>
+ </section>
+
+ <section class="lesson" id="l13">
+ <h2>Lesson 13: Network Protocols and Ports</h2>
+ <p>A protocol is a set of rules that devices follow when communicating.</p>
+ <h3>Common protocols</h3>
+ <ul>
+  <li><strong>HTTP:</strong> Transfers web content.</li>
+  <li><strong>HTTPS:</strong> HTTP protected with TLS.</li>
+  <li><strong>DNS:</strong> Resolves domain names.</li>
+  <li><strong>DHCP:</strong> Assigns network configuration.</li>
+  <li><strong>SSH:</strong> Secure remote administration.</li>
+  <li><strong>SMTP:</strong> Sends email between systems.</li>
+  <li><strong>IMAP:</strong> Accesses and synchronises email.</li>
+  <li><strong>NTP:</strong> Synchronises clocks.</li>
+  <li><strong>ICMP:</strong> Supports network control and diagnostic messages.</li>
+ </ul>
+ <h3>Common port numbers</h3>
+ <table style="width:100%;border-collapse:collapse">
+ <tr><th align="left">Port</th><th align="left">Service</th></tr>
+ <tr><td>20/21</td><td>FTP data/control</td></tr>
+ <tr><td>22</td><td>SSH</td></tr>
+ <tr><td>25</td><td>SMTP</td></tr>
+ <tr><td>53</td><td>DNS</td></tr>
+ <tr><td>67/68</td><td>DHCP</td></tr>
+ <tr><td>80</td><td>HTTP</td></tr>
+ <tr><td>110</td><td>POP3</td></tr>
+ <tr><td>123</td><td>NTP</td></tr>
+ <tr><td>143</td><td>IMAP</td></tr>
+ <tr><td>443</td><td>HTTPS</td></tr>
+ <tr><td>3389</td><td>Remote Desktop</td></tr>
+ </table>
+ <p>Ports help operating systems direct network traffic to the appropriate service. A listed port does not mean that a service is available or should be exposed to the internet.</p>
+ </section>
+
+ <section class="lesson" id="l14">
+ <h2>Lesson 14: Routing</h2>
+ <p>Routing is the process of selecting a path for packets to travel between IP networks.</p>
+ <h3>How routing works</h3>
+ <ol>
+  <li>A device determines whether the destination is on its local network.</li>
+  <li>If the destination is on another network, it sends the packet to its default gateway.</li>
+  <li>Routers examine routing information and forward packets toward the destination.</li>
+  <li>The packet eventually reaches the destination network.</li>
+ </ol>
+ <div class="diagram">
+ <svg viewBox="0 0 600 230" role="img" aria-label="Packet routing between two local networks">
+  <rect class="node" x="15" y="70" width="150" height="90" rx="8"/>
+  <rect class="node" x="225" y="70" width="150" height="90" rx="8"/>
+  <rect class="node" x="435" y="70" width="150" height="90" rx="8"/>
+  <text x="90" y="105" text-anchor="middle">Network A</text><text x="90" y="130" text-anchor="middle">Computer</text>
+  <text x="300" y="105" text-anchor="middle">Router</text><text x="300" y="130" text-anchor="middle">Forwards packets</text>
+  <text x="510" y="105" text-anchor="middle">Network B</text><text x="510" y="130" text-anchor="middle">Server</text>
+  <path class="arrow" d="M165 115 H225 M375 115 H435"/>
+ </svg>
+ </div>
+ <h3>Default gateway</h3>
+ <p>The default gateway is the router or routing device that a host uses when it needs to reach destinations outside its local network.</p>
+ <h3>Static and dynamic routing</h3>
+ <ul>
+  <li><strong>Static routing:</strong> Routes are configured manually.</li>
+  <li><strong>Dynamic routing:</strong> Routers exchange information using routing protocols.</li>
+ </ul>
+ <h3>View your route information</h3>
+ <pre># Linux
+ip route
+
+# Windows
+route print</pre>
+ </section>
+
+ <section class="lesson" id="l15">
+ <h2>Lesson 15: Wi-Fi Technology</h2>
+ <p>Wi-Fi is a wireless networking technology based on IEEE 802.11 standards.</p>
+ <h3>Important concepts</h3>
+ <ul>
+  <li><strong>SSID:</strong> The name of a wireless network.</li>
+  <li><strong>Access Point:</strong> Provides wireless network access.</li>
+  <li><strong>Frequency bands:</strong> Common Wi-Fi bands include 2.4 GHz, 5 GHz and 6 GHz where supported.</li>
+  <li><strong>Channel:</strong> A portion of radio spectrum used for communication.</li>
+  <li><strong>Signal strength:</strong> Affects connection quality and coverage.</li>
+ </ul>
+ <h3>Wi-Fi security</h3>
+ <p>Use WPA2-AES or WPA3 where supported. Use a strong, unique network password and update router firmware.</p>
+ <h3>Basic connection process</h3>
+ <ol>
+  <li>Enable Wi-Fi on your device.</li>
+  <li>Select the correct network name.</li>
+  <li>Authenticate using the authorised network credentials.</li>
+  <li>Allow the device to obtain network configuration.</li>
+  <li>Test local and internet connectivity.</li>
+ </ol>
+ <div class="info tip">A strong Wi-Fi signal does not automatically mean the internet connection is working. The router may have Wi-Fi access but no upstream internet service.</div>
+ </section>
+
+ <section class="lesson" id="l16">
+ <h2>Lesson 16: Network Mapping and Tracing</h2>
+ <p>Network mapping documents the devices and connections within a network. Network tracing helps understand the path traffic takes toward a destination.</p>
+ <div class="info warning">
+  <strong>Authorisation rule:</strong> Only map or examine networks that you own or have explicit permission to administer. Do not scan strangers' networks or attempt to access their devices.
+ </div>
+ <h3>What a network map can contain</h3>
+ <ul>
+  <li>Router and access point locations.</li>
+  <li>Switches and wired connections.</li>
+  <li>Approved computers, printers and servers.</li>
+  <li>Network ranges and documented gateways.</li>
+  <li>Connection types and network segments.</li>
+ </ul>
+ <h3>Example network map</h3>
+ <div class="diagram">
+ <svg viewBox="0 0 600 270" role="img" aria-label="Example home network map">
+  <rect class="node" x="205" y="10" width="190" height="48" rx="8"/>
+  <text x="300" y="40" text-anchor="middle">Internet provider</text>
+  <rect class="node" x="205" y="100" width="190" height="48" rx="8"/>
+  <text x="300" y="130" text-anchor="middle">Home router</text>
+  <path class="arrow" d="M300 58 V100 M300 148 V180 M100 180 H500 M100 180 V205 M300 180 V205 M500 180 V205"/>
+  <rect class="node" x="25" y="205" width="150" height="48" rx="8"/>
+  <rect class="node" x="225" y="205" width="150" height="48" rx="8"/>
+  <rect class="node" x="425" y="205" width="150" height="48" rx="8"/>
+  <text x="100" y="235" text-anchor="middle">Laptop</text>
+  <text x="300" y="235" text-anchor="middle">Smartphone</text>
+  <text x="500" y="235" text-anchor="middle">Printer</text>
+ </svg>
+ </div>
+ <h3>Useful Linux commands for your own device</h3>
+ <pre># Show network interfaces and addresses
+ip address
+
+# Show routing information
+ip route
+
+# Show DNS configuration
+cat /etc/resolv.conf
+
+# Test whether a known destination responds
+ping -c 4 example.com
+
+# Show the route toward a destination
+tracepath example.com</pre>
+ <p>Some Linux distributions may require a diagnostic utility to be installed before <code>tracepath</code> is available. Only use these commands for your own device and authorised network administration.</p>
+ <h3>What to record</h3>
+ <ul>
+  <li>Device name and purpose.</li>
+  <li>IP address and subnet.</li>
+  <li>Default gateway.</li>
+  <li>Connection type.</li>
+  <li>Owner or administrator approval.</li>
+ </ul>
+ </section>
+
+ <section class="lesson" id="l17">
+ <h2>Lesson 17: Network Troubleshooting</h2>
+ <p>Troubleshooting is a structured process of identifying and fixing network problems.</p>
+ <h3>Common problems</h3>
+ <ul>
+  <li>Wi-Fi is disconnected.</li>
+  <li>Incorrect password.</li>
+  <li>Wrong IP configuration.</li>
+  <li>DNS resolution failure.</li>
+  <li>Damaged Ethernet cable.</li>
+  <li>Router or internet provider outage.</li>
+  <li>Firewall or service configuration problem.</li>
+ </ul>
+ <h3>Basic troubleshooting sequence</h3>
+ <ol>
+  <li>Check power and physical connections.</li>
+  <li>Check whether Wi-Fi or Ethernet is connected.</li>
+  <li>Check the device's IP configuration.</li>
+  <li>Check the default gateway.</li>
+  <li>Test local network communication.</li>
+  <li>Test DNS resolution.</li>
+  <li>Check router and internet provider status.</li>
+  <li>Document the result and the fix.</li>
+ </ol>
+ <h3>Useful commands</h3>
+ <pre># Linux
+ip address
+ip route
+ping -c 4 192.168.1.1
+getent hosts example.com
+
+# Windows
+ipconfig
+ipconfig /all
+ping 192.168.1.1
+nslookup example.com
+tracert example.com</pre>
+ <p>Replace the example gateway with the gateway address on your own network.</p>
+ </section>
+
+ <section class="lesson" id="l18">
+ <h2>Lesson 18: Network Security Fundamentals</h2>
+ <p>Network security protects devices, communication, services and information against unauthorised access or disruption.</p>
+ <h3>Core principles</h3>
+ <ul>
+  <li><strong>Confidentiality:</strong> Information is accessible only to authorised people.</li>
+  <li><strong>Integrity:</strong> Information is protected from unauthorised modification.</li>
+  <li><strong>Availability:</strong> Systems and services remain available when needed.</li>
+ </ul>
+ <h3>Good security practices</h3>
+ <ul>
+  <li>Use strong, unique passwords.</li>
+  <li>Enable multi-factor authentication where available.</li>
+  <li>Use modern Wi-Fi encryption.</li>
+  <li>Keep router firmware and devices updated.</li>
+  <li>Disable services that are not needed.</li>
+  <li>Use firewalls and appropriate access controls.</li>
+  <li>Back up important configuration and data.</li>
+  <li>Separate guest devices from sensitive systems where supported.</li>
+ </ul>
+ <div class="info warning">Never test security controls on another person's network without clear permission. This course focuses on protection, administration and responsible learning.</div>
+ </section>
+
+ <section class="lesson" id="l19">
+ <h2>Lesson 19: Practical Networking Projects</h2>
+ <h3>Project 1: Draw a home network</h3>
+ <p>Draw a diagram showing an internet connection, router, laptop, smartphone and printer. Label each connection as wired or wireless.</p>
+ <h3>Project 2: Inspect your own computer's network settings</h3>
+ <p>On Kali Linux, open the terminal and run:</p>
+ <pre>ip address
+ip route
+cat /etc/resolv.conf</pre>
+ <p>Write down the interface name, local IP address, default gateway and DNS information. Do not publish private network details.</p>
+ <h3>Project 3: Understand DNS</h3>
+ <pre>nslookup example.com</pre>
+ <p>Identify the DNS server used and the answer returned. The result may vary by network and time.</p>
+ <h3>Project 4: Create a troubleshooting report</h3>
+ <p>Write a short report describing a connection problem on a device you own, the checks you performed and the solution.</p>
+ <h3>Project 5: Design a small school network</h3>
+ <p>Plan a network containing a router, two switches, a computer laboratory, an office and a wireless access point. Explain how the sections connect and why you chose the layout.</p>
+ </section>
+
+ <section class="lesson" id="l20">
+ <h2>Lesson 20: Revision Questions</h2>
+ <div class="question"><strong>1.</strong> What is a computer network?</div>
+ <div class="question"><strong>2.</strong> Explain the difference between LAN and WAN.</div>
+ <div class="question"><strong>3.</strong> Name four network topologies.</div>
+ <div class="question"><strong>4.</strong> What is the main function of a router?</div>
+ <div class="question"><strong>5.</strong> List all seven OSI layers in order.</div>
+ <div class="question"><strong>6.</strong> What is the difference between TCP and UDP?</div>
+ <div class="question"><strong>7.</strong> How many bits are in an IPv4 address?</div>
+ <div class="question"><strong>8.</strong> Give two examples of private IPv4 address ranges.</div>
+ <div class="question"><strong>9.</strong> What is the purpose of a subnet mask?</div>
+ <div class="question"><strong>10.</strong> Explain the difference between an IP address and a MAC address.</div>
+ <div class="question"><strong>11.</strong> What does DNS do?</div>
+ <div class="question"><strong>12.</strong> What does DHCP provide to a device?</div>
+ <div class="question"><strong>13.</strong> What is the default port for HTTPS?</div>
+ <div class="question"><strong>14.</strong> What is a default gateway?</div>
+ <div class="question"><strong>15.</strong> Explain two ways to improve Wi-Fi security.</div>
+ <div class="question"><strong>16.</strong> What information belongs in a network map?</div>
+ <div class="question"><strong>17.</strong> Give four steps in a network troubleshooting process.</div>
+ <div class="question"><strong>18.</strong> Explain confidentiality, integrity and availability.</div>
+ <h3>Practical examination tasks</h3>
+ <ol>
+  <li>Draw and label a small LAN.</li>
+  <li>Explain the path a device uses to reach a website.</li>
+  <li>Interpret an example IPv4 address and subnet mask.</li>
+  <li>Use permitted commands to inspect your own network configuration.</li>
+  <li>Write a troubleshooting report for a simulated network problem.</li>
+ </ol>
+ <div class="info tip"><strong>Final challenge:</strong> Design a secure network for a small school. Include a network diagram, device list, addressing plan, Wi-Fi arrangement, security measures and troubleshooting procedure.</div>
+ </section>
+
+ <div class="lesson">
+  <h2>Course completion</h2>
+  <p>Mark each lesson as completed after studying it. Your progress is saved in this browser.</p>
+  <div id="checklist"></div>
+  <p id="finalStatus"></p>
+  <button onclick="resetProgress()">Reset course progress</button>
+ </div>
+
+ </main>
+ </div>
+</div>
+
+<footer>
+ <strong>JAICHA TECH</strong><br>
+ Learn. Build. Innovate.<br>
+ Networking Academy
+</footer>
+
+<script>
+const lessonNames = [
+"Introduction to Networking","Types of Networks","Network Topologies",
+"Network Devices","OSI Model","TCP/IP Model","IP Addressing",
+"Private and Public IP","Subnet Masks","MAC Addresses","DNS","DHCP",
+"Protocols and Ports","Routing","Wi-Fi Technology","Network Mapping",
+"Network Troubleshooting","Network Security","Practical Projects",
+"Revision Questions"
+];
+
+const storageKey = "jaichaNetworkingCompleted";
+let completed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+function saveProgress(){
+ localStorage.setItem(storageKey,JSON.stringify(completed));
+ renderProgress();
+}
+
+function renderProgress(){
+ const box=document.getElementById("checklist");
+ box.innerHTML="";
+ lessonNames.forEach((name,index)=>{
+  const label=document.createElement("label");
+  label.className="check";
+  const input=document.createElement("input");
+  input.type="checkbox";
+  input.checked=completed.includes(index);
+  input.addEventListener("change",()=>{
+   if(input.checked){
+    if(!completed.includes(index)) completed.push(index);
+   }else{
+    completed=completed.filter(item=>item!==index);
+   }
+   saveProgress();
+  });
+  const span=document.createElement("span");
+  span.textContent=(index+1)+". "+name;
+  label.append(input,span);
+  box.appendChild(label);
+ });
+ const count=completed.length;
+ const percent=Math.round(count/lessonNames.length*100);
+ document.getElementById("progressText").textContent=
+  count+" of "+lessonNames.length+" lessons completed ("+percent+"%)";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("finalStatus").textContent=
+  count===lessonNames.length
+  ?"Congratulations! You have completed the Networking Academy lessons."
+  :"Keep studying. Complete all lessons to finish this course.";
+}
+
+function resetProgress(){
+ if(confirm("Are you sure you want to reset your Networking Academy progress?")){
+  completed=[];
+  saveProgress();
+ }
+}
+
+renderProgress();
+</script>
+</body>
+</html>

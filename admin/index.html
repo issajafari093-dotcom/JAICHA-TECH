@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Control Panel | JAICHA TECH</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+.admin-header {
+    padding:35px 7%;
+    background:linear-gradient(120deg,#142b47,#07111f);
+}
+.admin-header h1 {color:#e5b83e;font-size:36px;}
+.admin-header p {color:#c2cedb;}
+
+.admin-container {
+    max-width:1250px;
+    margin:auto;
+    padding:35px 7%;
+}
+
+.admin-nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.admin-nav a {
+    background:#11243a;
+    color:#e5b83e;
+    padding:11px 16px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.admin-section {
+    background:#11243a;
+    border:1px solid #263d57;
+    padding:24px;
+    border-radius:10px;
+    margin-bottom:25px;
+}
+
+.admin-section h2 {
+    color:#e5b83e;
+    margin-bottom:18px;
+}
+
+.admin-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+}
+
+.admin-stat {
+    background:#07111f;
+    padding:22px;
+    border:1px solid #263d57;
+    border-radius:8px;
+}
+
+.admin-stat h3 {
+    color:#e5b83e;
+    font-size:27px;
+}
+
+.admin-stat p {color:#c2cedb;}
+
+.admin-button {
+    background:#e5b83e;
+    color:#07111f;
+    border:0;
+    border-radius:5px;
+    padding:11px 17px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:5px 0;
+}
+
+.admin-input {
+    display:block;
+    width:100%;
+    max-width:550px;
+    padding:12px;
+    margin:10px 0 18px;
+    background:#07111f;
+    border:1px solid #263d57;
+    border-radius:5px;
+    color:white;
+}
+
+.admin-list {
+    color:#c2cedb;
+    padding-left:22px;
+    line-height:2;
+}
+
+.admin-section p {color:#c2cedb;}
+
+.status {
+    color:#e5b83e;
+    margin-top:12px;
+}
+
+.admin-table {
+    width:100%;
+    border-collapse:collapse;
+    color:#c2cedb;
+    margin-top:15px;
+}
+
+.admin-table th,.admin-table td {
+    border:1px solid #263d57;
+    padding:12px;
+    text-align:left;
+}
+
+.admin-table th {color:#e5b83e;}
+
+@media(max-width:600px) {
+    .admin-container {padding:25px 5%;}
+    .admin-section {padding:17px;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<a href="../index.html" class="logo">JAICHA <span>TECH</span></a>
+<nav>
+<a href="../index.html">Website</a>
+<a href="../student/dashboard.html">Student Area</a>
+<a href="../resources/index.html">Resources</a>
+</nav>
+</header>
+
+<section class="admin-header">
+<p class="tagline">JAICHA TECH MANAGEMENT SYSTEM</p>
+<h1>Administrator Control Panel</h1>
+<p>Manage the learning platform, courses, resources and examinations.</p>
+</section>
+
+<main class="admin-container">
+
+<nav class="admin-nav">
+<a href="#overview">Overview</a>
+<a href="#courses">Courses</a>
+<a href="#students">Students</a>
+<a href="#resources">Resources</a>
+<a href="#exams">Examinations</a>
+<a href="#settings">Settings</a>
+</nav>
+
+<!-- OVERVIEW -->
+
+<section class="admin-section" id="overview">
+<h2>Platform Overview</h2>
+
+<div class="admin-grid">
+
+<div class="admin-stat">
+<h3>14</h3>
+<p>Available course pages</p>
+</div>
+
+<div class="admin-stat">
+<h3>01</h3>
+<p>Student dashboard interface</p>
+</div>
+
+<div class="admin-stat">
+<h3>01</h3>
+<p>Resource library</p>
+</div>
+
+<div class="admin-stat">
+<h3>01</h3>
+<p>Admin control panel</p>
+</div>
+
+</div>
+</section>
+
+<!-- COURSES -->
+
+<section class="admin-section" id="courses">
+<h2>Course Management</h2>
+<p>Open course pages to review and edit their learning materials.</p>
+
+<table class="admin-table">
+<tr>
+<th>Course</th>
+<th>Management</th>
+</tr>
+<tr><td>HTML</td><td><a href="../courses/html/index.html">Open</a></td></tr>
+<tr><td>CSS</td><td><a href="../courses/css/index.html">Open</a></td></tr>
+<tr><td>JavaScript</td><td><a href="../courses/javascript/index.html">Open</a></td></tr>
+<tr><td>Python</td><td><a href="../courses/python/index.html">Open</a></td></tr>
+<tr><td>C Programming</td><td><a href="../courses/c/index.html">Open</a></td></tr>
+<tr><td>C++</td><td><a href="../courses/cpp/index.html">Open</a></td></tr>
+<tr><td>Java</td><td><a href="../courses/java/index.html">Open</a></td></tr>
+<tr><td>PHP</td><td><a href="../courses/php/index.html">Open</a></td></tr>
+<tr><td>Termux</td><td><a href="../termux/index.html">Open</a></td></tr>
+<tr><td>Windows</td><td><a href="../windows/index.html">Open</a></td></tr>
+<tr><td>Mobile Technology</td><td><a href="../phone-technology/index.html">Open</a></td></tr>
+<tr><td>Networking</td><td><a href="../networking/index.html">Open</a></td></tr>
+<tr><td>Cybersecurity</td><td><a href="../cybersecurity/index.html">Open</a></td></tr>
+<tr><td>Database</td><td><a href="../database/index.html">Open</a></td></tr>
+</table>
+</section>
+
+<!-- STUDENTS -->
+
+<section class="admin-section" id="students">
+<h2>Student Management</h2>
+
+<p>Student management features planned for the connected platform:</p>
+
+<ul class="admin-list">
+<li>Student registration and accounts</li>
+<li>Student profile management</li>
+<li>Course enrollment</li>
+<li>Learning progress monitoring</li>
+<li>Student examination results</li>
+<li>Account access management</li>
+</ul>
+
+<a href="../student/dashboard.html" class="admin-button" style="display:inline-block;text-decoration:none;">
+View Student Dashboard
+</a>
+</section>
+
+<!-- RESOURCES -->
+
+<section class="admin-section" id="resources">
+<h2>Resource Management</h2>
+
+<p>Organize and manage learning materials.</p>
+
+<ul class="admin-list">
+<li>Programming PDF notes</li>
+<li>Technology guides</li>
+<li>Practical exercises</li>
+<li>Revision materials</li>
+<li>Project documents</li>
+</ul>
+
+<a href="../resources/index.html" class="admin-button" style="display:inline-block;text-decoration:none;">
+Open Resource Library
+</a>
+</section>
+
+<!-- EXAMS -->
+
+<section class="admin-section" id="exams">
+<h2>Examination Management</h2>
+
+<ul class="admin-list">
+<li>Create course examinations</li>
+<li>Add multiple-choice questions</li>
+<li>Set correct answers</li>
+<li>Automatically mark student submissions</li>
+<li>Review examination results</li>
+<li>Track student performance</li>
+</ul>
+
+<p class="status">Examination management module: Planned.</p>
+</section>
+
+<!-- SETTINGS -->
+
+<section class="admin-section" id="settings">
+<h2>Platform Settings</h2>
+
+<p>Website information:</p>
+
+<label>Platform name</label>
+<input class="admin-input" value="JAICHA TECH" readonly>
+
+<label>Tagline</label>
+<input class="admin-input" value="Learn. Build. Innovate." readonly>
+
+<label>Website type</label>
+<input class="admin-input" value="Static HTML, CSS and JavaScript" readonly>
+
+<p class="status">Settings are currently displayed for reference only.</p>
+</section>
+
+<section class="admin-section">
+<h2>Administrator Notice</h2>
+<p>
+This is a separate administrator interface. It is currently a static
+management dashboard. Secure administrator login, database connections,
+student records and real content management will require a backend.
+</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 JAICHA TECH | Administrator Control Panel</p>
+<p><a href="../index.html">Return to Website</a></p>
+</footer>
+
+</body>
+</html>
