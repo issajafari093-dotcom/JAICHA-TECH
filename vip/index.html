@@ -3,124 +3,281 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>JAICHA TECH | VIP Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA TECH | VIP Dashboard</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#0b1120;color:#fff}
-header{background:#142137;padding:22px;text-align:center;border-bottom:2px solid #d6a83c}
-header h1{color:#e5b94c}
-header p{color:#a5b4c8;margin-top:8px}
-main{max-width:1100px;margin:auto;padding:25px 18px}
-.hero{text-align:center;padding:40px 15px}
-.hero h2{font-size:30px;color:#e5b94c;margin-bottom:12px}
-.hero p{color:#b6c3d5;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#142137;border:1px solid #354b6b;border-radius:12px;padding:22px}
-.card h3{color:#e5b94c;margin-bottom:12px}
-.card p{color:#b6c3d5;line-height:1.6;margin-bottom:15px}
-.card span{font-size:12px;color:#e5b94c}
-.card button{background:#d6a83c;color:#111827;padding:11px 15px;border:0;border-radius:7px;font-weight:bold}
-.notice{background:#142137;border:1px solid #d6a83c;border-radius:10px;padding:20px;margin-top:30px;line-height:1.7}
-footer{text-align:center;padding:30px;color:#8291a7}
-a{color:inherit;text-decoration:none}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#080d1a;
+  color:#f5f5f5;
+  line-height:1.6;
+}
+
+header{
+  background:#101a2d;
+  padding:20px;
+  border-bottom:2px solid #e5b936;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.logo{
+  color:#f5c542;
+  font-size:23px;
+  font-weight:bold;
+}
+
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#f5c542}
+
+.hero{
+  text-align:center;
+  padding:65px 20px;
+  background:linear-gradient(135deg,#172747,#080d1a);
+}
+
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  color:#f5c542;
+}
+
+.hero p{color:#c3ccdc;margin:12px}
+
+section{padding:35px 6%}
+
+.heading{
+  color:#f5c542;
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:#142139;
+  border:1px solid #34435e;
+  border-radius:12px;
+  padding:22px;
+}
+
+.card h3{color:#f5c542;margin-bottom:10px}
+.card p{color:#c3ccdc;margin-bottom:12px}
+
+.btn{
+  display:inline-block;
+  background:#f5c542;
+  color:#101827;
+  padding:10px 16px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.btn:hover{background:#ffe18a}
+
+.vip-banner{
+  border:2px solid #f5c542;
+  background:linear-gradient(135deg,#29213a,#142139);
+}
+
+.notice{
+  text-align:center;
+  background:#182943;
+  border-left:4px solid #f5c542;
+  padding:20px;
+  border-radius:8px;
+  margin-top:20px;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:#101a2d;
+  color:#aab6cc;
+  margin-top:30px;
+}
+
+ul{padding-left:20px;color:#c3ccdc}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>JAICHA TECH VIP ACADEMY</h1>
-<p>Learn. Build. Innovate.</p>
+  <div class="logo">👑 JAICHA TECH VIP</div>
+
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="#courses">VIP Courses</a>
+    <a href="#notes">Notes</a>
+    <a href="#projects">Projects</a>
+    <a href="#exams">Exams</a>
+    <a href="../admin/index.html">Admin</a>
+  </nav>
 </header>
 
-<main>
+<div class="hero">
+  <h1>VIP LEARNING DASHBOARD</h1>
+  <p>Advanced Technology Education</p>
+  <p><strong>LEARN. BUILD. INNOVATE.</strong></p>
+  <a href="#courses" class="btn">EXPLORE VIP COURSES</a>
+</div>
 
-<section class="hero">
-<h2>Welcome to VIP Academy</h2>
-<p>
-Explore advanced programming and technology courses.
-Develop practical skills, build projects and expand your knowledge.
-</p>
+<section>
+  <div class="notice">
+    <h2>Welcome to JAICHA TECH VIP</h2>
+    <p>
+      Explore advanced programming, networking, databases,
+      Linux and responsible cybersecurity learning.
+    </p>
+    <p>VIP membership approval and student authentication
+    must be configured separately.</p>
+  </div>
 </section>
 
-<section class="grid">
+<section id="courses">
+<h2 class="heading">👑 ADVANCED VIP COURSES</h2>
+
+<div class="grid">
 
 <div class="card">
 <h3>Advanced Python</h3>
-<p>Advanced programming concepts, automation and practical projects.</p>
-<span>VIP COURSE</span>
+<p>Functions, OOP, modules, APIs and advanced projects.</p>
+<a class="btn" href="python.html">OPEN COURSE</a>
 </div>
 
 <div class="card">
-<h3>Full-Stack Development</h3>
-<p>Learn frontend, backend development and database integration.</p>
-<span>VIP COURSE</span>
+<h3>Full Stack Development</h3>
+<p>HTML, CSS, JavaScript, backend concepts and databases.</p>
+<a class="btn" href="fullstack.html">OPEN COURSE</a>
 </div>
 
 <div class="card">
 <h3>Advanced C++</h3>
-<p>Object-oriented programming, algorithms and software development.</p>
-<span>VIP COURSE</span>
+<p>Object-oriented programming, algorithms and data structures.</p>
+<a class="btn" href="cpp.html">OPEN COURSE</a>
 </div>
 
 <div class="card">
 <h3>Database Administration</h3>
-<p>SQL, database design, management and data security.</p>
-<span>VIP COURSE</span>
+<p>SQL, database design, relationships and data management.</p>
+<a class="btn" href="database.html">OPEN COURSE</a>
 </div>
 
 <div class="card">
 <h3>Network Engineering</h3>
-<p>Networking concepts, configuration and authorized network troubleshooting.</p>
-<span>VIP COURSE</span>
+<p>Network architecture, IP addressing and troubleshooting.</p>
+<a class="btn" href="networking.html">OPEN COURSE</a>
 </div>
 
 <div class="card">
 <h3>Cybersecurity</h3>
-<p>Security fundamentals, defensive practices and authorized lab exercises.</p>
-<span>VIP COURSE</span>
+<p>Security fundamentals, defensive practices and digital safety.</p>
+<a class="btn" href="cybersecurity.html">OPEN COURSE</a>
 </div>
 
 <div class="card">
 <h3>Android Development</h3>
-<p>Learn how Android applications are designed and developed.</p>
-<span>VIP COURSE</span>
+<p>Android application development fundamentals.</p>
+<a class="btn" href="android.html">OPEN COURSE</a>
 </div>
 
 <div class="card">
 <h3>Advanced Linux</h3>
-<p>Linux administration, command-line skills and system management.</p>
-<span>VIP COURSE</span>
+<p>Linux administration, terminal and system management.</p>
+<a class="btn" href="linux.html">OPEN COURSE</a>
 </div>
 
+</div>
 </section>
 
-<section class="notice">
-<h3 style="color:#e5b94c;margin-bottom:10px">
-VIP MEMBERSHIP
-</h3>
+<section id="notes">
+<h2 class="heading">📚 VIP STUDY NOTES</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Programming Notes</h3>
+<p>Detailed programming lessons, examples and exercises.</p>
+</div>
+
+<div class="card">
+<h3>Networking Notes</h3>
+<p>Network concepts, configurations and troubleshooting.</p>
+</div>
+
+<div class="card">
+<h3>Cybersecurity Notes</h3>
+<p>Security concepts, safe practices and defensive learning.</p>
+</div>
+
+<div class="card">
+<h3>Linux Notes</h3>
+<p>Commands, system administration and practical lessons.</p>
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<h2 class="heading">💻 PRACTICAL PROJECTS</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Website Development</h3>
+<p>Build a complete responsive website.</p>
+</div>
+
+<div class="card">
+<h3>Python Applications</h3>
+<p>Create useful applications using Python.</p>
+</div>
+
+<div class="card">
+<h3>Database Projects</h3>
+<p>Design and build database-powered applications.</p>
+</div>
+
+<div class="card">
+<h3>Linux Projects</h3>
+<p>Practise Linux administration in a safe environment.</p>
+</div>
+</div>
+</section>
+
+<section id="exams">
+<h2 class="heading">📝 VIP EXAMINATIONS</h2>
+
+<div class="card">
+<h3>Advanced Learning Assessments</h3>
 <p>
-VIP course access will be activated after the administrator
-approves the student's membership.
+VIP examination section for testing knowledge
+after completing advanced lessons.
 </p>
-<p style="margin-top:10px">
-Contact the JAICHA TECH administration for membership information.
-</p>
+<a href="../examinations/index.html" class="btn">
+OPEN EXAMINATIONS
+</a>
+</div>
 </section>
-
-</main>
 
 <footer>
-JAICHA TECH © <span id="year"></span>
+<p>© 2026 JAICHA TECH VIP</p>
+<p>LEARN. BUILD. INNOVATE.</p>
+<p>Advanced Technology Learning Platform</p>
+<a href="../index.html" class="btn">BACK TO MAIN WEBSITE</a>
 </footer>
-
-<script>
-document.getElementById("year").textContent =
-new Date().getFullYear();
-</script>
 
 </body>
 </html>
