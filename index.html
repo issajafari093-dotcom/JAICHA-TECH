@@ -2,610 +2,321 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="JAICHA TECH - Learn. Build. Innovate.">
-<title>JAICHA TECH | Official Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>JAICHA TECH | Learn. Build. Innovate.</title>
 
-<style>
-:root{
---gold:#e9b832;
---gold2:#ffdf80;
---bg:#080808;
---panel:#121212;
---muted:#aaa;
-}
+  <style>
+    :root {
+      --gold: #d6a928;
+      --black: #080808;
+      --panel: #151515;
+      --white: #f5f5f5;
+      --muted: #aaa;
+    }
 
-*{margin:0;padding:0;box-sizing:border-box}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-html{scroll-behavior:smooth}
+    html { scroll-behavior: smooth; }
 
-body{
-background:var(--bg);
-color:#fff;
-font-family:Arial,Helvetica,sans-serif;
-line-height:1.7;
-overflow-x:hidden;
-}
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-a{text-decoration:none;color:inherit}
+    a { text-decoration: none; }
 
-header{
-position:sticky;
-top:0;
-z-index:100;
-background:rgba(8,8,8,.96);
-border-bottom:1px solid #493612;
-backdrop-filter:blur(15px);
-}
+    header {
+      background: #101010;
+      border-bottom: 1px solid #3c3015;
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
 
-.nav{
-max-width:1250px;
-margin:auto;
-padding:12px 5%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-}
+    .brand {
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
 
-.brand{
-display:flex;
-align-items:center;
-gap:12px;
-}
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
 
-.logo{
-width:48px;
-height:48px;
-border:2px solid var(--gold);
-border-radius:12px;
-display:grid;
-place-items:center;
-color:var(--gold);
-font-size:20px;
-font-weight:900;
-transform:rotate(-5deg);
-box-shadow:0 0 20px #e9b83233;
-}
+    nav a {
+      color: var(--white);
+      font-size: 14px;
+    }
 
-.brand-name{
-font-size:18px;
-font-weight:900;
-letter-spacing:2px;
-color:var(--gold);
-}
+    nav a:hover { color: var(--gold); }
 
-nav{
-display:flex;
-gap:20px;
-flex-wrap:wrap;
-}
+    .hero {
+      min-height: 480px;
+      padding: 90px 7%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 80% 30%, #3b2b0c 0, transparent 35%),
+        linear-gradient(120deg, #080808, #17130a);
+    }
 
-nav a{
-font-size:12px;
-font-weight:bold;
-color:#ddd;
-transition:.3s;
-}
+    .emblem {
+      width: 75px;
+      height: 75px;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 22px;
+      border-radius: 12px;
+    }
 
-nav a:hover{color:var(--gold)}
+    .hero h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      max-width: 750px;
+      line-height: 1.1;
+    }
 
-.hero{
-min-height:650px;
-display:flex;
-align-items:center;
-justify-content:center;
-position:relative;
-overflow:hidden;
-background:
-radial-gradient(ellipse at 75% 45%,#68461055,transparent 45%),
-linear-gradient(135deg,#101010,#050505);
-}
+    .hero h1 span { color: var(--gold); }
 
-.hero:before{
-content:"";
-position:absolute;
-width:400px;
-height:400px;
-border:1px solid #d6a42b22;
-border-radius:50%;
-right:-100px;
-top:100px;
-box-shadow:0 0 100px #e9b83215;
-}
+    .hero p {
+      color: var(--muted);
+      margin: 20px 0 28px;
+      max-width: 600px;
+    }
 
-.hero-inner{
-max-width:1200px;
-width:100%;
-padding:80px 7%;
-position:relative;
-z-index:1;
-}
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 5px;
+      background: var(--gold);
+      color: #080808;
+      font-weight: bold;
+      margin: 5px 8px 5px 0;
+    }
 
-.hero-label{
-color:var(--gold);
-letter-spacing:4px;
-font-size:12px;
-font-weight:bold;
-}
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
 
-.hero h1{
-font-size:clamp(45px,8vw,85px);
-line-height:1.08;
-margin:22px 0;
-letter-spacing:-3px;
-}
+    section { padding: 65px 7%; }
 
-.hero h1 span{
-background:linear-gradient(90deg,#b57b14,#ffe18a,#c18a19);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-}
+    .section-title {
+      color: var(--gold);
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
 
-.hero p{
-max-width:650px;
-color:#bcbcbc;
-font-size:17px;
-margin-bottom:25px;
-}
+    .intro {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
 
-.hero-emblem{
-position:absolute;
-right:9%;
-top:50%;
-transform:translateY(-50%);
-font-size:clamp(100px,17vw,220px);
-font-weight:900;
-color:#e9b83212;
-border:3px solid #e9b83222;
-border-radius:35px;
-padding:15px 30px;
-transform:translateY(-50%) rotate(-8deg);
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
 
-.btn{
-display:inline-block;
-background:linear-gradient(120deg,#bd861c,#ffe18a,#c38a1c);
-color:#080808;
-font-weight:900;
-padding:13px 24px;
-border-radius:5px;
-margin:7px 8px 7px 0;
-transition:.3s;
-}
+    .card {
+      background: var(--panel);
+      border: 1px solid #302817;
+      border-radius: 9px;
+      padding: 23px;
+    }
 
-.btn:hover{
-transform:translateY(-4px);
-box-shadow:0 8px 25px #e9b83244;
-}
+    .card h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
 
-.outline{
-background:transparent;
-border:1px solid var(--gold);
-color:var(--gold);
-}
+    .card p { color: var(--muted); }
 
-section{
-padding:85px 7%;
-}
+    .card a {
+      display: inline-block;
+      color: var(--gold);
+      margin-top: 15px;
+      font-weight: bold;
+    }
 
-.container{
-max-width:1200px;
-margin:auto;
-}
+    .admin-card {
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #211a0b, #111);
+    }
 
-.heading{
-text-align:center;
-margin-bottom:45px;
-}
+    #contact { background: #111; }
 
-.heading small{
-color:var(--gold);
-letter-spacing:4px;
-font-weight:bold;
-}
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #302817;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-.heading h2{
-font-size:clamp(27px,4vw,39px);
-margin:8px 0;
-}
-
-.heading p{color:var(--muted)}
-
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
-gap:22px;
-}
-
-.card{
-background:linear-gradient(145deg,#1a1a1a,#101010);
-border:1px solid #30291c;
-border-radius:12px;
-padding:27px;
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-7px);
-border-color:var(--gold);
-box-shadow:0 12px 30px #e9b83212;
-}
-
-.icon{
-font-size:38px;
-margin-bottom:15px;
-}
-
-.card h3{
-color:var(--gold);
-margin-bottom:10px;
-}
-
-.card p{
-font-size:14px;
-color:var(--muted);
-}
-
-.card-link{
-display:inline-block;
-margin-top:20px;
-color:var(--gold);
-font-weight:bold;
-font-size:13px;
-}
-
-.vip{
-background:
-radial-gradient(ellipse at center,#49320e55,transparent 65%),
-#0d0b08;
-border-top:1px solid #4c3613;
-border-bottom:1px solid #4c3613;
-}
-
-.vip-box{
-max-width:950px;
-margin:auto;
-padding:55px 25px;
-text-align:center;
-border:1px solid var(--gold);
-border-radius:18px;
-background:linear-gradient(145deg,#211809,#100e0a);
-box-shadow:0 0 45px #e9b83212;
-}
-
-.vip-crown{
-font-size:55px;
-margin-bottom:10px;
-}
-
-.vip-box h2{
-color:var(--gold);
-font-size:clamp(30px,5vw,44px);
-}
-
-.vip-box p{
-color:#c4bba7;
-max-width:650px;
-margin:15px auto;
-}
-
-.student{
-background:#0b0b0b;
-}
-
-.about{
-max-width:850px;
-text-align:center;
-margin:auto;
-}
-
-.about p{
-color:var(--muted);
-font-size:16px;
-}
-
-.contact{
-text-align:center;
-background:linear-gradient(120deg,#17120a,#080808);
-border-top:1px solid #453315;
-}
-
-.contact h2{color:var(--gold)}
-
-footer{
-text-align:center;
-padding:35px 15px;
-background:#050505;
-border-top:1px solid #302719;
-color:#888;
-font-size:13px;
-}
-
-footer strong{color:var(--gold)}
-
-.reveal{
-animation:appear 1s ease both;
-}
-
-@keyframes appear{
-from{opacity:0;transform:translateY(25px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-@media(max-width:760px){
-.nav{justify-content:center}
-nav{justify-content:center;gap:12px}
-nav a{font-size:11px}
-.hero{min-height:570px}
-.hero-inner{text-align:center}
-.hero p{margin-left:auto;margin-right:auto}
-.hero-emblem{right:-30px;opacity:.5}
-section{padding:65px 6%}
-}
-
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation:none!important;
-scroll-behavior:auto!important;
-transition:none!important;
-}
-}
-</style>
+    footer span { color: var(--gold); }
+  </style>
 </head>
 
 <body>
 
 <header>
-<div class="nav">
+  <a class="brand" href="./">JAICHA TECH</a>
 
-<a href="index.html" class="brand">
-<div class="logo">JT</div>
-<span class="brand-name">JAICHA TECH</span>
-</a>
-
-<nav>
-<a href="#home">HOME</a>
-<a href="#courses">COURSES</a>
-<a href="#vip">VIP</a>
-<a href="#students">STUDENTS</a>
-<a href="#about">ABOUT</a>
-<a href="#contact">CONTACT</a>
-</nav>
-
-</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#students">Students</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="admin/index.html">Admin Dashboard</a>
+  </nav>
 </header>
 
 <main>
+  <section class="hero" id="home">
+    <div class="emblem">JT</div>
 
-<!-- HERO SECTION -->
+    <h1>WELCOME TO <span>JAICHA TECH</span></h1>
 
-<section class="hero" id="home">
+    <p>
+      Learn technology, develop practical skills, build projects
+      and prepare for the digital future.
+    </p>
 
-<div class="hero-emblem">JT</div>
+    <div>
+      <a class="btn" href="#courses">Explore Courses</a>
+      <a class="btn btn-outline" href="vip/index.html">VIP Learning</a>
+    </div>
+  </section>
 
-<div class="hero-inner reveal">
+  <section id="courses">
+    <h2 class="section-title">Our Courses</h2>
+    <p class="intro">Explore technology and computer learning.</p>
 
-<div class="hero-label">
-WELCOME TO THE FUTURE OF TECHNOLOGY
-</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Programming</h3>
+        <p>Learn programming fundamentals and develop software.</p>
+        <a href="courses/programming.html">Explore →</a>
+      </div>
 
-<h1>
-THINK.<br>
-<span>CREATE.</span><br>
-INNOVATE.
-</h1>
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS and JavaScript to build websites.</p>
+        <a href="courses/web-development.html">Explore →</a>
+      </div>
 
-<p>
-Welcome to JAICHA TECH, a technology learning
-platform where knowledge meets innovation.
-Discover programming, computer science,
-networking and modern technology.
-</p>
+      <div class="card">
+        <h3>Networking</h3>
+        <p>Understand networks, Wi-Fi and troubleshooting.</p>
+        <a href="courses/networking.html">Explore →</a>
+      </div>
 
-<p style="color:#e9b832;font-weight:bold;letter-spacing:3px">
-LEARN. BUILD. INNOVATE.
-</p>
+      <div class="card">
+        <h3>Cybersecurity</h3>
+        <p>Study digital safety and responsible cybersecurity.</p>
+        <a href="courses/cybersecurity.html">Explore →</a>
+      </div>
 
-<a href="#courses" class="btn">EXPLORE COURSES →</a>
+      <div class="card">
+        <h3>Computer Studies</h3>
+        <p>Build essential computer knowledge and practical skills.</p>
+        <a href="courses/computer-studies.html">Explore →</a>
+      </div>
 
-<a href="vip/index.html" class="btn outline">
-VIP ACCESS
-</a>
+      <div class="card">
+        <h3>C++ Programming</h3>
+        <p>Explore structured programming with C++.</p>
+        <a href="courses/cpp.html">Explore →</a>
+      </div>
+    </div>
+  </section>
 
-</div>
-</section>
+  <section id="students">
+    <h2 class="section-title">Student Centre</h2>
+    <p class="intro">
+      Access learning resources, student materials and examinations.
+    </p>
 
-<!-- COURSES -->
+    <div class="grid">
+      <div class="card">
+        <h3>Student Dashboard</h3>
+        <p>Access the student learning area.</p>
+        <a href="student/dashboard.html">Open Dashboard →</a>
+      </div>
 
-<section id="courses">
+      <div class="card">
+        <h3>Examinations</h3>
+        <p>Practise and test your knowledge.</p>
+        <a href="examinations/index.html">Open Exams →</a>
+      </div>
 
-<div class="container">
+      <div class="card">
+        <h3>VIP Learning</h3>
+        <p>Explore the VIP learning section.</p>
+        <a href="vip/index.html">Enter VIP →</a>
+      </div>
+    </div>
+  </section>
 
-<div class="heading">
-<small>KNOWLEDGE & SKILLS</small>
-<h2>EXPLORE TECHNOLOGY</h2>
-<p>Build your skills through practical learning.</p>
-</div>
+  <section id="about">
+    <h2 class="section-title">About JAICHA TECH</h2>
+    <p class="intro">
+      JAICHA TECH is a technology learning platform focused on
+      programming, computer skills, networking and digital innovation.
+      Our mission is to help learners gain knowledge through practical
+      lessons, projects and examinations.
+    </p>
+    <h3 style="color:var(--gold)">LEARN. BUILD. INNOVATE.</h3>
+  </section>
 
-<div class="cards">
+  <section id="admin">
+    <h2 class="section-title">Administration</h2>
+    <div class="card admin-card">
+      <h3>Admin Dashboard</h3>
+      <p>
+        Administration area for authorised site administrators.
+        Open the existing admin dashboard here.
+      </p>
+      <a class="btn" href="admin/index.html">Open Admin Dashboard →</a>
+    </div>
+  </section>
 
-<div class="card">
-<div class="icon">💻</div>
-<h3>Programming</h3>
-<p>Python, C, C++, Java and programming fundamentals.</p>
-<a href="courses/index.html" class="card-link">EXPLORE COURSE →</a>
-</div>
-
-<div class="card">
-<div class="icon">🌐</div>
-<h3>Web Development</h3>
-<p>HTML, CSS, JavaScript and modern website development.</p>
-<a href="courses/index.html" class="card-link">EXPLORE COURSE →</a>
-</div>
-
-<div class="card">
-<div class="icon">🔗</div>
-<h3>Networking</h3>
-<p>IP addressing, network design and troubleshooting.</p>
-<a href="networking/index.html" class="card-link">EXPLORE COURSE →</a>
-</div>
-
-<div class="card">
-<div class="icon">🛡️</div>
-<h3>Cybersecurity</h3>
-<p>Cyber safety, defensive security and digital protection.</p>
-<a href="cybersecurity/index.html" class="card-link">EXPLORE COURSE →</a>
-</div>
-
-<div class="card">
-<div class="icon">🐧</div>
-<h3>Linux & Termux</h3>
-<p>Linux commands, system management and terminal skills.</p>
-<a href="termux/index.html" class="card-link">EXPLORE COURSE →</a>
-</div>
-
-<div class="card">
-<div class="icon">📱</div>
-<h3>Mobile Technology</h3>
-<p>Android technology and mobile application development.</p>
-<a href="phone-technology/index.html" class="card-link">EXPLORE COURSE →</a>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- VIP -->
-
-<section class="vip" id="vip">
-
-<div class="vip-box">
-
-<div class="vip-crown">♛</div>
-
-<h2>JAICHA TECH VIP</h2>
-
-<p>
-Welcome to the advanced learning experience.
-Explore advanced programming, technology projects,
-VIP study materials and specialised courses.
-</p>
-
-<a href="vip/index.html" class="btn">
-ENTER VIP DASHBOARD →
-</a>
-
-</div>
-</section>
-
-<!-- STUDENTS -->
-
-<section class="student" id="students">
-
-<div class="container">
-
-<div class="heading">
-<small>YOUR LEARNING JOURNEY</small>
-<h2>STUDENT CENTRE</h2>
-<p>Learn, practise and test your knowledge.</p>
-</div>
-
-<div class="cards">
-
-<div class="card">
-<div class="icon">🎓</div>
-<h3>Student Dashboard</h3>
-<p>Access the student learning environment.</p>
-<a href="student/dashboard.html" class="card-link">OPEN DASHBOARD →</a>
-</div>
-
-<div class="card">
-<div class="icon">📚</div>
-<h3>Study Materials</h3>
-<p>Explore lessons, programming notes and learning resources.</p>
-<a href="courses/index.html" class="card-link">OPEN MATERIALS →</a>
-</div>
-
-<div class="card">
-<div class="icon">📝</div>
-<h3>Examinations</h3>
-<p>Test your knowledge through learning assessments.</p>
-<a href="examinations/index.html" class="card-link">OPEN EXAMS →</a>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- ABOUT -->
-
-<section id="about">
-
-<div class="about">
-
-<div class="heading">
-<small>OUR IDENTITY</small>
-<h2>ABOUT JAICHA TECH</h2>
-</div>
-
-<p>
-JAICHA TECH is dedicated to technology education,
-programming, digital skills and innovation.
-Our goal is to make technology knowledge accessible
-and help learners develop practical skills for the future.
-</p>
-
-<br>
-
-<h2 style="color:#e9b832;letter-spacing:3px">
-LEARN. BUILD. INNOVATE.
-</h2>
-
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-<h2>LET'S CONNECT</h2>
-
-<p style="color:#bbb;margin:12px">
-Connect with JAICHA TECH for information and support.
-</p>
-
-<p>WhatsApp: +255 660 966 630</p>
-
-<a href="https://wa.me/255660966630"
-class="btn"
-target="_blank"
-rel="noopener noreferrer">
-CONTACT JAICHA TECH →
-</a>
-
-</section>
-
+  <section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="intro">Contact JAICHA TECH for enquiries and assistance.</p>
+    <a class="btn"
+       href="https://wa.me/255660966630"
+       target="_blank" rel="noopener">
+      Contact on WhatsApp
+    </a>
+  </section>
 </main>
 
 <footer>
-
-<p>© <span id="year"></span>
-<strong>JAICHA TECH</strong>. All Rights Reserved.</p>
-
-<p>LEARN. BUILD. INNOVATE.</p>
-
-<p>Technology | Programming | Innovation</p>
-
+  <p>© 2026 <span>JAICHA TECH</span>. All rights reserved.</p>
+  <p>LEARN. BUILD. INNOVATE.</p>
 </footer>
-
-<script>
-document.getElementById("year").textContent =
-new Date().getFullYear();
-</script>
 
 </body>
 </html>
