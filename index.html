@@ -3,219 +3,573 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
+<meta name="description" content="JAICHA TECH - Learn programming and technology.">
 <title>JAICHA TECH | Learn. Build. Innovate.</title>
-<meta name="description" content="JAICHA TECH technology learning academy. Learn, build and innovate.">
 
 <style>
-:root{--gold:#d6a928;--light:#ffe08a;--black:#080808;--panel:#151515;--muted:#aaa}
-*{margin:0;padding:0;box-sizing:border-box}
+:root {
+  --gold:#e5b94c;
+  --gold2:#f6d77d;
+  --bg:#080808;
+  --panel:#141414;
+  --text:#f5f5f5;
+  --muted:#aaa;
+  --border:#302817;
+}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--black);color:#f5f5f5;font-family:Arial,sans-serif;line-height:1.6}
-a{text-decoration:none}
-header{position:sticky;top:0;z-index:100;background:#101010ee;border-bottom:1px solid #493918;backdrop-filter:blur(12px)}
-nav{max-width:1250px;margin:auto;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-size:23px;font-weight:900;color:var(--gold);letter-spacing:1px}
-.navlinks{display:flex;gap:16px;flex-wrap:wrap}
-.navlinks a{color:white;font-size:13px}
-.navlinks a:hover{color:var(--gold)}
-.hero{min-height:480px;padding:80px 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#493713 0%,#17130a 35%,#080808 75%)}
-.orbit{position:absolute;width:330px;height:330px;border:1px solid #d6a92855;border-radius:50%;animation:spin 20s linear infinite}
-.orbit:before,.orbit:after{content:"";position:absolute;inset:25px;border:1px solid #d6a92844;border-radius:50%}
-.orbit:after{inset:55px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.emblem{width:90px;height:90px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:29px;font-weight:bold;margin-bottom:20px;position:relative;box-shadow:0 0 30px #d6a92866;animation:pulse 3s infinite}
-@keyframes pulse{50%{box-shadow:0 0 48px #d6a928aa}}
-.hero-content{position:relative;z-index:2}
-.hero h1{font-size:clamp(35px,7vw,65px);color:var(--gold);line-height:1.15}
-.hero h2{font-size:16px;letter-spacing:5px;margin:12px}
-.hero p{color:#ccc;max-width:650px;margin:15px auto}
-.btn{display:inline-block;background:linear-gradient(135deg,#ffe08a,#d6a928);color:#080808;padding:12px 23px;border-radius:5px;font-weight:bold;margin:8px;transition:.3s}
-.btn:hover{transform:translateY(-4px);box-shadow:0 8px 25px #d6a92855}
-section{padding:60px 6%;max-width:1400px;margin:auto}
-.section-title{text-align:center;color:var(--gold);font-size:30px;margin-bottom:8px}
-.intro{text-align:center;color:var(--muted);margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:20px}
-.card{background:linear-gradient(145deg,#191919,#0e0e0e);border:1px solid #493918;border-radius:12px;overflow:hidden;transition:.35s;animation:appear .7s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 12px 35px #d6a92830}
-.course-image{height:145px;background:radial-gradient(circle,#493713,#17130a 65%,#090909);border-bottom:1px solid #493918;display:grid;place-items:center;position:relative;overflow:hidden}
-.course-image:before{content:"";position:absolute;width:120px;height:120px;border:1px solid #d6a92866;border-radius:50%;animation:spin 18s linear infinite}
-.course-image img{width:82px;height:82px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 0 10px #d6a92844);transition:.3s}
-.card:hover .course-image img{transform:scale(1.15)}
-.card-content{padding:18px}
-.card h3{color:var(--gold);margin-bottom:7px;font-size:17px}
-.card p{color:var(--muted);font-size:13px;min-height:42px}
-.card a{display:inline-block;color:var(--light);font-weight:bold;margin-top:13px;font-size:13px}
-.card a:hover{letter-spacing:.5px}
-.admin-card{border-color:var(--gold)}
-#about,#contact{background:#111}
-footer{text-align:center;padding:28px 15px;border-top:1px solid #493918;color:#999;font-size:13px}
-footer strong{color:var(--gold)}
-@media(max-width:600px){nav{justify-content:center}.navlinks{justify-content:center;gap:12px}.hero{min-height:420px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,8,8,.96);
+  border-bottom:1px solid var(--border);
+  padding:15px 6%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:18px;flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.logo span{color:white}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:13px;color:#ddd;font-weight:bold}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:520px;padding:100px 7%;
+  display:flex;align-items:center;
+  background:linear-gradient(110deg,#080808 40%,#211a0b);
+}
+.hero-content{max-width:760px}
+.tag{color:var(--gold);font-weight:bold;letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.1;margin:18px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#bbb;max-width:620px;font-size:17px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-block;padding:12px 22px;border-radius:6px;
+  background:var(--gold);color:#111;font-weight:bold;border:1px solid var(--gold);
+}
+.btn:hover{background:var(--gold2)}
+.btn-outline{background:transparent;color:var(--gold)}
+section{padding:75px 7%}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{font-size:32px;color:var(--gold)}
+.section-heading p{color:var(--muted);margin-top:8px}
+.course-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.course-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:23px;border-radius:12px;transition:.2s;
+}
+.course-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.course-icon{font-size:28px;margin-bottom:12px}
+.course-card h3{color:var(--gold);margin-bottom:8px}
+.course-card p{font-size:14px;color:var(--muted);margin-bottom:15px}
+.course-card a{color:var(--gold);font-weight:bold;font-size:13px}
+.dark-section{background:#101010}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.feature{
+  background:#171717;border:1px solid var(--border);
+  padding:25px;border-radius:12px;
+}
+.feature h3{color:var(--gold);margin-bottom:10px}
+.feature p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.contact-box{
+  max-width:700px;margin:auto;text-align:center;
+  background:#151515;border:1px solid var(--border);
+  padding:35px;border-radius:14px;
+}
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;padding:25px;color:#888;font-size:13px;
+}
+.modal{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.85);
+  display:none;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:100%;max-width:440px;background:#151515;
+  border:1px solid var(--gold);border-radius:12px;
+  padding:25px;margin:auto;
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center}
+.modal-top h2{color:var(--gold)}
+.close-btn{background:none;color:white;border:0;font-size:27px}
+.modal-box label{display:block;margin:13px 0 6px;color:#ddd;font-size:14px}
+.modal-box input{
+  width:100%;padding:12px;background:#090909;
+  color:white;border:1px solid #444;border-radius:6px;
+}
+.modal-box button[type=submit]{
+  width:100%;margin-top:18px;padding:12px;
+  background:var(--gold);border:0;border-radius:6px;
+  font-weight:bold;
+}
+.modal-box button:disabled{opacity:.6}
+.form-message{margin-top:14px;font-size:14px;white-space:pre-wrap}
+.success{color:#86efac}
+.error{color:#fca5a5}
+.switch-text{margin-top:17px;color:#aaa;font-size:14px;text-align:center}
+.switch-text button{background:none;border:0;color:var(--gold)}
+.notice{
+  background:#211b0d;border:1px solid #66501d;
+  color:#f4d98e;padding:13px;border-radius:7px;
+  margin-top:15px;font-size:13px;
+}
+@media(max-width:650px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:13px}
+  .hero{padding:75px 7%;min-height:450px}
+  section{padding:55px 6%}
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<nav>
-<a class="brand" href="./">JAICHA TECH</a>
-<div class="navlinks">
-<a href="#home">Home</a>
-<a href="#courses">Courses</a>
-<a href="#students">Students</a>
-<a href="#vip">VIP</a>
-<a href="#admin">Admin</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
+  <a class="logo" href="#home">JAICHA <span>TECH</span></a>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#courses">COURSES</a>
+    <a href="#students">STUDENTS</a>
+    <a href="#vip">VIP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+    <a href="admin/index.html">ADMIN</a>
+  </nav>
 </header>
 
-<main>
+<!-- HERO -->
 <section class="hero" id="home">
-<div class="orbit"></div>
-<div class="hero-content">
-<div class="emblem">JT</div>
-<h1>JAICHA TECH</h1>
-<h2>LEARN. BUILD. INNOVATE.</h2>
-<p>Discover technology, master programming, develop practical skills and build your digital future.</p>
-<a class="btn" href="#courses">EXPLORE COURSES</a>
-<a class="btn" href="vip/index.html">VIP ACADEMY</a>
-</div>
+  <div class="hero-content">
+    <div class="tag">WELCOME TO JAICHA TECH</div>
+    <h1>Learn. <span>Build.</span><br>Innovate.</h1>
+    <p>
+      Explore programming, computer technology and digital skills.
+      Develop your knowledge and build your future with JAICHA TECH.
+    </p>
+
+    <div class="buttons">
+      <a href="#courses" class="btn">Explore Courses</a>
+      <button class="btn btn-outline" onclick="openModal('registerModal')">
+        Join JAICHA TECH
+      </button>
+    </div>
+  </div>
 </section>
 
+<!-- COURSES -->
 <section id="courses">
-<h2 class="section-title">OUR LEARNING ACADEMY</h2>
-<p class="intro">Explore all 14 technology courses and learning materials.</p>
-<div class="grid">
+  <div class="section-heading">
+    <h2>Our Technology Courses</h2>
+    <p>Explore our learning programmes.</p>
+  </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C logo"></div>
-<div class="card-content"><h3>C Programming</h3><p>Programming fundamentals, variables, functions and logic.</p><a href="courses/c/index.html">OPEN COURSE →</a></div>
-</article>
+  <div class="course-grid">
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo"></div>
-<div class="card-content"><h3>C++ Programming</h3><p>Learn C++ programming and object-oriented concepts.</p><a href="courses/cpp/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">🌐</div>
+      <h3>HTML</h3>
+      <p>Learn how to create and structure websites.</p>
+      <a href="courses/html/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS logo"></div>
-<div class="card-content"><h3>CSS</h3><p>Website styling, layouts, colours and responsive design.</p><a href="courses/css/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">🎨</div>
+      <h3>CSS</h3>
+      <p>Learn website styling, layouts and responsive design.</p>
+      <a href="courses/css/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML logo"></div>
-<div class="card-content"><h3>HTML</h3><p>Website structure, elements, forms and web documents.</p><a href="courses/html/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">⚡</div>
+      <h3>JavaScript</h3>
+      <p>Build interactive websites and applications.</p>
+      <a href="courses/javascript/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo"></div>
-<div class="card-content"><h3>Java Programming</h3><p>Java fundamentals and application development.</p><a href="courses/java/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">🐍</div>
+      <h3>Python</h3>
+      <p>Learn programming fundamentals with Python.</p>
+      <a href="courses/python/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo"></div>
-<div class="card-content"><h3>JavaScript</h3><p>Programming for interactive websites and applications.</p><a href="courses/javascript/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">©️</div>
+      <h3>C Programming</h3>
+      <p>Understand programming logic and C language.</p>
+      <a href="courses/c/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP logo"></div>
-<div class="card-content"><h3>PHP</h3><p>Server-side programming and dynamic website fundamentals.</p><a href="courses/php/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">💻</div>
+      <h3>C++</h3>
+      <p>Explore object-oriented programming with C++.</p>
+      <a href="courses/cpp/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo"></div>
-<div class="card-content"><h3>Python</h3><p>Python basics, programming logic and practical projects.</p><a href="courses/python/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">☕</div>
+      <h3>Java</h3>
+      <p>Learn Java programming and application development.</p>
+      <a href="courses/java/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/kalilinux/557C94" alt="Kali Linux logo"></div>
-<div class="card-content"><h3>Cybersecurity</h3><p>Cybersecurity principles, digital safety and protection.</p><a href="cybersecurity/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">🐘</div>
+      <h3>PHP</h3>
+      <p>Learn server-side programming and web development.</p>
+      <a href="courses/php/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="Database logo"></div>
-<div class="card-content"><h3>Database</h3><p>Database concepts, data organisation and management.</p><a href="database/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">📱</div>
+      <h3>Termux</h3>
+      <p>Understand terminal commands and Linux basics.</p>
+      <a href="termux/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/cisco/049FD9" alt="Networking logo"></div>
-<div class="card-content"><h3>Networking</h3><p>Network fundamentals, Wi-Fi and troubleshooting.</p><a href="networking/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">🪟</div>
+      <h3>Windows</h3>
+      <p>Learn computer operations and Windows management.</p>
+      <a href="windows/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo"></div>
-<div class="card-content"><h3>Phone Technology</h3><p>Mobile devices, Android systems and troubleshooting.</p><a href="phone-technology/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">📲</div>
+      <h3>Mobile Technology</h3>
+      <p>Explore mobile devices and technology fundamentals.</p>
+      <a href="phone-technology/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/termux/FFFFFF" alt="Termux logo"></div>
-<div class="card-content"><h3>Termux & Linux</h3><p>Terminal commands, Linux basics and mobile learning.</p><a href="termux/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">🌍</div>
+      <h3>Networking</h3>
+      <p>Learn network fundamentals and troubleshooting.</p>
+      <a href="networking/index.html">Explore Course →</a>
+    </div>
 
-<article class="card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/windows/0078D4" alt="Windows logo"></div>
-<div class="card-content"><h3>Windows</h3><p>Windows operating system and computer skills.</p><a href="windows/index.html">OPEN COURSE →</a></div>
-</article>
+    <div class="course-card">
+      <div class="course-icon">🔐</div>
+      <h3>Cybersecurity</h3>
+      <p>Learn digital security and safe computing practices.</p>
+      <a href="cybersecurity/index.html">Explore Course →</a>
+    </div>
 
-</div>
+    <div class="course-card">
+      <div class="course-icon">🗄️</div>
+      <h3>Database</h3>
+      <p>Understand data storage and database fundamentals.</p>
+      <a href="database/index.html">Explore Course →</a>
+    </div>
+
+  </div>
 </section>
 
-<section id="students">
-<h2 class="section-title">STUDENT CENTRE</h2>
-<p class="intro">Your learning, practice and examination area.</p>
-<div class="grid">
+<!-- STUDENT CENTRE -->
+<section class="dark-section" id="students">
+  <div class="section-heading">
+    <h2>Student Learning Centre</h2>
+    <p>Your learning journey starts here.</p>
+  </div>
 
-<div class="card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/googlescholar/4285F4" alt="Student dashboard"></div>
-<div class="card-content"><h3>Student Dashboard</h3><p>Access your student learning area.</p><a href="student/dashboard.html">OPEN DASHBOARD →</a></div>
-</div>
+  <div class="feature-grid">
 
-<div class="card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/academia/FFFFFF" alt="Examinations"></div>
-<div class="card-content"><h3>Examinations</h3><p>Practice and test your knowledge.</p><a href="examinations/index.html">OPEN EXAMS →</a></div>
-</div>
+    <div class="feature">
+      <h3>Student Registration</h3>
+      <p>Create your JAICHA TECH student account and submit a membership request.</p>
+      <button class="btn" onclick="openModal('registerModal')">Request Membership</button>
+    </div>
 
-<div class="card" id="vip">
-<div class="course-image"><img src="https://cdn.simpleicons.org/bookstack/FFFFFF" alt="VIP Academy"></div>
-<div class="card-content"><h3>VIP Academy</h3><p>Explore advanced learning resources.</p><a href="vip/index.html">ENTER VIP →</a></div>
-</div>
+    <div class="feature">
+      <h3>Student Login</h3>
+      <p>Already approved? Sign in to access your student dashboard.</p>
+      <button class="btn" onclick="openModal('loginModal')">Student Login</button>
+    </div>
 
-</div>
+    <div class="feature">
+      <h3>Student Dashboard</h3>
+      <p>Access your learning dashboard after signing in.</p>
+      <a class="btn" href="student/dashboard.html">Open Dashboard</a>
+    </div>
+
+    <div class="feature">
+      <h3>Examination Centre</h3>
+      <p>Access learning assessments and examinations.</p>
+      <a class="btn" href="examinations/index.html">Open Examinations</a>
+    </div>
+
+  </div>
 </section>
 
-<section id="admin">
-<h2 class="section-title">ADMINISTRATION</h2>
-<p class="intro">Authorised administration area.</p>
-<div class="grid">
-<div class="card admin-card">
-<div class="course-image"><img src="https://cdn.simpleicons.org/security/FFFFFF" alt="Admin security"></div>
-<div class="card-content"><h3>Admin Dashboard</h3><p>Access the existing JAICHA TECH administration area.</p><a href="admin/index.html">OPEN ADMIN DASHBOARD →</a></div>
-</div>
-</div>
+<!-- VIP -->
+<section id="vip">
+  <div class="section-heading">
+    <h2>VIP Academy</h2>
+    <p>Discover the JAICHA TECH VIP learning area.</p>
+  </div>
+
+  <div class="contact-box">
+    <h2 style="color:var(--gold);margin-bottom:12px">JAICHA TECH VIP</h2>
+    <p style="color:#aaa;margin-bottom:22px">
+      Explore additional learning opportunities through our VIP Academy.
+    </p>
+    <a href="vip/index.html" class="btn">Explore VIP Academy</a>
+  </div>
 </section>
 
-<section id="about">
-<h2 class="section-title">ABOUT JAICHA TECH</h2>
-<p class="intro">JAICHA TECH is a technology learning platform focused on programming, computer skills, networking, cybersecurity and digital innovation.</p>
+<!-- ABOUT -->
+<section class="dark-section" id="about">
+  <div class="section-heading">
+    <h2>About JAICHA TECH</h2>
+    <p>Technology education for a better future.</p>
+  </div>
+
+  <div class="contact-box">
+    <h3 style="color:var(--gold);margin-bottom:12px">Our Mission</h3>
+    <p style="color:#bbb">
+      JAICHA TECH is a technology learning platform focused on programming,
+      computer skills and digital knowledge. Our goal is to help learners
+      understand technology and develop practical skills.
+    </p>
+  </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
-<h2 class="section-title">CONTACT US</h2>
-<p class="intro">Connect with JAICHA TECH.</p>
-<div style="text-align:center">
-<a class="btn" href="https://wa.me/255660966630" target="_blank" rel="noopener">CONTACT VIA WHATSAPP</a>
-</div>
+  <div class="section-heading">
+    <h2>Contact Us</h2>
+    <p>Connect with JAICHA TECH.</p>
+  </div>
+
+  <div class="contact-box">
+    <h3 style="color:var(--gold);margin-bottom:12px">JAICHA TECH Support</h3>
+    <p style="color:#aaa;margin-bottom:22px">
+      Contact us for questions and information about our learning platform.
+    </p>
+    <a class="btn" href="https://wa.me/255660966630" target="_blank" rel="noopener">
+      Contact on WhatsApp
+    </a>
+  </div>
 </section>
-</main>
 
 <footer>
-<p>© 2026 <strong>JAICHA TECH</strong>. All Rights Reserved.</p>
-<p>LEARN. BUILD. INNOVATE.</p>
+  JAICHA TECH © <span id="year"></span> | Learn. Build. Innovate.
 </footer>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal" id="registerModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Request Membership</h2>
+      <button class="close-btn" onclick="closeModal('registerModal')">×</button>
+    </div>
+
+    <p style="color:#aaa;font-size:13px;margin-top:8px">
+      Submit your details. Your account will need administrator approval.
+    </p>
+
+    <form id="registerForm">
+      <label for="regName">Full Name</label>
+      <input id="regName" name="student_name" required maxlength="100">
+
+      <label for="regEmail">Email Address</label>
+      <input id="regEmail" name="email" type="email" required maxlength="150">
+
+      <label for="regUsername">Username</label>
+      <input id="regUsername" name="username" required minlength="3" maxlength="40">
+
+      <label for="regNumber">Student Number</label>
+      <input id="regNumber" name="student_number" required maxlength="50">
+
+      <label for="regPassword">Create Password</label>
+      <input id="regPassword" name="password" type="password"
+        required minlength="8" autocomplete="new-password">
+
+      <button id="registerBtn" type="submit">Submit Membership Request</button>
+      <p id="registerMessage" class="form-message" aria-live="polite"></p>
+    </form>
+
+    <div class="notice">
+      Your request will remain pending until the administrator approves it.
+    </div>
+
+    <p class="switch-text">
+      Already have an account?
+      <button onclick="switchModal('registerModal','loginModal')">Login</button>
+    </p>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Student Login</h2>
+      <button class="close-btn" onclick="closeModal('loginModal')">×</button>
+    </div>
+
+    <form id="loginForm">
+      <label for="loginUsername">Username</label>
+      <input id="loginUsername" name="username" required autocomplete="username">
+
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" name="password" type="password"
+        required autocomplete="current-password">
+
+      <button id="loginBtn" type="submit">Secure Login</button>
+      <p id="loginMessage" class="form-message" aria-live="polite"></p>
+    </form>
+
+    <p class="switch-text">
+      Don't have an account?
+      <button onclick="switchModal('loginModal','registerModal')">Join Now</button>
+    </p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const API = "https://jaicha-tech-admin.issajafari093.workers.dev";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+function switchModal(current, next) {
+  closeModal(current);
+  openModal(next);
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.classList.remove("show");
+  });
+});
+
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "Request failed.");
+  }
+
+  return data;
+}
+
+// STUDENT REGISTRATION
+document.getElementById("registerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("registerBtn");
+  const message = document.getElementById("registerMessage");
+
+  button.disabled = true;
+  message.className = "form-message";
+  message.textContent = "Submitting your membership request...";
+
+  const payload = {
+    student_name: document.getElementById("regName").value.trim(),
+    email: document.getElementById("regEmail").value.trim(),
+    username: document.getElementById("regUsername").value.trim(),
+    student_number: document.getElementById("regNumber").value.trim(),
+    password: document.getElementById("regPassword").value
+  };
+
+  try {
+    const result = await apiRequest("/api/student/register", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    message.className = "form-message success";
+    message.textContent =
+      result.message || "Your request has been submitted. Wait for administrator approval.";
+
+    event.target.reset();
+
+  } catch (error) {
+    message.className = "form-message error";
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// STUDENT LOGIN
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginBtn");
+  const message = document.getElementById("loginMessage");
+
+  button.disabled = true;
+  message.className = "form-message";
+  message.textContent = "Checking your account...";
+
+  const payload = {
+    username: document.getElementById("loginUsername").value.trim(),
+    password: document.getElementById("loginPassword").value
+  };
+
+  try {
+    const result = await apiRequest("/api/student/login", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    message.className = "form-message success";
+    message.textContent = "Login successful. Opening your dashboard...";
+
+    event.target.reset();
+
+    setTimeout(() => {
+      window.location.href = "student/dashboard.html";
+    }, 700);
+
+  } catch (error) {
+    message.className = "form-message error";
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+
 </body>
 </html>
