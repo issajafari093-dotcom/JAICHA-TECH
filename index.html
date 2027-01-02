@@ -158,7 +158,7 @@ footer{
   <a class="logo" href="#home">JAICHA <span>TECH</span></a>
   <nav>
     <a href="#home">HOME</a>
-    <a id="courseNavLink" href="#courses" hidden>COURSES</a>
+    <a id="courseNavLink" href="#courses">COURSES</a>
     <a href="#students">STUDENTS</a>
     <a href="#vip">VIP</a>
     <a href="#about">ABOUT</a>
@@ -173,33 +173,117 @@ footer{
     <h1>Learn. <span>Build.</span><br>Innovate.</h1>
     <p>Explore programming, computer technology and digital skills. Develop your knowledge and build your future with JAICHA TECH.</p>
     <div class="buttons">
-      <a id="exploreCoursesBtn" href="#courses" class="btn" hidden>Explore Courses</a>
+      <a id="exploreCoursesBtn" href="#courses" class="btn">Explore Courses</a>
       <button class="btn btn-outline" onclick="openModal('registerModal')">Join JAICHA TECH</button>
     </div>
   </div>
 </section>
 
-<section id="courses" hidden>
+<!-- COURSES ARE NOW PUBLICLY VISIBLE -->
+<section id="courses">
   <div class="section-heading">
     <h2>Our Technology Courses</h2>
     <p>Explore our learning programmes.</p>
   </div>
 
   <div class="course-grid">
-    <div class="course-card"><div class="course-icon">🌐</div><h3>HTML</h3><p>Learn how to create and structure websites.</p><a href="courses/html/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">🎨</div><h3>CSS</h3><p>Learn website styling, layouts and responsive design.</p><a href="courses/css/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">⚡</div><h3>JavaScript</h3><p>Build interactive websites and applications.</p><a href="courses/javascript/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">🐍</div><h3>Python</h3><p>Learn programming fundamentals with Python.</p><a href="courses/python/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">©️</div><h3>C Programming</h3><p>Understand programming logic and C language.</p><a href="courses/c/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">💻</div><h3>C++</h3><p>Explore object-oriented programming with C++.</p><a href="courses/cpp/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">☕</div><h3>Java</h3><p>Learn Java programming and application development.</p><a href="courses/java/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">🐘</div><h3>PHP</h3><p>Learn server-side programming and web development.</p><a href="courses/php/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">📱</div><h3>Termux</h3><p>Understand terminal commands and Linux basics.</p><a href="termux/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">🪟</div><h3>Windows</h3><p>Learn computer operations and Windows management.</p><a href="windows/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">📲</div><h3>Mobile Technology</h3><p>Explore mobile devices and technology fundamentals.</p><a href="phone-technology/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">🌍</div><h3>Networking</h3><p>Learn network fundamentals and troubleshooting.</p><a href="networking/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">🔐</div><h3>Cybersecurity</h3><p>Learn digital security and safe computing practices.</p><a href="cybersecurity/index.html">Explore Course →</a></div>
-    <div class="course-card"><div class="course-icon">🗄️</div><h3>Database</h3><p>Understand data storage and database fundamentals.</p><a href="database/index.html">Explore Course →</a></div>
+    <div class="course-card">
+      <div class="course-icon">🌐</div>
+      <h3>HTML</h3>
+      <p>Learn how to create and structure websites.</p>
+      <a href="courses/html/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🎨</div>
+      <h3>CSS</h3>
+      <p>Learn website styling, layouts and responsive design.</p>
+      <a href="courses/css/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">⚡</div>
+      <h3>JavaScript</h3>
+      <p>Build interactive websites and applications.</p>
+      <a href="courses/javascript/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🐍</div>
+      <h3>Python</h3>
+      <p>Learn programming fundamentals with Python.</p>
+      <a href="courses/python/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">©️</div>
+      <h3>C Programming</h3>
+      <p>Understand programming logic and C language.</p>
+      <a href="courses/c/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">💻</div>
+      <h3>C++</h3>
+      <p>Explore object-oriented programming with C++.</p>
+      <a href="courses/cpp/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">☕</div>
+      <h3>Java</h3>
+      <p>Learn Java programming and application development.</p>
+      <a href="courses/java/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🐘</div>
+      <h3>PHP</h3>
+      <p>Learn server-side programming and web development.</p>
+      <a href="courses/php/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">📱</div>
+      <h3>Termux</h3>
+      <p>Understand terminal commands and Linux basics.</p>
+      <a href="termux/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🪟</div>
+      <h3>Windows</h3>
+      <p>Learn computer operations and Windows management.</p>
+      <a href="windows/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">📲</div>
+      <h3>Mobile Technology</h3>
+      <p>Explore mobile devices and technology fundamentals.</p>
+      <a href="phone-technology/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🌍</div>
+      <h3>Networking</h3>
+      <p>Learn network fundamentals and troubleshooting.</p>
+      <a href="networking/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🔐</div>
+      <h3>Cybersecurity</h3>
+      <p>Learn digital security and safe computing practices.</p>
+      <a href="cybersecurity/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🗄️</div>
+      <h3>Database</h3>
+      <p>Understand data storage and database fundamentals.</p>
+      <a href="database/index.html">Explore Course →</a>
+    </div>
   </div>
 </section>
 
@@ -208,22 +292,26 @@ footer{
     <h2>Student Learning Centre</h2>
     <p>Your learning journey starts here.</p>
   </div>
+
   <div class="feature-grid">
     <div class="feature">
       <h3>Student Registration</h3>
       <p>Create your JAICHA TECH student account and submit a membership request.</p>
       <button class="btn" onclick="openModal('registerModal')">Request Membership</button>
     </div>
+
     <div class="feature">
       <h3>Student Login</h3>
       <p>Already approved? Sign in to access your student dashboard.</p>
       <button class="btn" onclick="openModal('loginModal')">Student Login</button>
     </div>
+
     <div class="feature">
       <h3>Student Dashboard</h3>
       <p>Access your learning dashboard after signing in.</p>
       <a class="btn" href="student/dashboard.html">Open Dashboard</a>
     </div>
+
     <div class="feature">
       <h3>Examination Centre</h3>
       <p>Access learning assessments and examinations.</p>
@@ -237,6 +325,7 @@ footer{
     <h2>VIP Academy</h2>
     <p>Discover the JAICHA TECH VIP learning area.</p>
   </div>
+
   <div class="contact-box">
     <h2 style="color:var(--gold);margin-bottom:12px">JAICHA TECH VIP</h2>
     <p style="color:#aaa;margin-bottom:22px">Explore additional learning opportunities through our VIP Academy.</p>
@@ -249,6 +338,7 @@ footer{
     <h2>About JAICHA TECH</h2>
     <p>Technology education for a better future.</p>
   </div>
+
   <div class="contact-box">
     <h3 style="color:var(--gold);margin-bottom:12px">Our Mission</h3>
     <p style="color:#bbb">JAICHA TECH is a technology learning platform focused on programming, computer skills and digital knowledge. Our goal is to help learners understand technology and develop practical skills.</p>
@@ -260,6 +350,7 @@ footer{
     <h2>Contact Us</h2>
     <p>Connect with JAICHA TECH.</p>
   </div>
+
   <div class="contact-box">
     <h3 style="color:var(--gold);margin-bottom:12px">JAICHA TECH Support</h3>
     <p style="color:#aaa;margin-bottom:22px">Contact us for questions and information about our learning platform.</p>
@@ -267,8 +358,11 @@ footer{
   </div>
 </section>
 
-<footer>JAICHA TECH © <span id="year"></span> | Learn. Build. Innovate.</footer>
+<footer>
+  JAICHA TECH © <span id="year"></span> | Learn. Build. Innovate.
+</footer>
 
+<!-- REGISTRATION MODAL -->
 <div class="modal" id="registerModal">
   <div class="modal-box">
     <div class="modal-top">
@@ -303,6 +397,7 @@ footer{
   </div>
 </div>
 
+<!-- STUDENT LOGIN MODAL -->
 <div class="modal" id="loginModal">
   <div class="modal-box">
     <div class="modal-top">
@@ -372,28 +467,13 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
-// SHOW COURSES ONLY TO ACTIVE STUDENTS
+// COURSES ARE PUBLICLY VISIBLE.
+// Student login is not required to view the courses.
 function revealCourses() {
   document.getElementById("courses").hidden = false;
   document.getElementById("courseNavLink").hidden = false;
   document.getElementById("exploreCoursesBtn").hidden = false;
 }
-
-// CHECK EXISTING STUDENT SESSION
-async function checkStudentSession() {
-  try {
-    const data = await apiRequest("/api/student/me");
-    const student = data.student || data;
-
-    if (student && student.id && student.status === "active") {
-      revealCourses();
-    }
-  } catch (error) {
-    // No valid session: courses remain hidden.
-  }
-}
-
-checkStudentSession();
 
 // STUDENT REGISTRATION
 document.getElementById("registerForm").addEventListener("submit", async event => {
@@ -454,7 +534,6 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
       body: JSON.stringify(payload)
     });
 
-    // VERIFY THE LOGIN SESSION AND MEMBERSHIP STATUS
     const account = await apiRequest("/api/student/me");
     const student = account.student || account;
 
@@ -462,17 +541,11 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
       throw new Error("Your membership is not active. Please contact the administrator.");
     }
 
-    revealCourses();
-
     message.className = "form-message success";
-    message.textContent = "Login successful. Your courses are now available.";
+    message.textContent = "Login successful.";
 
     event.target.reset();
     closeModal("loginModal");
-
-    document.getElementById("courses").scrollIntoView({
-      behavior: "smooth"
-    });
 
   } catch (error) {
     message.className = "form-message error";
