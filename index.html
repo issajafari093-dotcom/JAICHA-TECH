@@ -28,6 +28,8 @@ body{
 }
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;font:inherit}
+[hidden]{display:none!important}
+
 header{
   position:sticky;top:0;z-index:100;
   background:rgba(8,8,8,.96);
@@ -41,6 +43,7 @@ header{
 nav{display:flex;gap:20px;flex-wrap:wrap}
 nav a{font-size:13px;color:#ddd;font-weight:bold}
 nav a:hover{color:var(--gold)}
+
 .hero{
   min-height:520px;padding:100px 7%;
   display:flex;align-items:center;
@@ -54,16 +57,20 @@ nav a:hover{color:var(--gold)}
 .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{
   display:inline-block;padding:12px 22px;border-radius:6px;
-  background:var(--gold);color:#111;font-weight:bold;border:1px solid var(--gold);
+  background:var(--gold);color:#111;font-weight:bold;
+  border:1px solid var(--gold);
 }
 .btn:hover{background:var(--gold2)}
 .btn-outline{background:transparent;color:var(--gold)}
+
 section{padding:75px 7%}
 .section-heading{text-align:center;margin-bottom:35px}
 .section-heading h2{font-size:32px;color:var(--gold)}
 .section-heading p{color:var(--muted);margin-top:8px}
+
 .course-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
   gap:18px;
 }
 .course-card{
@@ -75,9 +82,11 @@ section{padding:75px 7%}
 .course-card h3{color:var(--gold);margin-bottom:8px}
 .course-card p{font-size:14px;color:var(--muted);margin-bottom:15px}
 .course-card a{color:var(--gold);font-weight:bold;font-size:13px}
+
 .dark-section{background:#101010}
 .feature-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
   gap:18px;
 }
 .feature{
@@ -86,6 +95,7 @@ section{padding:75px 7%}
 }
 .feature h3{color:var(--gold);margin-bottom:10px}
 .feature p{color:var(--muted);font-size:14px;margin-bottom:15px}
+
 .contact-box{
   max-width:700px;margin:auto;text-align:center;
   background:#151515;border:1px solid var(--border);
@@ -95,6 +105,7 @@ footer{
   border-top:1px solid var(--border);
   text-align:center;padding:25px;color:#888;font-size:13px;
 }
+
 .modal{
   position:fixed;inset:0;z-index:200;
   background:rgba(0,0,0,.85);
@@ -131,6 +142,7 @@ footer{
   color:#f4d98e;padding:13px;border-radius:7px;
   margin-top:15px;font-size:13px;
 }
+
 @media(max-width:650px){
   header{justify-content:center}
   nav{justify-content:center;gap:13px}
@@ -146,7 +158,7 @@ footer{
   <a class="logo" href="#home">JAICHA <span>TECH</span></a>
   <nav>
     <a href="#home">HOME</a>
-    <a href="#courses">COURSES</a>
+    <a id="courseNavLink" href="#courses" hidden>COURSES</a>
     <a href="#students">STUDENTS</a>
     <a href="#vip">VIP</a>
     <a href="#about">ABOUT</a>
@@ -161,17 +173,18 @@ footer{
     <h1>Learn. <span>Build.</span><br>Innovate.</h1>
     <p>Explore programming, computer technology and digital skills. Develop your knowledge and build your future with JAICHA TECH.</p>
     <div class="buttons">
-      <a href="#courses" class="btn">Explore Courses</a>
+      <a id="exploreCoursesBtn" href="#courses" class="btn" hidden>Explore Courses</a>
       <button class="btn btn-outline" onclick="openModal('registerModal')">Join JAICHA TECH</button>
     </div>
   </div>
 </section>
 
-<section id="courses">
+<section id="courses" hidden>
   <div class="section-heading">
     <h2>Our Technology Courses</h2>
     <p>Explore our learning programmes.</p>
   </div>
+
   <div class="course-grid">
     <div class="course-card"><div class="course-icon">🌐</div><h3>HTML</h3><p>Learn how to create and structure websites.</p><a href="courses/html/index.html">Explore Course →</a></div>
     <div class="course-card"><div class="course-icon">🎨</div><h3>CSS</h3><p>Learn website styling, layouts and responsive design.</p><a href="courses/css/index.html">Explore Course →</a></div>
@@ -196,15 +209,34 @@ footer{
     <p>Your learning journey starts here.</p>
   </div>
   <div class="feature-grid">
-    <div class="feature"><h3>Student Registration</h3><p>Create your JAICHA TECH student account and submit a membership request.</p><button class="btn" onclick="openModal('registerModal')">Request Membership</button></div>
-    <div class="feature"><h3>Student Login</h3><p>Already approved? Sign in to access your student dashboard.</p><button class="btn" onclick="openModal('loginModal')">Student Login</button></div>
-    <div class="feature"><h3>Student Dashboard</h3><p>Access your learning dashboard after signing in.</p><a class="btn" href="student/dashboard.html">Open Dashboard</a></div>
-    <div class="feature"><h3>Examination Centre</h3><p>Access learning assessments and examinations.</p><a class="btn" href="examinations/index.html">Open Examinations</a></div>
+    <div class="feature">
+      <h3>Student Registration</h3>
+      <p>Create your JAICHA TECH student account and submit a membership request.</p>
+      <button class="btn" onclick="openModal('registerModal')">Request Membership</button>
+    </div>
+    <div class="feature">
+      <h3>Student Login</h3>
+      <p>Already approved? Sign in to access your student dashboard.</p>
+      <button class="btn" onclick="openModal('loginModal')">Student Login</button>
+    </div>
+    <div class="feature">
+      <h3>Student Dashboard</h3>
+      <p>Access your learning dashboard after signing in.</p>
+      <a class="btn" href="student/dashboard.html">Open Dashboard</a>
+    </div>
+    <div class="feature">
+      <h3>Examination Centre</h3>
+      <p>Access learning assessments and examinations.</p>
+      <a class="btn" href="examinations/index.html">Open Examinations</a>
+    </div>
   </div>
 </section>
 
 <section id="vip">
-  <div class="section-heading"><h2>VIP Academy</h2><p>Discover the JAICHA TECH VIP learning area.</p></div>
+  <div class="section-heading">
+    <h2>VIP Academy</h2>
+    <p>Discover the JAICHA TECH VIP learning area.</p>
+  </div>
   <div class="contact-box">
     <h2 style="color:var(--gold);margin-bottom:12px">JAICHA TECH VIP</h2>
     <p style="color:#aaa;margin-bottom:22px">Explore additional learning opportunities through our VIP Academy.</p>
@@ -213,7 +245,10 @@ footer{
 </section>
 
 <section class="dark-section" id="about">
-  <div class="section-heading"><h2>About JAICHA TECH</h2><p>Technology education for a better future.</p></div>
+  <div class="section-heading">
+    <h2>About JAICHA TECH</h2>
+    <p>Technology education for a better future.</p>
+  </div>
   <div class="contact-box">
     <h3 style="color:var(--gold);margin-bottom:12px">Our Mission</h3>
     <p style="color:#bbb">JAICHA TECH is a technology learning platform focused on programming, computer skills and digital knowledge. Our goal is to help learners understand technology and develop practical skills.</p>
@@ -221,7 +256,10 @@ footer{
 </section>
 
 <section id="contact">
-  <div class="section-heading"><h2>Contact Us</h2><p>Connect with JAICHA TECH.</p></div>
+  <div class="section-heading">
+    <h2>Contact Us</h2>
+    <p>Connect with JAICHA TECH.</p>
+  </div>
   <div class="contact-box">
     <h3 style="color:var(--gold);margin-bottom:12px">JAICHA TECH Support</h3>
     <p style="color:#aaa;margin-bottom:22px">Contact us for questions and information about our learning platform.</p>
@@ -237,21 +275,29 @@ footer{
       <h2>Request Membership</h2>
       <button class="close-btn" onclick="closeModal('registerModal')">×</button>
     </div>
+
     <p style="color:#aaa;font-size:13px;margin-top:8px">Submit your details. Your account will need administrator approval.</p>
+
     <form id="registerForm">
       <label for="regName">Full Name</label>
       <input id="regName" name="student_name" required maxlength="100">
+
       <label for="regEmail">Email Address</label>
       <input id="regEmail" name="email" type="email" required maxlength="150">
+
       <label for="regUsername">Username</label>
       <input id="regUsername" name="username" required minlength="3" maxlength="40">
+
       <label for="regNumber">Student Number</label>
       <input id="regNumber" name="student_number" required maxlength="50">
+
       <label for="regPassword">Create Password</label>
       <input id="regPassword" name="password" type="password" required minlength="8" autocomplete="new-password">
+
       <button id="registerBtn" type="submit">Submit Membership Request</button>
       <p id="registerMessage" class="form-message" aria-live="polite"></p>
     </form>
+
     <div class="notice">Your request will remain pending until the administrator approves it.</div>
     <p class="switch-text">Already have an account? <button type="button" onclick="switchModal('registerModal','loginModal')">Login</button></p>
   </div>
@@ -263,14 +309,18 @@ footer{
       <h2>Student Login</h2>
       <button class="close-btn" onclick="closeModal('loginModal')">×</button>
     </div>
+
     <form id="loginForm">
       <label for="loginUsername">Username</label>
       <input id="loginUsername" name="username" required autocomplete="username">
+
       <label for="loginPassword">Password</label>
       <input id="loginPassword" name="password" type="password" required autocomplete="current-password">
+
       <button id="loginBtn" type="submit">Secure Login</button>
       <p id="loginMessage" class="form-message" aria-live="polite"></p>
     </form>
+
     <p class="switch-text">Don't have an account? <button type="button" onclick="switchModal('loginModal','registerModal')">Join Now</button></p>
   </div>
 </div>
@@ -297,7 +347,9 @@ function switchModal(current, next) {
 
 document.querySelectorAll(".modal").forEach(modal => {
   modal.addEventListener("click", event => {
-    if (event.target === modal) modal.classList.remove("show");
+    if (event.target === modal) {
+      modal.classList.remove("show");
+    }
   });
 });
 
@@ -319,6 +371,29 @@ async function apiRequest(path, options = {}) {
 
   return data;
 }
+
+// SHOW COURSES ONLY TO ACTIVE STUDENTS
+function revealCourses() {
+  document.getElementById("courses").hidden = false;
+  document.getElementById("courseNavLink").hidden = false;
+  document.getElementById("exploreCoursesBtn").hidden = false;
+}
+
+// CHECK EXISTING STUDENT SESSION
+async function checkStudentSession() {
+  try {
+    const data = await apiRequest("/api/student/me");
+    const student = data.student || data;
+
+    if (student && student.id && student.status === "active") {
+      revealCourses();
+    }
+  } catch (error) {
+    // No valid session: courses remain hidden.
+  }
+}
+
+checkStudentSession();
 
 // STUDENT REGISTRATION
 document.getElementById("registerForm").addEventListener("submit", async event => {
@@ -374,18 +449,30 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
   };
 
   try {
-    const result = await apiRequest("/api/student/login", {
+    await apiRequest("/api/student/login", {
       method: "POST",
       body: JSON.stringify(payload)
     });
 
-    message.className = "form-message success";
-    message.textContent = "Login successful. Opening your dashboard...";
-    event.target.reset();
+    // VERIFY THE LOGIN SESSION AND MEMBERSHIP STATUS
+    const account = await apiRequest("/api/student/me");
+    const student = account.student || account;
 
-    setTimeout(() => {
-      window.location.href = "student/dashboard.html";
-    }, 700);
+    if (!student || !student.id || student.status !== "active") {
+      throw new Error("Your membership is not active. Please contact the administrator.");
+    }
+
+    revealCourses();
+
+    message.className = "form-message success";
+    message.textContent = "Login successful. Your courses are now available.";
+
+    event.target.reset();
+    closeModal("loginModal");
+
+    document.getElementById("courses").scrollIntoView({
+      behavior: "smooth"
+    });
 
   } catch (error) {
     message.className = "form-message error";
